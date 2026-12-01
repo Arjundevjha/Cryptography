@@ -3423,14 +3423,38 @@ def test_rate_limit_returns_429(monkeypatch):
 
 def test_rsa_pem_and_exponent_bounds():
     import base64
+    from methods.modern.rsa import _parse_pem
+
+    # Valid ~5.2 KB 4096-bit-scale private PEM (> 4096 bytes, <= 8192 bytes) must be accepted
+    large_n = (1 << 4095) + 1
+    large_d = (1 << 4094) + 3
+    large_p = (1 << 2047) + 1
+    large_q = (1 << 2047) + 3
+    valid_4096_payload = base64.b64encode(
+        f"{large_n}:65537:{large_d}:{large_p}:{large_q}".encode("utf-8")
+    ).decode("utf-8")
+    valid_4096_pem = (
+        f"-----BEGIN RSA PRIVATE KEY-----\n{valid_4096_payload}\n-----END RSA PRIVATE KEY-----"
+    ).encode("utf-8")
+    assert len(valid_4096_pem) > 4096
+    parsed = _parse_pem(
+        valid_4096_pem,
+        "-----BEGIN RSA PRIVATE KEY-----",
+        "-----END RSA PRIVATE KEY-----",
+    )
+    assert parsed[0] == large_n
 
     oversized_pem = (
         "-----BEGIN RSA PUBLIC KEY-----\n"
-        + ("A" * 4200)
+        + ("A" * 8400)
         + "\n-----END RSA PUBLIC KEY-----"
     )
     res_pem = client.post("/api/rsa/encrypt", json={"plaintext": "hi", "public_key": oversized_pem})
     assert res_pem.status_code == 400
+
+    # Keygen must reject exponents > 65537 so generated keys are always encryptable
+    res_keygen_e = client.post("/api/rsa/keygen", json={"p": 61, "q": 53, "e": 65539})
+    assert res_keygen_e.status_code == 400
 
     huge_e_payload = base64.b64encode(f"{65537}:{10**20}".encode("utf-8")).decode("utf-8")
     huge_e_pem = f"-----BEGIN RSA PUBLIC KEY-----\n{huge_e_payload}\n-----END RSA PUBLIC KEY-----"

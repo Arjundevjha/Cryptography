@@ -1,11 +1,11 @@
 import * as THREE from 'three';
 
-export interface ModernArtifactMaterials {
+interface ModernArtifactMaterials {
   obsidian?: THREE.Material;
   polishedGold?: THREE.Material;
 }
 
-export interface ModernExhibitAnimationHandle {
+interface ModernExhibitAnimationHandle {
   exhibitId:
     | 'ecc'
     | 'otp-chacha20'

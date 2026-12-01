@@ -10,17 +10,17 @@ const SPATIAL_DEBOUNCE_MS = 500;
 export const BOUNDARY_X: readonly [number, number] = [-80, 80];
 export const BOUNDARY_Z: readonly [number, number] = [-105, 30];
 
-export interface CameraTargetSpec {
+interface CameraTargetSpec {
   position: [number, number, number];
   lookAt: [number, number, number];
 }
 
-export interface RaycastHitTarget {
+interface RaycastHitTarget {
   kind: 'wing' | 'statue' | 'exhibit';
   id: string;
 }
 
-export interface CameraControllerStateRefs {
+interface CameraControllerStateRefs {
   keysPressedRef: React.MutableRefObject<Record<string, boolean>>;
   mobileKeysPropRef: React.MutableRefObject<React.MutableRefObject<Record<string, boolean>> | undefined>;
   lastRoomChangeTimeRef: React.MutableRefObject<number>;
@@ -32,7 +32,7 @@ export interface CameraControllerStateRefs {
   onSelectRoomRef: React.MutableRefObject<(roomId: string) => void>;
 }
 
-export interface MuseumCameraController {
+interface MuseumCameraController {
   camera: THREE.PerspectiveCamera;
   controls: OrbitControls;
   update: (rawDelta: number, delta: number) => void;

@@ -19,7 +19,8 @@
   - `python3 -m pylint methods/`: **10.00/10**
   - `cd web && npm run lint`: **0 errors**, 10 warnings
   - `cd web && npx tsc --noEmit`: **0 errors**
-  - `cd web && npm test -- --watchAll=false`: **16 suites, 152 tests passed**
+  - `cd web && npm test -- --watchAll=false`: **16 suites, 153 tests passed**
+  - `cd web && npx -y fallow dead-code`: **0 issues found**
   - `cd web && npm run build`: **production build succeeded**
   - `Snyk__snyk_code_scan`: **0 issues** in `methods/modern/rsa.py` and `WorkbenchPanel.tsx`; 0 new issues in `web/api/`
 

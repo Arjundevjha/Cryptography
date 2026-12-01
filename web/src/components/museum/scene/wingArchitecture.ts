@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-export type WingCategory = 'Classical' | 'Historical' | 'Modern';
-export type SconceStyle = 'torch' | 'cage' | 'linear';
+type WingCategory = 'Classical' | 'Historical' | 'Modern';
+type SconceStyle = 'torch' | 'cage' | 'linear';
 
-export interface RoomAccentPalette {
+interface RoomAccentPalette {
   accentHex: number;
   accentColor: string;
   velvetColor: number;
@@ -19,7 +19,7 @@ export interface RoomArchitectureMaterials {
   crystalMat: THREE.Material;
 }
 
-export interface DecorateExhibitRoomParams {
+interface DecorateExhibitRoomParams {
   exhibitId: string;
   title: string;
   subtitle: string;
@@ -30,7 +30,7 @@ export interface DecorateExhibitRoomParams {
   materials: RoomArchitectureMaterials;
 }
 
-export interface DecorateFoyerWallsParams {
+interface DecorateFoyerWallsParams {
   materials: RoomArchitectureMaterials;
   murals: {
     leftTex: THREE.Texture;

@@ -33,4 +33,9 @@ describe('Next.js Security Headers Configuration', () => {
     expect(headerKeys).toContain('Strict-Transport-Security');
     expect(headerKeys).toContain('Content-Security-Policy');
   });
+
+  it('should exclude public 3D models from serverless output file tracing', () => {
+    expect(nextConfig.outputFileTracingExcludes).toBeDefined();
+    expect(nextConfig.outputFileTracingExcludes['*']).toContain('./public/models/**/*');
+  });
 });

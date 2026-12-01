@@ -5,7 +5,7 @@ import { RefreshCw, Shuffle } from 'lucide-react';
 import { DiffieHellmanVisualizer } from './DiffieHellmanVisualizer';
 import { AesModeVisualizer, AesBlockMode } from './AesModeVisualizer';
 
-export interface CipherParameterControlsProps {
+interface CipherParameterControlsProps {
   exhibitId: string;
   mode: 'encrypt' | 'decrypt';
   loading: boolean;
