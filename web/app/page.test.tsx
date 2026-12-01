@@ -15,7 +15,7 @@ describe('Cryptography Museum Page Tests', () => {
         ok: true,
         json: () => Promise.resolve({ status: 'ok' }),
       })
-    ) as any;
+    ) as unknown as typeof fetch;
 
     await act(async () => {
       render(<ApiStatusDot />);

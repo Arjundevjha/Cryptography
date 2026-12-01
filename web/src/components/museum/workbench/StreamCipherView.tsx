@@ -95,8 +95,8 @@ export function StreamCipherView() {
         setOutputText(data.plaintext ?? '');
         setKeystreamPreview('');
       }
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }

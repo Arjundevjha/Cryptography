@@ -5,6 +5,20 @@ export interface ExhibitChallenge {
   answer: string;
 }
 
+export interface ExhibitDefaultParams {
+  shift?: number;
+  a_key?: number;
+  b_key?: number;
+  key?: string;
+  substitutionKey?: string;
+  width?: number;
+  p?: number;
+  g?: number;
+  a?: number | number[];
+  b?: number;
+  [key: string]: unknown;
+}
+
 export interface CipherExhibit {
   id: string;
   name: string;
@@ -25,7 +39,7 @@ export interface CipherExhibit {
     encrypt: string;
     decrypt: string;
   };
-  defaultParams: Record<string, any>;
+  defaultParams: ExhibitDefaultParams;
   challenge?: ExhibitChallenge;
 }
 

@@ -23,7 +23,9 @@ export function AudioSystem({ currentView, isTourActive = false, tourStepIdx = 0
     if (audioCtxRef.current) return;
 
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       const ctx = new AudioCtx();
       audioCtxRef.current = ctx;
 

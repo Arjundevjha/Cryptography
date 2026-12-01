@@ -36,8 +36,8 @@ export function RsaSignaturesView() {
       setPrivateKey(data.private_key || '');
       setSignature('');
       setVerifyResult(null);
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }
@@ -74,8 +74,8 @@ export function RsaSignaturesView() {
       const data = await res.json();
       setSignature(data.signature || '');
       setDigestHex(data.digest_hex || '');
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }
@@ -96,8 +96,8 @@ export function RsaSignaturesView() {
       }
       const data = await res.json();
       setVerifyResult({ valid: Boolean(data.valid), digest_hex: data.digest_hex || '' });
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }

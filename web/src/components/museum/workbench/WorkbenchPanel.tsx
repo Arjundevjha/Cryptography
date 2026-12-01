@@ -91,7 +91,7 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
   const [hmacSignature, setHmacSignature] = useState<string>('');
   const [dhPrime, setDhPrime] = useState<number>(exhibit.defaultParams.p ?? 23);
   const [dhGen, setDhGen] = useState<number>(exhibit.defaultParams.g ?? 5);
-  const [dhAlice, setDhAlice] = useState<number>(exhibit.defaultParams.a ?? 6);
+  const [dhAlice, setDhAlice] = useState<number>(typeof exhibit.defaultParams.a === 'number' ? exhibit.defaultParams.a : 6);
   const [dhBob, setDhBob] = useState<number>(exhibit.defaultParams.b ?? 15);
   const [dhResult, setDhResult] = useState<{ A: number; B: number; shared_secret: number } | null>(null);
 
@@ -141,8 +141,8 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
       const data = await res.json();
       setRsaPublicKey(data.public_key);
       setRsaPrivateKey(data.private_key);
-    } catch (err: any) {
-      setErrorMsg(err.message || OFFLINE_ERROR_MSG);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error && err.message ? err.message : OFFLINE_ERROR_MSG);
     } finally {
       setLoading(false);
     }
@@ -153,7 +153,7 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
     setErrorMsg(null);
 
     let endpoint = mode === 'encrypt' ? exhibit.endpoint.encrypt : exhibit.endpoint.decrypt;
-    let payload: Record<string, any> = {};
+    let payload: Record<string, unknown> = {};
 
     try {
       if (exhibit.id === 'caesar') {
@@ -290,8 +290,8 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
       } else {
         setOutputText(data.plaintext || '');
       }
-    } catch (err: any) {
-      if (err instanceof TypeError || !err?.message) {
+    } catch (err: unknown) {
+      if (err instanceof TypeError || !(err instanceof Error) || !err.message) {
         setErrorMsg(OFFLINE_ERROR_MSG);
       } else {
         setErrorMsg(err.message);

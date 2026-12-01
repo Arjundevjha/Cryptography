@@ -1,4 +1,4 @@
-// @ts-ignore - JavaScript CommonJS module import
+// @ts-expect-error - JavaScript CommonJS module import
 import nextConfig from '../../next.config';
 
 describe('Next.js Security Headers Configuration', () => {
