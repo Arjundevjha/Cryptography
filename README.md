@@ -10,13 +10,13 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
-[![Tests: 911 Passed](https://img.shields.io/badge/Tests-911%20Passed%20(100%25)-10B981?style=flat-square&logo=pytest&logoColor=white)](scripts/diagnose.py)
-[![Python Tests](https://img.shields.io/badge/pytest-507%20passed-10B981?style=flat-square&logo=python&logoColor=white)](methods/)
-[![Web Tests](https://img.shields.io/badge/jest-148%20passed-10B981?style=flat-square&logo=jest&logoColor=white)](web/)
+[![Tests: 1089 Passed](https://img.shields.io/badge/Tests-1089%20Passed-10B981?style=flat-square&logo=pytest&logoColor=white)](scripts/diagnose.py)
+[![Python Tests](https://img.shields.io/badge/pytest-938%20passed-10B981?style=flat-square&logo=python&logoColor=white)](methods/)
+[![Web Tests](https://img.shields.io/badge/jest-151%20passed-10B981?style=flat-square&logo=jest&logoColor=white)](web/)
 [![Pylint](https://img.shields.io/badge/pylint-10.00%2F10-10B981?style=flat-square&logo=pylint&logoColor=white)](methods/)
 [![Dependencies: Zero External Crypto](https://img.shields.io/badge/crypto%20deps-zero%20external%20(stdlib%20only)-blue?style=flat-square)](STYLE_GUIDE.md)
 
-**An immersive 3D WebGL museum and educational, zero-external-dependency Python cryptography engine.**
+**An immersive 3D WebGL museum and educational, zero-external-dependency Python cryptography engine.** *(Educational demonstrations only — not for production cryptographic use.)*
 
 [Explore Museum](#-quickstart--installation) • [Cipher Catalog](#-museum-wings--cipher-catalog) • [Architecture](#-architecture--system-design) • [Python Library](#-python-cryptography-engine) • [Diagnostic Checks](#-testing--diagnostics)
 
@@ -67,16 +67,24 @@ Every cipher in the 3D museum connects directly to a live curatorial workbench b
 | **Classical** | **Substitution Cipher** | Ancient–1800s | Keyed Alphabet Permutation Wheel | Monoalphabetic keyed 26-letter permutation mapping | Frequency analysis & hill-climbing / pattern matching | [`methods.classical.substitution`](methods/classical/substitution.py) |
 | **Historical** | **Enigma Machine** | 1918–1945 | 3-Rotor Electromechanical Engine | Stepping mechanical rotors, plugboard (Steckerbrett), and reflector | Letters never encrypt to themselves; vulnerable to cribs and Turing Bombe | [`methods.historical.enigma`](methods/historical/enigma/) |
 | **Historical** | **Lorenz SZ42** | 1940–1945 | 12-Pinwheel Teleprinter Rig | Stream cipher XORing 5-bit ITA2 Baudot code with 12 pinwheels | Depth attacks from key reuse; broken by Bill Tutte & Colossus | [`methods.historical.lorenz`](methods/historical/lorenz/) |
+| **Historical** | **ADFGVX Cipher** | 1918 AD | WWI Field Polybius + Transposition | $6 \times 6$ Polybius grid substitution followed by keyed columnar transposition | Vulnerable to columnar key recovery and frequency analysis on mono-columns | [`methods.historical.adfgvx`](methods/historical/adfgvx.py) |
+| **Historical** | **Jefferson Wheel Cipher** | 1795 AD | Multi-Disk Rotor Cylinder | 36-disk rotating alphabet cylinder with offset row readout | Vulnerable to known-plaintext alignment and small-wheel-order search | [`methods.historical.jefferson_disk`](methods/historical/jefferson_disk.py) |
 | **Modern** | **RSA Vault** | 1977 AD | Interlocking Prime Rings & Vault | Asymmetric public key cryptography: $C \equiv M^e \pmod n$, factoring $n = pq$ | Vulnerable to small prime factorization; broken by Shor's quantum algorithm | [`methods.modern.rsa`](methods/modern/rsa.py) |
-| **Modern** | **AES Vault** | 2001 AD | $4 \times 4$ ShiftRows Matrix State | Rijndael SPN block cipher (CTR & CBC): SubBytes, ShiftRows, MixColumns, AddRoundKey | CBC bit-flipping without MAC; Grover's search halves effective key bits | [`methods.modern.aes`](methods/modern/aes.py) |
+| **Modern** | **AES Vault** | 2001 AD | $4 \times 4$ ShiftRows Matrix State | Rijndael SPN block cipher (CTR & CBC): SubBytes, ShiftRows, MixColumns, AddRoundKey | CBC bit-flipping & padding oracle without MAC; Grover's search halves effective key bits | [`methods.modern.aes`](methods/modern/aes.py) |
+| **Modern** | **AES-GCM (AEAD)** | 2007 AD | Authenticated Encryption Core | AES-CTR encryption combined with GHASH polynomial MAC over $GF(2^{128})$ | Catastrophic nonce reuse leaks GHASH key $H$ and plaintext XORs | [`methods.modern.aead`](methods/modern/aead.py) |
 | **Modern** | **SHA-256 Vault** | 2001 AD | Merkle Tree Compression Cascade | 64-round cryptographic compression function operating on 512-bit blocks | Pre-image resistant, second pre-image resistant, and collision resistant | [`methods.modern.hash_functions`](methods/modern/hash_functions.py) |
 | **Modern** | **Multi-Hash & HMAC** | 1996–2015 | Dual-Pass Hash & Keyed Pad Forge | Cryptographic digests (SHA-256, BLAKE2b/s, MD5) & keyed HMAC authentication | Length-extension on raw Merkle–Damgård hashes (mitigated by HMAC) | [`methods.modern.hash_functions`](methods/modern/hash_functions.py) |
+| **Modern** | **HKDF (RFC 5869)** | 2010 AD | Extract-and-Expand Key Forge | HMAC-based Key Derivation Function (`extract` + `expand`) | Weak input keying material (IKM) entropy without proper salt/info separation | [`methods.modern.kdf`](methods/modern/kdf.py) |
 | **Modern** | **Diffie-Hellman Exchange** | 1976 AD | Twin Modular Exponentiation Towers | Asymmetric key agreement $g^{ab} \bmod p$ over public channels | Vulnerable to MitM without authentication; broken by Shor's algorithm | [`methods.modern.keypair`](methods/modern/keypair.py) |
 | **Modern** | **RSA Digital Signatures** | 1978 AD | Wax-Seal & Prime Verification Pillar | Asymmetric authentication & non-repudiation via private-key signing | Weak padding or small-exponent attacks without proper hashing/PSS | [`methods.modern.digital_signatures`](methods/modern/digital_signatures.py) |
+| **Modern** | **Lamport-Merkle Signatures** | 1979 AD | One-Time Hash Tree Pillar | Post-quantum hash-based one-time & Merkle tree signatures | Reusing a one-time Lamport leaf key reveals half the private key bits | [`methods.modern.hash_signatures`](methods/modern/hash_signatures.py) |
+| **Modern** | **Shamir Secret Sharing** | 1979 AD | Threshold Polynomial Vault | $(t, n)$ threshold secret sharing via Lagrange interpolation over $GF(p)$ | Fewer than $t$ shares reveal zero information; share integrity requires verifiable extensions | [`methods.modern.shamir`](methods/modern/shamir.py) |
 | **Modern** | **Schnorr Zero-Knowledge Proof** | 1989 AD | Interactive Prover–Verifier Chamber | 3-move $\Sigma$-protocol proving knowledge of $x$ in $y = g^x \bmod p$ without revealing $x$ | Nonce ($r$) reuse leaks the secret key $x$ immediately | [`methods.modern.contemporary`](methods/modern/contemporary.py) |
 | **Modern** | **Post-Quantum ML-KEM** | 2024 AD | Lattice LWE Encapsulation Prism | Module Learning-With-Errors (LWE) lattice key encapsulation ($q = 3329$) | Resistant to Shor's quantum algorithm; relies on hardness of noisy lattice problems | [`methods.modern.contemporary`](methods/modern/contemporary.py) |
 | **Modern** | **Elliptic Curve Cryptography (ECC)** | 1985 AD | Secp256r1 Curve & Point-Addition Pedestal | ECDH key agreement & ECDSA signatures over `secp256r1` ($y^2 = x^3 + ax + b \pmod p$) | Nonce ($k$) reuse leaks private key; broken by Shor's quantum algorithm | [`methods.modern.ecc`](methods/modern/ecc.py) |
 | **Modern** | **One-Time Pad & ChaCha20** | 1917 / 2008 AD | Vernam XOR Tape & ARX Quarter-Round Core | Unconditionally secure OTP XOR & RFC 8439 ChaCha20 256-bit ARX stream cipher | Key/nonce reuse leaks $P_1 \oplus P_2$; OTP requires true-random key $\ge$ message length | [`methods.modern.stream_ciphers`](methods/modern/stream_ciphers.py) |
+
+*Counted from `MUSEUM_EXHIBITS` in `web/src/components/museum/museumData.ts`: 25 cipher exhibits (plus 3 wing portals and 4 Hall of Fame statues = 32 total entries).*
 
 ---
 
@@ -364,8 +372,8 @@ The repository features comprehensive automated test coverage across Python, Typ
 
 | Suite | Technology | Test Count | Scope |
 | :--- | :--- | :--- | :--- |
-| **Python Unit Tests** | `pytest` | **801 / 801** | Classical, historical, and modern algorithms, bounds validation, DoS protections, and FastAPI endpoints |
-| **Web Unit Tests** | `jest` + React Testing Library | **61 / 61** | React components, Three.js canvas isolation, HUD controls, a11y keyboard dismissal, and audio state |
+| **Python Unit Tests** | `pytest` | **938 / 938** | Classical, historical, and modern algorithms (528), bounds validation, DoS protections, and FastAPI endpoints (410) |
+| **Web Unit Tests** | `jest` + React Testing Library | **151 / 151** | 16 suites covering React components, Three.js canvas isolation, HUD controls, a11y keyboard dismissal, and audio state |
 | **E2E Integration** | `playwright` | Multi-Tier | Full user walkthroughs, timeline navigation, workbench encryption flows, and error recovery |
 | **Code Style** | `pylint` | **10.00 / 10** | Strict adherence to PEP 8, docstrings, type annotations, and resource bounds |
 
@@ -385,7 +393,7 @@ python3 scripts/diagnose.py --verbose
 ### 2. Run Python Unit Tests
 
 ```bash
-# Run all 801 Python tests
+# Run all 938 Python tests
 pytest
 
 # Run tests with verbose output
@@ -468,7 +476,7 @@ Cryptography/
 │   │   ├── ThreeMuseumScene.tsx      # Main 3D canvas & scene orchestration
 │   │   ├── scene/                    # Wall art textures, wing architecture & modular 3D builders
 │   │   ├── MuseumCanvas.tsx          # Canvas container & fallback boundary
-│   │   ├── museumData.ts             # Exhibits (19), wings (3), statues (4) metadata & coordinates
+│   │   ├── museumData.ts             # Exhibits (25), wings (3), statues (4) metadata & coordinates
 │   │   ├── AudioSystem.tsx           # Procedural Web Audio synthesis
 │   │   ├── hud/                      # HUD overlay, 2D floorplan map, status indicator
 │   │   └── workbench/                # Curatorial workbench, EccView, StreamCipherView, Attack Labs & Passport Challenge
