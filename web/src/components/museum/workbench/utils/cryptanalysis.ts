@@ -1,24 +1,24 @@
-export interface LetterFrequency {
+interface LetterFrequency {
   letter: string;
   count: number;
   percentage: number;
   englishExpected: number;
 }
 
-export interface CaesarCandidate {
+interface CaesarCandidate {
   shift: number;
   chiSquared: number;
   preview: string;
 }
 
-export interface AffineCandidate {
+interface AffineCandidate {
   a: number;
   b: number;
   chiSquared: number;
   preview: string;
 }
 
-export interface VigenereCandidate {
+interface VigenereCandidate {
   key: string;
   keyLength: number;
   chiSquared: number;

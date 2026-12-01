@@ -57,8 +57,8 @@ export function PostQuantumKemView() {
       const data: MlKemDemoResponse = await res.json();
       setResult(data);
       setStage(targetStage);
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }

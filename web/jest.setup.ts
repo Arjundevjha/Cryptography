@@ -7,7 +7,7 @@ window.IntersectionObserver = function() {
     unobserve: () => {},
     disconnect: () => {}
   };
-} as any;
+} as unknown as typeof IntersectionObserver;
 
 // Mock ResizeObserver
 window.ResizeObserver = function() {
@@ -16,7 +16,7 @@ window.ResizeObserver = function() {
     unobserve: () => {},
     disconnect: () => {}
   };
-} as any;
+} as unknown as typeof ResizeObserver;
 
 // Mock HTMLCanvasElement getContext for WebGL in jsdom environment
 HTMLCanvasElement.prototype.getContext = function(type: string) {
@@ -39,10 +39,10 @@ HTMLCanvasElement.prototype.getContext = function(type: string) {
       clearColor: () => {},
       clear: () => {},
       drawArrays: () => {},
-    } as any;
+    } as unknown as RenderingContext;
   }
   return null;
-} as any;
+} as unknown as typeof HTMLCanvasElement.prototype.getContext;
 
 // Mock window.matchMedia which is not available in jsdom
 Object.defineProperty(window, 'matchMedia', {

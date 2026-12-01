@@ -36,8 +36,8 @@ export function ZkpSchnorrView() {
         throw new Error(err.detail || 'ZKP step failed');
       }
       return await res.json();
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
       return null;
     } finally {
       setLoading(false);

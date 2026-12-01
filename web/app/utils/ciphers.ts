@@ -458,20 +458,20 @@ const ENGLISH_FREQ_ARRAY: number[] = Array.from({ length: 26 }, (_, i) =>
 
 const VALID_AFFINE_A = [1, 3, 5, 7, 9, 11, 15, 17, 19, 21, 23, 25];
 
-export interface LetterFrequencyEntry {
+interface LetterFrequencyEntry {
   letter: string;
   count: number;
   frequency: number;
   expectedFrequency: number;
 }
 
-export interface CaesarCrackResult {
+interface CaesarCrackResult {
   shift: number;
   plaintext: string;
   chiSquared: number;
 }
 
-export interface AffineCrackResult {
+interface AffineCrackResult {
   a: number;
   b: number;
   plaintext: string;
@@ -679,7 +679,7 @@ export function crackAffine(ciphertext: string, topN: number = 5): AffineCrackRe
 // Step-by-Step Cipher Inspector Helpers
 // ============================================================================
 
-export interface PlayfairTraceStep {
+interface PlayfairTraceStep {
   digraph: string;
   encrypted: string;
   rule: 'same-row' | 'same-col' | 'rectangle';
@@ -689,7 +689,7 @@ export interface PlayfairTraceStep {
   outPos2: { row: number; col: number };
 }
 
-export interface PlayfairTraceResult {
+interface PlayfairTraceResult {
   grid: string[];
   steps: PlayfairTraceStep[];
   ciphertext: string;
@@ -794,7 +794,7 @@ export function modPow(
   return result;
 }
 
-export interface DiffieHellmanStep {
+interface DiffieHellmanStep {
   p: string;
   g: string;
   a: string;
@@ -831,7 +831,7 @@ export function traceDiffieHellman(
   };
 }
 
-export interface EnigmaTraceStep {
+interface EnigmaTraceStep {
   index: number;
   inputChar: string;
   rotorsBefore: [string, string, string];
@@ -874,7 +874,7 @@ export function traceEnigmaSteps(
   return steps;
 }
 
-export interface AesRoundStep {
+interface AesRoundStep {
   round: number;
   operations: ('SubBytes' | 'ShiftRows' | 'MixColumns' | 'AddRoundKey')[];
   description: string;
@@ -910,7 +910,7 @@ export function getAesRoundSchedule(keyBits: 128 | 192 | 256): AesRoundStep[] {
   return schedule;
 }
 
-export interface Pkcs7PadResult {
+interface Pkcs7PadResult {
   bytes: number[];
   paddedHexBlocks: string[];
   padByte: number;
@@ -943,7 +943,7 @@ export function pkcs7PadBlocks(text: string, blockSize = 16): Pkcs7PadResult {
   return { bytes, paddedHexBlocks, padByte };
 }
 
-export interface AesModeComparison {
+interface AesModeComparison {
   cbcLeakSummary: string;
   ctrLeakSummary: string;
   cbcIdenticalPrefixCount: number;
@@ -982,7 +982,7 @@ export function compareAesBlockModes(blocks: string[], ivReuse: boolean): AesMod
   };
 }
 
-export interface SchnorrZkpTranscript {
+interface SchnorrZkpTranscript {
   p: string;
   q: string;
   g: string;
@@ -1083,7 +1083,7 @@ export function traceSchnorrZkp(
   };
 }
 
-export interface ToyMlKemStep {
+interface ToyMlKemStep {
   q: number;
   publicB: number;
   u: [number, number];

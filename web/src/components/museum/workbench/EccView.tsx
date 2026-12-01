@@ -101,8 +101,8 @@ export function EccView() {
       const [sharedA, sharedB]: [EcdhResult, EcdhResult] = await Promise.all([resA.json(), resB.json()]);
       setAliceShared(sharedA);
       setBobShared(sharedB);
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }
@@ -118,8 +118,8 @@ export function EccView() {
       setSigS('');
       setSignDigest('');
       setVerifyResult(null);
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }
@@ -149,8 +149,8 @@ export function EccView() {
       setSigR(data.signature.r);
       setSigS(data.signature.s);
       setSignDigest(data.digest_hex);
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }
@@ -178,8 +178,8 @@ export function EccView() {
       }
       const data: EcdsaVerifyResult = await res.json();
       setVerifyResult(data);
-    } catch (err: any) {
-      setErrorMsg(err instanceof TypeError || !err?.message ? OFFLINE_ERROR_MSG : err.message);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof TypeError || !(err instanceof Error) || !err.message ? OFFLINE_ERROR_MSG : err.message);
     } finally {
       setLoading(false);
     }

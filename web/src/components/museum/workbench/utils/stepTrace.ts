@@ -6,7 +6,7 @@ interface PlayfairGridCell {
   col: number;
 }
 
-export interface PlayfairStep {
+interface PlayfairStep {
   index: number;
   pair: [string, string];
   pos1: { row: number; col: number };
@@ -17,7 +17,7 @@ export interface PlayfairStep {
   rule: 'Same Row' | 'Same Column' | 'Rectangle';
 }
 
-export interface PlayfairTrace {
+interface PlayfairTrace {
   grid: string[][];
   steps: PlayfairStep[];
 }
@@ -108,7 +108,7 @@ export function buildPlayfairTrace(text: string, key: string): PlayfairTrace {
   return { grid, steps };
 }
 
-export interface EnigmaStepInfo {
+interface EnigmaStepInfo {
   index: number;
   inputChar: string;
   plugboardIn: string;

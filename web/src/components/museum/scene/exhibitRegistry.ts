@@ -4,8 +4,6 @@ import { CLASSICAL_EXHIBIT_BUILDERS, type ExhibitArtifactBuilder } from './class
 import { HISTORICAL_EXHIBIT_BUILDERS } from './historicalExhibits';
 import { MODERN_EXHIBIT_BUILDERS } from './modernExhibits';
 
-export type { ExhibitArtifactBuilder, ArtifactMaterialSet };
-
 export const EXHIBIT_BUILDERS: Record<string, ExhibitArtifactBuilder> = {
   ...CLASSICAL_EXHIBIT_BUILDERS,
   ...HISTORICAL_EXHIBIT_BUILDERS,

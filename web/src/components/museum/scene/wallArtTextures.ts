@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 
-export type ExhibitCategory = 'Classical' | 'Historical' | 'Modern';
+type ExhibitCategory = 'Classical' | 'Historical' | 'Modern';
 export type FoyerMuralTheme = 'classical' | 'historical' | 'modern' | 'evolution';
 
-export interface ExhibitArtSpec {
+interface ExhibitArtSpec {
   id: string;
   title: string;
   category: ExhibitCategory;

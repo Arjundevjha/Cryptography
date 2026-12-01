@@ -380,4 +380,13 @@ describe('WorkbenchPanel Modular Components & New Exhibits', () => {
     fireEvent.keyDown(tablist, { key: 'Home' });
     expect(cipherTab).toHaveAttribute('aria-selected', 'true');
   });
+
+  it('renders ADR-002 educational-only disclaimer notice in WorkbenchPanel', () => {
+    const aesExhibit = makeExhibit({ id: 'aes', name: 'AES-256', category: 'Modern' });
+    render(<WorkbenchPanel exhibit={aesExhibit} />);
+
+    const disclaimer = screen.getByTestId('educational-disclaimer');
+    expect(disclaimer).toBeInTheDocument();
+    expect(disclaimer).toHaveTextContent(/educational demonstration only/i);
+  });
 });

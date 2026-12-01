@@ -27,7 +27,7 @@ class AesDecryptInput(BaseModel):
 class RsaKeygenInput(BaseModel):
     p: int = Field(..., gt=0, lt=2**2048, description="Prime number p")
     q: int = Field(..., gt=0, lt=2**2048, description="Prime number q")
-    e: int = Field(default=65537, ge=3, lt=2**2048, description="Public exponent e")
+    e: int = Field(default=65537, ge=3, le=65537, description="Public exponent e")
 
 
 class RsaEncryptInput(BaseModel):

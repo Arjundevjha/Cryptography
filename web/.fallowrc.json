@@ -4,8 +4,8 @@
     "src/index.{ts,tsx,js,jsx}",
     "src/main.{ts,tsx,js,jsx}"
   ],
-  "ignoreDependencies": [
-    "tailwindcss"
+  "ignoreBinaries": [
+    "uvicorn"
   ],
   "duplicates": {
     "minOccurrences": 3

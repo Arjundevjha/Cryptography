@@ -33,8 +33,9 @@ or open an issue. Please include:
   request-size limits, and SSRF protections to all cryptanalysis endpoints.
 - The cryptographic primitives (AES, SHA-256/SHA-512/SHA3, BLAKE2, HMAC, RSA,
   ECC, Schnorr, ML-KEM/OTP/ChaCha20) are implemented from scratch for
-  educational purposes. Treat them as reference implementations; review and
-  fuzz them before use in production systems.
+  educational demonstration only. In accordance with ADR-002, they are **not**
+  production cryptographic libraries and must never be used to protect real
+  data or production systems.
 - The FastAPI backend (`web/api/`) and Next.js frontend (`web/`) are intended
   for development and demonstration; they are not hardened production
   deployments.
