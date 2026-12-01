@@ -23,6 +23,9 @@ except ImportError:
 
 # Size constants
 IV_SIZE = 16
+MAX_PEM_BYTES = 4096
+MAX_RSA_MODULUS_BITS = 4096
+MAX_RSA_EXPONENT = 65537
 MAX_MESSAGE_SIZE = 10000
 MAX_CIPHERTEXT_SIZE = 100000
 
@@ -30,6 +33,10 @@ def _parse_pem(pem_bytes: bytes, header: str, footer: str) -> list[int]:
     """Helper to strip PEM wrapping, decode base64, and split by colon."""
     if not isinstance(pem_bytes, (bytes, bytearray)):
         raise TypeError("PEM data must be bytes or bytearray")
+    if len(pem_bytes) > MAX_PEM_BYTES:
+        raise ValueError(
+            f"PEM data exceeds maximum allowed length of {MAX_PEM_BYTES} bytes"
+        )
     try:
         pem_str = pem_bytes.decode('utf-8').strip()
     except UnicodeDecodeError as err:
@@ -117,6 +124,14 @@ def encrypt(message: str, public_key_pem: bytes) -> bytes:
             "RSA modulus n must be at least 256 (key size >= 8 bits) "
             "to encrypt byte values up to 255."
         )
+    if n.bit_length() > MAX_RSA_MODULUS_BITS:
+        raise ValueError(
+            f"RSA modulus n exceeds maximum allowed size of {MAX_RSA_MODULUS_BITS} bits."
+        )
+    if e < 3 or e > MAX_RSA_EXPONENT:
+        raise ValueError(
+            f"RSA public exponent e must be between 3 and {MAX_RSA_EXPONENT}."
+        )
 
     msg_bytes = message.encode('utf-8')
     key_size_bytes = (n.bit_length() + 7) // 8
@@ -156,6 +171,10 @@ def decrypt(ciphertext: bytes, private_key_pem: bytes) -> str:
         raise ValueError(
             "RSA modulus n must be at least 256 (key size >= 8 bits) "
             "to decrypt byte values up to 255."
+        )
+    if n.bit_length() > MAX_RSA_MODULUS_BITS:
+        raise ValueError(
+            f"RSA modulus n exceeds maximum allowed size of {MAX_RSA_MODULUS_BITS} bits."
         )
 
     key_size_bytes = (n.bit_length() + 7) // 8

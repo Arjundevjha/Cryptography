@@ -383,6 +383,16 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
         )}
       </div>
 
+      {/* ADR-002 Educational Notice */}
+      <div
+        data-testid="educational-disclaimer"
+        role="note"
+        className="mb-3 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-200/90 leading-snug"
+      >
+        <span className="font-semibold text-amber-300">Educational Demonstration Only:</span>{' '}
+        Interactive implementations are for learning and must not be used for production security.
+      </div>
+
       {/* Sub-navigation Tabs */}
       <div
         role="tablist"

@@ -4,6 +4,8 @@ import ipaddress
 import logging
 import os
 import sys
+import time
+from collections import defaultdict, deque
 from urllib.parse import urlparse
 
 # Ensure repository root is in python path to resolve methods package in Vercel serverless environment
@@ -61,6 +63,121 @@ class VercelPathMiddleware:
         await self.app(scope, receive, send)
 
 
+MAX_REQUEST_BODY_BYTES = 65536
+
+
+class RequestSizeLimitMiddleware:
+    """ASGI middleware enforcing a maximum request body size (HTTP 413)."""
+
+    def __init__(self, app, max_body_bytes: int = MAX_REQUEST_BODY_BYTES):
+        self.app = app
+        self.max_body_bytes = max_body_bytes
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        headers = dict(scope.get("headers", []))
+        content_length = headers.get(b"content-length")
+        if content_length is not None:
+            try:
+                if int(content_length) > self.max_body_bytes:
+                    response = JSONResponse(
+                        status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                        content={
+                            "detail": (
+                                f"Request body exceeds maximum allowed size of "
+                                f"{self.max_body_bytes} bytes."
+                            )
+                        },
+                    )
+                    await response(scope, receive, send)
+                    return
+            except ValueError:
+                pass
+
+        total_bytes = 0
+
+        async def bounded_receive():
+            nonlocal total_bytes
+            message = await receive()
+            if message["type"] == "http.request":
+                total_bytes += len(message.get("body", b""))
+                if total_bytes > self.max_body_bytes:
+                    raise _PayloadTooLargeError()
+            return message
+
+        try:
+            await self.app(scope, bounded_receive, send)
+        except _PayloadTooLargeError:
+            response = JSONResponse(
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                content={
+                    "detail": (
+                        f"Request body exceeds maximum allowed size of "
+                        f"{self.max_body_bytes} bytes."
+                    )
+                },
+            )
+            await response(scope, receive, send)
+
+
+class _PayloadTooLargeError(Exception):
+    """Internal sentinel raised when streamed request body exceeds limit."""
+
+
+class RateLimitMiddleware:
+    """Sliding-window per-IP rate-limiting middleware."""
+
+    def __init__(
+        self,
+        app,
+        max_requests: int = int(os.getenv("API_RATE_LIMIT_MAX", "120")),
+        window_seconds: float = float(os.getenv("API_RATE_LIMIT_WINDOW", "60")),
+    ):
+        self.app = app
+        self.max_requests = max_requests
+        self.window_seconds = window_seconds
+        self._hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def reset(self) -> None:
+        """Clear recorded rate-limit timestamps."""
+        self._hits.clear()
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        client = scope.get("client")
+        client_host = client[0] if client else "unknown"
+        if os.getenv("DISABLE_RATE_LIMIT") == "1" or (
+            client_host == "testclient" and os.getenv("ENABLE_TEST_RATE_LIMIT") != "1"
+        ):
+            await self.app(scope, receive, send)
+            return
+
+        now = time.monotonic()
+        cutoff = now - self.window_seconds
+        bucket = self._hits[client_host]
+        while bucket and bucket[0] < cutoff:
+            bucket.popleft()
+
+        if len(bucket) >= self.max_requests:
+            response = JSONResponse(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                content={"detail": "Rate limit exceeded. Please try again later."},
+            )
+            await response(scope, receive, send)
+            return
+
+        bucket.append(now)
+        await self.app(scope, receive, send)
+
+
+app.add_middleware(RequestSizeLimitMiddleware)
+app.add_middleware(RateLimitMiddleware)
 app.add_middleware(VercelPathMiddleware)
 
 # CORS Middleware
