@@ -10,9 +10,9 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 
-[![Tests: 1089 Passed](https://img.shields.io/badge/Tests-1089%20Passed-10B981?style=flat-square&logo=pytest&logoColor=white)](scripts/diagnose.py)
-[![Python Tests](https://img.shields.io/badge/pytest-938%20passed-10B981?style=flat-square&logo=python&logoColor=white)](methods/)
-[![Web Tests](https://img.shields.io/badge/jest-151%20passed-10B981?style=flat-square&logo=jest&logoColor=white)](web/)
+[![Tests: 1093 Passed](https://img.shields.io/badge/Tests-1093%20Passed-10B981?style=flat-square&logo=pytest&logoColor=white)](scripts/diagnose.py)
+[![Python Tests](https://img.shields.io/badge/pytest-941%20passed-10B981?style=flat-square&logo=python&logoColor=white)](methods/)
+[![Web Tests](https://img.shields.io/badge/jest-152%20passed-10B981?style=flat-square&logo=jest&logoColor=white)](web/)
 [![Pylint](https://img.shields.io/badge/pylint-10.00%2F10-10B981?style=flat-square&logo=pylint&logoColor=white)](methods/)
 [![Dependencies: Zero External Crypto](https://img.shields.io/badge/crypto%20deps-zero%20external%20(stdlib%20only)-blue?style=flat-square)](STYLE_GUIDE.md)
 
@@ -372,8 +372,8 @@ The repository features comprehensive automated test coverage across Python, Typ
 
 | Suite | Technology | Test Count | Scope |
 | :--- | :--- | :--- | :--- |
-| **Python Unit Tests** | `pytest` | **938 / 938** | Classical, historical, and modern algorithms (528), bounds validation, DoS protections, and FastAPI endpoints (410) |
-| **Web Unit Tests** | `jest` + React Testing Library | **151 / 151** | 16 suites covering React components, Three.js canvas isolation, HUD controls, a11y keyboard dismissal, and audio state |
+| **Python Unit Tests** | `pytest` | **941 / 941** | Classical, historical, and modern algorithms (528), bounds validation, DoS protections, and FastAPI endpoints (413) |
+| **Web Unit Tests** | `jest` + React Testing Library | **152 / 152** | 16 suites covering React components, Three.js canvas isolation, HUD controls, a11y keyboard dismissal, and audio state |
 | **E2E Integration** | `playwright` | Multi-Tier | Full user walkthroughs, timeline navigation, workbench encryption flows, and error recovery |
 | **Code Style** | `pylint` | **10.00 / 10** | Strict adherence to PEP 8, docstrings, type annotations, and resource bounds |
 
@@ -393,7 +393,7 @@ python3 scripts/diagnose.py --verbose
 ### 2. Run Python Unit Tests
 
 ```bash
-# Run all 938 Python tests
+# Run all 941 Python tests
 pytest
 
 # Run tests with verbose output
