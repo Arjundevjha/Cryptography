@@ -2,6 +2,7 @@ import {
   EXHIBIT_CATALOG,
   STATUE_CATALOG,
   WING_CATALOG,
+  type ExhibitCategory,
   type ExhibitChallenge,
   type ExhibitDefaultParams,
 } from '@/src/data/exhibitCatalog';
@@ -16,7 +17,7 @@ export type { ExhibitChallenge, ExhibitDefaultParams };
 export interface CipherExhibit {
   id: string;
   name: string;
-  category: 'Classical' | 'Historical' | 'Modern';
+  category: ExhibitCategory;
   wing: string;
   subtitle: string;
   description: string;
@@ -40,7 +41,7 @@ export interface CipherExhibit {
 export interface MuseumWing {
   id: string;
   name: string;
-  category: 'Classical' | 'Historical' | 'Modern';
+  category: ExhibitCategory;
   description: string;
   cameraPosition: [number, number, number];
   cameraTarget: [number, number, number];
@@ -73,6 +74,9 @@ export interface CryptographicStatue {
 
 export const MUSEUM_WINGS: MuseumWing[] = WING_CATALOG.map((wing) => {
   const layout = WING_LAYOUTS[wing.id];
+  if (!layout) {
+    throw new Error(`Missing 3D layout for wing "${wing.id}"`);
+  }
   return {
     id: wing.id,
     name: wing.name,
@@ -85,6 +89,9 @@ export const MUSEUM_WINGS: MuseumWing[] = WING_CATALOG.map((wing) => {
 
 export const MUSEUM_EXHIBITS: CipherExhibit[] = EXHIBIT_CATALOG.map((entry) => {
   const layout = EXHIBIT_LAYOUTS[entry.id];
+  if (!layout) {
+    throw new Error(`Missing 3D layout for exhibit "${entry.id}"`);
+  }
   return {
     id: entry.id,
     name: entry.name,
@@ -109,6 +116,9 @@ export const MUSEUM_EXHIBITS: CipherExhibit[] = EXHIBIT_CATALOG.map((entry) => {
 
 export const MUSEUM_STATUES: CryptographicStatue[] = STATUE_CATALOG.map((statue) => {
   const layout = STATUE_LAYOUTS[statue.id];
+  if (!layout) {
+    throw new Error(`Missing 3D layout for statue "${statue.id}"`);
+  }
   return {
     id: statue.id,
     name: statue.name,

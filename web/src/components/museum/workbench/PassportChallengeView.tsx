@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { CipherExhibit, ExhibitChallenge } from '../museumData';
-import { getExhibitBySlug } from '@/src/data/exhibitCatalog';
+import { getExhibitById } from '@/src/data/exhibitCatalog';
 import { Award, CheckCircle2, HelpCircle, Send, AlertCircle } from 'lucide-react';
 import { playVaultChime } from '../audio/museumAudio';
 
@@ -45,7 +45,7 @@ interface PassportChallengeViewProps {
 export function PassportChallengeView({ exhibit }: PassportChallengeViewProps) {
   const challenge: ExhibitChallenge =
     exhibit.challenge ||
-    getExhibitBySlug(exhibit.id)?.challenge || {
+    getExhibitById(exhibit.id)?.challenge || {
       prompt: `Verify your mastery of ${exhibit.name} by entering its core cipher name.`,
       ciphertext: exhibit.subtitle,
       hint: `Check the exhibit title: ${exhibit.name}`,

@@ -55,4 +55,14 @@ describe('ExhibitCatalogueClient', () => {
     fireEvent.click(clearBtn);
     expect(screen.getByRole('status')).toHaveTextContent(/showing 25 of 25 exhibits/i);
   });
+
+  it('resyncs UI filter state when searchParams changes externally', () => {
+    mockSearchParams = new URLSearchParams('category=Classical');
+    const { rerender } = render(<ExhibitCatalogueClient exhibits={EXHIBIT_CATALOG} />);
+    expect(screen.getByRole('status')).toHaveTextContent(/showing 7 of 25 exhibits/i);
+
+    mockSearchParams = new URLSearchParams('');
+    rerender(<ExhibitCatalogueClient exhibits={EXHIBIT_CATALOG} />);
+    expect(screen.getByRole('status')).toHaveTextContent(/showing 25 of 25 exhibits/i);
+  });
 });
