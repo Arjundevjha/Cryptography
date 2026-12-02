@@ -26,17 +26,16 @@ export function ApiStatusDot() {
 
   const statusText =
     online === true
-      ? 'Cryptographic Server: Online'
+      ? 'Cipher Service · Online'
       : online === false
-      ? 'Cryptographic Server: Offline'
-      : 'Cryptographic Server: Connecting...';
+      ? 'Cipher Service · Offline'
+      : 'Cipher Service · Connecting…';
 
   return (
     <div
       role="status"
       aria-label={statusText}
       className="select-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0c0e14]/90 backdrop-blur-md border border-stone-800 shadow-lg text-xs font-sans text-stone-300 transition-colors"
-      title={statusText}
     >
       <span
         data-testid="api-status-dot"
@@ -49,7 +48,7 @@ export function ApiStatusDot() {
         }`}
       />
       <span className="sr-only sm:not-sr-only text-[11px] text-stone-300 font-medium">
-        {online === true ? 'Cipher Service · Online' : online === false ? 'Cipher Service · Offline' : 'Connecting…'}
+        {statusText}
       </span>
     </div>
   );

@@ -17,13 +17,13 @@
   4. `feat/arj-13-14-exhibit-detail-pages` (base: `feat/arj-10-12-2d-homepage-catalogue`)
   5. `feat/arj-15-16-metadata-sitemap-a11y-qa` (base: `feat/arj-13-14-exhibit-detail-pages`)
 - Verified quality gates:
-  - `python3 -m pytest -q` (on `feat/arj-33-nist-rfc-kats`): **962 passed**, 5 warnings (`941 passed` on Wave 4 branch before merging `ARJ-33`)
+  - `python3 -m pytest -q` (on `feat/arj-33-nist-rfc-kats`): **963 passed**, 5 warnings (`941 passed` on Wave 4 branch before merging `ARJ-33`)
   - `python3 -m pylint methods/`: **10.00/10**
   - `cd web && npm test -- --watchAll=false`: **22 suites passed**
   - `cd web && npx tsc --noEmit`: **0 errors**
-  - `cd web && npm run lint`: **0 errors**, 11 warnings
+  - `cd web && npm run lint`: **0 errors**, 13 warnings
   - `cd web && npx -y fallow dead-code`: **0 issues**
-  - Playwright E2E (`museum-2d-smoke.spec.ts` + `museum-2d-a11y.spec.ts`): **19/19 passed** (0 `<canvas>`, 0 `.glb` on 2D routes, 0 overflow at 375/390/768/1280, keyboard/landmarks/reduced-motion verified)
+  - Playwright E2E (`museum-2d-smoke.spec.ts` + `museum-2d-a11y.spec.ts`): **22/22 passed** (WebGL disabled on 2D routes, 0 `.glb` requests, 0 overflow at 375/390/768/1280, valid heading hierarchy, skip-link activation, keyboard search/filter/reset, reduced-motion `scrollBehavior === 'auto'`)
   - `Snyk__snyk_code_scan`: **0 issues** across all scanned new/modified files
   - Note: `npm run build` failed locally only because `next/font/google` could not reach `fonts.googleapis.com` in this offline/TLS-restricted environment.
 

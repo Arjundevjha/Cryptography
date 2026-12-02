@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cinzel, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { getSiteUrl } from "@/src/lib/siteUrl";
 import "./globals.css";
 
 const cinzel = Cinzel({
@@ -21,12 +22,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-const BASE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://cryptography-museum.vercel.app');
-
 export const metadata: Metadata = {
-  metadataBase: new URL(BASE_URL),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: 'Cryptography Museum | Interactive Digital Archive',
     template: '%s | Cryptography Museum',

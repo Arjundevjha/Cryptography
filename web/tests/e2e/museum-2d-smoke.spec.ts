@@ -4,12 +4,32 @@ const TWO_D_ROUTES = ['/', '/exhibits', '/exhibits/caesar', '/exhibits/aes'];
 
 test.describe('2D Museum No-WebGL & Route Smoke Tests (ARJ-15)', () => {
   for (const route of TWO_D_ROUTES) {
-    test(`renders ${route} without WebGL canvas or .glb network requests`, async ({ page }) => {
+    test(`renders ${route} cleanly when WebGL is disabled and loads 0 .glb assets`, async ({
+      page,
+    }) => {
       const glbRequests: string[] = [];
       const pageErrors: string[] = [];
 
+      // Explicitly disable WebGL contexts to prove 2D routes never depend on WebGL
+      await page.addInitScript(() => {
+        const origGetContext = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function (
+          contextId: string,
+          ...args: unknown[]
+        ) {
+          if (
+            contextId === 'webgl' ||
+            contextId === 'webgl2' ||
+            contextId === 'experimental-webgl'
+          ) {
+            return null;
+          }
+          return origGetContext.apply(this, [contextId, ...args] as Parameters<typeof origGetContext>);
+        } as typeof origGetContext;
+      });
+
       page.on('request', (req) => {
-        if (req.url().endsWith('.glb')) {
+        if (new URL(req.url()).pathname.endsWith('.glb')) {
           glbRequests.push(req.url());
         }
       });

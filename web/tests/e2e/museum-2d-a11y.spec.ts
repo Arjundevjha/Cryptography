@@ -24,11 +24,36 @@ test.describe('2D Museum Responsive & Accessibility QA (ARJ-16)', () => {
     }
   }
 
-  test('supports keyboard-only navigation, landmarks, search/filter/reset, and reduced motion', async ({
+  for (const route of TARGET_ROUTES) {
+    test(`${route} has valid heading hierarchy (single h1, no skipped levels)`, async ({
+      page,
+    }) => {
+      await page.goto(route);
+      const headings = await page.evaluate(() => {
+        return Array.from(document.querySelectorAll('h1, h2, h3, h4, h5, h6')).map((el) =>
+          Number(el.tagName.slice(1))
+        );
+      });
+
+      expect(headings.filter((lvl) => lvl === 1)).toHaveLength(1);
+      expect(headings[0]).toBe(1);
+      for (let i = 1; i < headings.length; i++) {
+        expect(headings[i] - headings[i - 1]).toBeLessThanOrEqual(1);
+      }
+    });
+  }
+
+  test('supports keyboard-only navigation, skip-link activation, landmarks, search/filter/reset, and reduced motion', async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
+
+    // Reduced motion disables smooth scrolling
+    const scrollBehavior = await page.evaluate(
+      () => getComputedStyle(document.documentElement).scrollBehavior
+    );
+    expect(scrollBehavior).toBe('auto');
 
     // Semantic landmarks present
     await expect(page.locator('header')).toBeVisible();
@@ -36,12 +61,14 @@ test.describe('2D Museum Responsive & Accessibility QA (ARJ-16)', () => {
     await expect(page.locator('main#main-content')).toBeVisible();
     await expect(page.locator('footer')).toBeVisible();
 
-    // Skip link works via Tab
+    // Skip link focuses #main-content when activated via keyboard
     await page.keyboard.press('Tab');
     const skipLink = page.getByRole('link', { name: /skip to main content/i });
     await expect(skipLink).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main#main-content')).toBeFocused();
 
-    // Navigate to catalogue and operate search & reset via keyboard
+    // Navigate to catalogue and operate search, category filter, and reset via keyboard
     await page.goto('/exhibits');
     const searchBox = page.getByRole('searchbox', { name: /search exhibits/i });
     await searchBox.focus();
@@ -52,5 +79,11 @@ test.describe('2D Museum Responsive & Accessibility QA (ARJ-16)', () => {
     await resetBtn.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('main [role="status"]')).toContainText(/showing 25 of 25/i);
+
+    const classicalBtn = page.getByRole('button', { name: /^Classical$/i });
+    await classicalBtn.focus();
+    await page.keyboard.press('Enter');
+    await expect(classicalBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('main [role="status"]')).toContainText(/showing 7 of 25/i);
   });
 });

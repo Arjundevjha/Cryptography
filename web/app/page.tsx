@@ -1,8 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, Box, Library, ShieldCheck, Compass } from 'lucide-react';
 import { EXHIBIT_CATALOG, WING_CATALOG, STATUE_CATALOG } from '@/src/data/exhibitCatalog';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
 
 const FEATURED_IDS = ['caesar', 'enigma', 'diffie-hellman', 'aes'];
 
@@ -15,7 +22,7 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-[#090b10] text-stone-100">
       <SiteHeader activeRoute="home" />
 
-      <main id="main-content" className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {/* Hero Section */}
         <section className="relative border-b border-amber-500/15 bg-gradient-to-b from-[#0e121b] via-[#090b10] to-[#090b10]">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 space-y-8">
