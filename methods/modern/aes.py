@@ -13,6 +13,8 @@ except ImportError:
 
 NONCE_SIZE = 12
 BLOCK_SIZE = 16
+MAX_CTR_PAYLOAD_BYTES = (1 << 32) * BLOCK_SIZE
+
 
 def ctr_crypt_bytes(data: bytes, key: bytes, initial_counter_block: bytes) -> bytes:
     """Encrypt or decrypt raw bytes using AES-CTR with a 16-byte initial counter block.
@@ -38,27 +40,29 @@ def ctr_crypt_bytes(data: bytes, key: bytes, initial_counter_block: bytes) -> by
 
 
 def encrypt(message: str, key: bytes) -> tuple[bytes, bytes]:
-    """Encrypt a message using AES-256-CTR mode.
+    """Encrypt a message using AES-CTR mode (supports 16-, 24-, or 32-byte keys).
 
     Args:
         message: Plaintext message to encrypt
-        key: 32-byte key
+        key: 16-, 24-, or 32-byte AES key
 
     Returns:
         Tuple of (ciphertext, 12-byte nonce)
     """
-    nonce = secrets.token_bytes(NONCE_SIZE)
     plaintext_bytes = message.encode('utf-8')
+    if len(plaintext_bytes) > MAX_CTR_PAYLOAD_BYTES:
+        raise ValueError("Plaintext exceeds 32-bit CTR block limit")
+    nonce = secrets.token_bytes(NONCE_SIZE)
     ciphertext = ctr_crypt_bytes(plaintext_bytes, key, nonce + b"\x00\x00\x00\x00")
     return ciphertext, nonce
 
 
 def decrypt(ciphertext: bytes, key: bytes, nonce: bytes) -> str:
-    """Decrypt a message encrypted with AES-256-CTR mode.
+    """Decrypt a message encrypted with AES-CTR mode (supports 16-, 24-, or 32-byte keys).
 
     Args:
         ciphertext: Encrypted payload bytes
-        key: 32-byte key
+        key: 16-, 24-, or 32-byte AES key
         nonce: 12-byte nonce
 
     Returns:
@@ -66,6 +70,8 @@ def decrypt(ciphertext: bytes, key: bytes, nonce: bytes) -> str:
     """
     if len(nonce) != NONCE_SIZE:
         raise ValueError(f"Nonce must be exactly {NONCE_SIZE} bytes")
+    if len(ciphertext) > MAX_CTR_PAYLOAD_BYTES:
+        raise ValueError("Ciphertext exceeds 32-bit CTR block limit")
     decrypted_bytes = ctr_crypt_bytes(ciphertext, key, nonce + b"\x00\x00\x00\x00")
     return decrypted_bytes.decode('utf-8')
 

@@ -1,5 +1,6 @@
 """Unit tests for methods.modern.ecc (secp256r1 ECDH and ECDSA)."""
 
+import hashlib
 import pytest
 
 from methods.modern import ecc
@@ -95,7 +96,7 @@ def test_ecdsa_deterministic_nonce_and_bounds():
     assert ecc.ecdsa_verify("sample", (sig_sample[0], ecc.P256_N), pub) is False
 
 
-def test_nist_sp800_56a_ecdh_p256_kat():
+def test_rfc5903_ecdh_p256_kat():
     """Verify ECDH P-256 shared-point agreement against RFC 5903 Sec 8.1 / NIST P-256 KAT."""
     d_a = 0xC88F01F510D9AC3F70A292DAA2316DE544E9AAB8AFE84049C62A9C57862D1433
     q_a_expected = (
@@ -107,13 +108,16 @@ def test_nist_sp800_56a_ecdh_p256_kat():
         0xD12DFB5289C8D4F81208B70270398C342296970A0BCCB74C736FC7554494BF63,
         0x56FBF3CA366CC23E8157854C13C58D6AAC23F046ADA30F8353E74F33039872AB,
     )
+    expected_shared_x = 0xD6840F6B42F6EDAFD13116E0E12565202FEF8E9ECE7DCE03812464D04B9442DE
     assert ecc.derive_public_key(d_a) == q_a_expected
     assert ecc.derive_public_key(d_b) == q_b_expected
 
     point_ab, secret_ab = ecc.ecdh_shared_secret(d_a, q_b_expected)
     point_ba, secret_ba = ecc.ecdh_shared_secret(d_b, q_a_expected)
     assert point_ab == point_ba
+    assert point_ab[0] == expected_shared_x
     assert secret_ab == secret_ba
+    assert secret_ab == hashlib.sha256(expected_shared_x.to_bytes(32, "big")).hexdigest()
     assert ecc.is_on_curve(point_ab) is True
 
 

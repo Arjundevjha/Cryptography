@@ -145,3 +145,31 @@ def test_sp800_38a_ctr_kats(name: str, key_hex: str, expected_ct_hex: str):
     ct = ctr_crypt_bytes(plaintext, key, init_counter_block)
     assert ct == expected_ct, name
     assert ctr_crypt_bytes(ct, key, init_counter_block) == plaintext, name
+
+
+def test_ctr_crypt_bytes_edge_and_negative_cases():
+    """Verify ctr_crypt_bytes handles empty/partial blocks, wrap-around, and invalid inputs."""
+    key = bytes.fromhex("2b7e151628aed2a6abf7158809cf4f3c")
+    ctr = bytes.fromhex("f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff")
+
+    # Empty input
+    assert ctr_crypt_bytes(b"", key, ctr) == b""
+
+    # Partial-block lengths (1, 15, 17 bytes)
+    for size in (1, 15, 17):
+        payload = bytes(range(size))
+        encrypted = ctr_crypt_bytes(payload, key, ctr)
+        assert len(encrypted) == size
+        assert ctr_crypt_bytes(encrypted, key, ctr) == payload
+
+    # 128-bit counter wrap-around (0xFF..FF -> 0x00..00)
+    wrap_ctr = b"\xff" * 16
+    two_blocks = b"A" * 32
+    wrapped_ct = ctr_crypt_bytes(two_blocks, key, wrap_ctr)
+    assert ctr_crypt_bytes(wrapped_ct, key, wrap_ctr) == two_blocks
+
+    # Invalid counter block length and invalid key length
+    with pytest.raises(ValueError, match="Initial counter block"):
+        ctr_crypt_bytes(b"abc", key, b"short")
+    with pytest.raises(ValueError):
+        ctr_crypt_bytes(b"abc", b"short-key", ctr)

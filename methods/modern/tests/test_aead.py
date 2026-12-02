@@ -178,6 +178,7 @@ def test_aes_gcm_validation_errors():
             "tag": "76fc6ece0f4e1768cddf8853bb2d551b",
         },
     ],
+    ids=lambda v: v["id"],
 )
 def test_sp800_38d_gcm_kats(vector: dict[str, str]):
     """Verify official NIST SP 800-38D 96-bit IV AES-GCM KAT vectors and 1-bit tampers."""
@@ -195,20 +196,28 @@ def test_sp800_38d_gcm_kats(vector: dict[str, str]):
     assert dec["valid"] is True, vector["id"]
     assert dec["plaintext_hex"] == vector["pt"], vector["id"]
 
-    # 1-bit tag tamper must fail verification
+    # 1-bit tag tamper must fail verification without releasing plaintext
     bad_tag = bytearray(expected_tag)
     bad_tag[-1] ^= 0x01
-    assert aes_gcm_decrypt(expected_ct, key, iv, bytes(bad_tag), aad=aad)["valid"] is False
+    tag_res = aes_gcm_decrypt(expected_ct, key, iv, bytes(bad_tag), aad=aad)
+    assert tag_res["valid"] is False
+    assert tag_res["plaintext"] is None
+    assert "plaintext_hex" not in tag_res
 
-    # 1-bit ciphertext tamper (when non-empty) must fail verification
+    # 1-bit ciphertext tamper (when non-empty) must fail verification without releasing plaintext
     if expected_ct:
         bad_ct = bytearray(expected_ct)
         bad_ct[0] ^= 0x01
-        assert aes_gcm_decrypt(bytes(bad_ct), key, iv, expected_tag, aad=aad)["valid"] is False
+        ct_res = aes_gcm_decrypt(bytes(bad_ct), key, iv, expected_tag, aad=aad)
+        assert ct_res["valid"] is False
+        assert ct_res["plaintext"] is None
+        assert "plaintext_hex" not in ct_res
 
-    # 1-bit AAD tamper (when non-empty) must fail verification
+    # 1-bit AAD tamper (when non-empty) must fail verification without releasing plaintext
     if aad:
         bad_aad = bytearray(aad)
         bad_aad[0] ^= 0x01
-        res = aes_gcm_decrypt(expected_ct, key, iv, expected_tag, aad=bytes(bad_aad))
-        assert res["valid"] is False
+        aad_res = aes_gcm_decrypt(expected_ct, key, iv, expected_tag, aad=bytes(bad_aad))
+        assert aad_res["valid"] is False
+        assert aad_res["plaintext"] is None
+        assert "plaintext_hex" not in aad_res

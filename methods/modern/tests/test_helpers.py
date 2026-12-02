@@ -205,3 +205,16 @@ def test_rfc4231_hmac_sha256_kats():
     assert hmac_sha256(key4, bytes.fromhex("cd" * 50)).hex() == (
         "82558a389a443c0ea4cc819899f2083a85f0faa3e578f8077a2e3ff46729665b"
     )
+    # Test Case 6 (131-byte key > 64-byte SHA-256 block size)
+    key6 = bytes.fromhex("aa" * 131)
+    assert hmac_sha256(key6, b"Test Using Larger Than Block-Size Key - Hash Key First").hex() == (
+        "60e431591ee0b67f0d8a26aacbf5b77f8e0bc6213728c5140546040f0ee37f54"
+    )
+    # Test Case 7 (131-byte key + > 64-byte data)
+    msg7 = (
+        b"This is a test using a larger than block-size key and a larger than "
+        b"block-size data. The key needs to be hashed before being used by the HMAC algorithm."
+    )
+    assert hmac_sha256(key6, msg7).hex() == (
+        "9b09ffa71b942fcb27635fbcd5b0e944bfdc63644f0713938a7f51535c3a35e2"
+    )

@@ -1,7 +1,8 @@
 """Official NIST FIPS 197 and SP 800-38A CBC Known-Answer Tests for symmetric.py."""
 
 from methods.modern.symmetric import (
-    BLOCK_SIZE,
+    cbc_decrypt_blocks,
+    cbc_encrypt_blocks,
     decrypt_block,
     encrypt_block,
     key_expansion,
@@ -82,30 +83,6 @@ def test_sp800_38a_appendix_f25_cbc_aes256():
         "b2eb05e2c39be9fcda6c19078c6a9d1b"
     )
 
-    round_keys = key_expansion(key)
-    prev = iv
-    ct_blocks = []
-    for offset in range(0, len(plaintext), BLOCK_SIZE):
-        block = plaintext[offset:offset + BLOCK_SIZE]
-        xored = (
-            int.from_bytes(block, "big") ^ int.from_bytes(prev, "big")
-        ).to_bytes(BLOCK_SIZE, "big")
-        enc = encrypt_block(xored, round_keys)
-        ct_blocks.append(enc)
-        prev = enc
-
-    ct = b"".join(ct_blocks)
+    ct = cbc_encrypt_blocks(plaintext, key, iv)
     assert ct == expected_ct
-
-    prev = iv
-    pt_blocks = []
-    for offset in range(0, len(ct), BLOCK_SIZE):
-        block = ct[offset:offset + BLOCK_SIZE]
-        dec = decrypt_block(block, round_keys)
-        xored = (
-            int.from_bytes(dec, "big") ^ int.from_bytes(prev, "big")
-        ).to_bytes(BLOCK_SIZE, "big")
-        pt_blocks.append(xored)
-        prev = block
-
-    assert b"".join(pt_blocks) == plaintext
+    assert cbc_decrypt_blocks(ct, key, iv) == plaintext
