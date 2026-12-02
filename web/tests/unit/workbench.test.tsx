@@ -177,7 +177,7 @@ describe('WorkbenchPanel Modular Components & New Exhibits', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/not quite right/i);
 
     // Correct answer
-    fireEvent.change(answerInput, { target: { value: 'vene vidi vici' } });
+    fireEvent.change(answerInput, { target: { value: 'veni vidi vici' } });
     fireEvent.click(submitBtn);
 
     expect(screen.getByText(/STAMP UNLOCKED/i)).toBeInTheDocument();

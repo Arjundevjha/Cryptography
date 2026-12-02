@@ -1,0 +1,118 @@
+import fs from 'fs';
+import path from 'path';
+import {
+  EDUCATIONAL_DISCLAIMER,
+  EXHIBIT_CATALOG,
+  STATUE_CATALOG,
+  WING_CATALOG,
+  getCatalogContentGaps,
+  getExhibitBySlug,
+  getRelatedExhibits,
+  validateExhibitCatalog,
+  type ExhibitCatalogEntry,
+} from '../exhibitCatalog';
+
+describe('Canonical Exhibit Catalog (ARJ-11)', () => {
+  it('exports all 25 exhibits, 3 wings, and 4 statues from one canonical source', () => {
+    expect(EXHIBIT_CATALOG).toHaveLength(25);
+    expect(WING_CATALOG).toHaveLength(3);
+    expect(STATUE_CATALOG).toHaveLength(4);
+  });
+
+  it('passes validateExhibitCatalog on the canonical catalog', () => {
+    const result = validateExhibitCatalog(EXHIBIT_CATALOG);
+    expect(result.valid).toBe(true);
+    expect(result.errors).toEqual([]);
+  });
+
+  it('ensures all IDs and slugs are unique, non-empty, and route-safe', () => {
+    const ids = new Set<string>();
+    const slugs = new Set<string>();
+    const routeSafe = /^[a-z0-9-]+$/;
+
+    for (const exhibit of EXHIBIT_CATALOG) {
+      expect(exhibit.id).toMatch(routeSafe);
+      expect(exhibit.slug).toMatch(routeSafe);
+      expect(exhibit.threeDRoute).toBe(`/3d?exhibit=${exhibit.slug}`);
+      expect(exhibit.educationalOnly).toBe(true);
+      expect(exhibit.disclaimer).toBe(EDUCATIONAL_DISCLAIMER);
+      expect(ids.has(exhibit.id)).toBe(false);
+      expect(slugs.has(exhibit.slug)).toBe(false);
+      ids.add(exhibit.id);
+      slugs.add(exhibit.slug);
+    }
+  });
+
+  it('resolves exhibits by slug and returns undefined for unknown slugs', () => {
+    const caesar = getExhibitBySlug('caesar');
+    expect(caesar).toBeDefined();
+    expect(caesar?.name).toBe('Caesar Cipher');
+
+    expect(getExhibitBySlug('nonexistent-cipher')).toBeUndefined();
+  });
+
+  it('resolves related exhibits to existing canonical entries', () => {
+    const caesar = getExhibitBySlug('caesar');
+    expect(caesar).toBeDefined();
+    const related = getRelatedExhibits(caesar!);
+    expect(related.length).toBeGreaterThan(0);
+    for (const item of related) {
+      expect(item.id).not.toBe(caesar!.id);
+      expect(getExhibitBySlug(item.slug)).toBeDefined();
+    }
+  });
+
+  it('catches duplicate IDs, broken related IDs, self-references, and invalid URLs', () => {
+    const base = EXHIBIT_CATALOG[0];
+    const duplicateEntry: ExhibitCatalogEntry = { ...base };
+    const brokenRelated: ExhibitCatalogEntry = {
+      ...base,
+      id: 'broken-rel',
+      slug: 'broken-rel',
+      relatedExhibits: ['does-not-exist'],
+    };
+    const selfRelated: ExhibitCatalogEntry = {
+      ...base,
+      id: 'self-rel',
+      slug: 'self-rel',
+      relatedExhibits: ['self-rel'],
+    };
+    const badRefUrl: ExhibitCatalogEntry = {
+      ...base,
+      id: 'bad-url',
+      slug: 'bad-url',
+      references: [{ title: 'Bad', url: 'javascript:alert(1)', type: 'other' }],
+    };
+
+    const validation = validateExhibitCatalog([
+      base,
+      duplicateEntry,
+      brokenRelated,
+      selfRelated,
+      badRefUrl,
+    ]);
+
+    expect(validation.valid).toBe(false);
+    expect(validation.errors.some((e) => e.includes('Duplicate exhibit ID'))).toBe(true);
+    expect(validation.errors.some((e) => e.includes('Unknown related exhibit ID'))).toBe(true);
+    expect(validation.errors.some((e) => e.includes('cannot reference itself'))).toBe(true);
+    expect(validation.errors.some((e) => e.includes('Invalid reference URL'))).toBe(true);
+  });
+
+  it('explicitly tracks content gaps without fabricating sources', () => {
+    const gaps = getCatalogContentGaps(EXHIBIT_CATALOG);
+    expect(Array.isArray(gaps)).toBe(true);
+    for (const gap of gaps) {
+      expect(gap.missingReferences || gap.missingLearningObjectives).toBe(true);
+    }
+  });
+
+  it('contains zero Three.js or ThreeMuseumScene imports so 2D routes stay isolated', () => {
+    const source = fs.readFileSync(
+      path.join(__dirname, '..', 'exhibitCatalog.ts'),
+      'utf8'
+    );
+    expect(source).not.toMatch(/from\s+['"]three['"]/);
+    expect(source).not.toMatch(/ThreeMuseumScene/);
+  });
+});
