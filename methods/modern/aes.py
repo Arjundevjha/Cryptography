@@ -14,6 +14,29 @@ except ImportError:
 NONCE_SIZE = 12
 BLOCK_SIZE = 16
 
+def ctr_crypt_bytes(data: bytes, key: bytes, initial_counter_block: bytes) -> bytes:
+    """Encrypt or decrypt raw bytes using AES-CTR with a 16-byte initial counter block.
+
+    Supports 16-, 24-, and 32-byte AES keys (AES-128/192/256) per NIST SP 800-38A.
+    """
+    if len(initial_counter_block) != BLOCK_SIZE:
+        raise ValueError(f"Initial counter block must be exactly {BLOCK_SIZE} bytes")
+    round_keys = key_expansion(key)
+    counter_int = int.from_bytes(initial_counter_block, "big")
+    out_blocks: list[bytes] = []
+
+    for offset in range(0, len(data), BLOCK_SIZE):
+        block = data[offset:offset + BLOCK_SIZE]
+        counter_block = (counter_int % (1 << 128)).to_bytes(BLOCK_SIZE, "big")
+        keystream = encrypt_block(counter_block, round_keys)
+        blen = len(block)
+        xor_int = int.from_bytes(block, "big") ^ int.from_bytes(keystream[:blen], "big")
+        out_blocks.append(xor_int.to_bytes(blen, "big"))
+        counter_int += 1
+
+    return b"".join(out_blocks)
+
+
 def encrypt(message: str, key: bytes) -> tuple[bytes, bytes]:
     """Encrypt a message using AES-256-CTR mode.
 
@@ -24,28 +47,11 @@ def encrypt(message: str, key: bytes) -> tuple[bytes, bytes]:
     Returns:
         Tuple of (ciphertext, 12-byte nonce)
     """
-    round_keys = key_expansion(key)
     nonce = secrets.token_bytes(NONCE_SIZE)
     plaintext_bytes = message.encode('utf-8')
-
-    ciphertext_blocks = []
-    counter = 0
-
-    for i in range(0, len(plaintext_bytes), BLOCK_SIZE):
-        block = plaintext_bytes[i : i + BLOCK_SIZE]
-        # Construct the 16-byte counter block (12-byte nonce + 4-byte counter)
-        counter_block = nonce + counter.to_bytes(4, byteorder='big')
-        keystream = encrypt_block(counter_block, round_keys)
-        # OPTIMIZATION: Convert byte blocks to integers and use C-level bitwise XOR
-        # to eliminate generator iteration/zip overhead (~3.3x speedup per block XOR).
-        blen = len(block)
-        xor_int = int.from_bytes(block, 'big') ^ int.from_bytes(keystream[:blen], 'big')
-        xor_block = xor_int.to_bytes(blen, 'big')
-        ciphertext_blocks.append(xor_block)
-        counter += 1
-
-    ciphertext = b"".join(ciphertext_blocks)
+    ciphertext = ctr_crypt_bytes(plaintext_bytes, key, nonce + b"\x00\x00\x00\x00")
     return ciphertext, nonce
+
 
 def decrypt(ciphertext: bytes, key: bytes, nonce: bytes) -> str:
     """Decrypt a message encrypted with AES-256-CTR mode.
@@ -60,23 +66,7 @@ def decrypt(ciphertext: bytes, key: bytes, nonce: bytes) -> str:
     """
     if len(nonce) != NONCE_SIZE:
         raise ValueError(f"Nonce must be exactly {NONCE_SIZE} bytes")
-    round_keys = key_expansion(key)
-    decrypted_blocks = []
-    counter = 0
-
-    for i in range(0, len(ciphertext), BLOCK_SIZE):
-        block = ciphertext[i : i + BLOCK_SIZE]
-        counter_block = nonce + counter.to_bytes(4, byteorder='big')
-        keystream = encrypt_block(counter_block, round_keys)
-        # OPTIMIZATION: Convert byte blocks to integers and use C-level bitwise XOR
-        # to eliminate generator iteration/zip overhead (~3.3x speedup per block XOR).
-        blen = len(block)
-        xor_int = int.from_bytes(block, 'big') ^ int.from_bytes(keystream[:blen], 'big')
-        xor_block = xor_int.to_bytes(blen, 'big')
-        decrypted_blocks.append(xor_block)
-        counter += 1
-
-    decrypted_bytes = b"".join(decrypted_blocks)
+    decrypted_bytes = ctr_crypt_bytes(ciphertext, key, nonce + b"\x00\x00\x00\x00")
     return decrypted_bytes.decode('utf-8')
 
 def main():

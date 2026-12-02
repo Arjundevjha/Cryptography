@@ -66,16 +66,55 @@ def test_ecdsa_sign_and_verify_roundtrip():
 
 
 def test_ecdsa_deterministic_nonce_and_bounds():
-    """Test ECDSA with a deterministic nonce and out-of-range r/s verification."""
+    """Test ECDSA with RFC 6979 App. A.2.5 P-256 KAT vectors and out-of-range r/s."""
     priv = 0xC9AFA9D845BA75166B5C215767B1D6934E50C3DB36E89B127B8A622B120F6721
+    expected_ux = 0x60FED4BA255A9D31C961EB74C6356D68C049B8923B61FA6CE669622E60F29FB6
+    expected_uy = 0x7903FE1008B8BC99A41AE9E95628BC64F2F1B20C2D7E9F5177A3C294D4462299
+
     pub = ecc.derive_public_key(priv)
-    nonce_k = 0xA6E3C57DD01ABE90086538398355DD4C3B17AA873382B0F24D6129493D8AAD60
-    sig = ecc.ecdsa_sign("sample", priv, nonce_k=nonce_k)
-    assert ecc.ecdsa_verify("sample", sig, pub) is True
+    assert pub == (expected_ux, expected_uy)
+
+    # RFC 6979 Appendix A.2.5: message = "sample"
+    k_sample = 0xA6E3C57DD01ABE90086538398355DD4C3B17AA873382B0F24D6129493D8AAD60
+    r_sample = 0xEFD48B2AACB6A8FD1140DD9CD45E81D69D2C877B56AAF991C34D0EA84EAF3716
+    s_sample = 0xF7CB1C942D657C41D436C7A1B6E29F65F3E900DBB9AFF4064DC4AB2F843ACDA8
+    sig_sample = ecc.ecdsa_sign("sample", priv, nonce_k=k_sample)
+    assert sig_sample == (r_sample, s_sample)
+    assert ecc.ecdsa_verify("sample", sig_sample, pub) is True
+
+    # RFC 6979 Appendix A.2.5: message = "test"
+    k_test = 0xD16B6AE827F17175E040871A1C7EC3500192C4C92677336EC2537ACAEE0008E0
+    r_test = 0xF1ABB023518351CD71D881567B1EA663ED3EFCF6C5132B354F28D3B0B7D38367
+    s_test = 0x019F4113742A2B14BD25926B49C649155F267E60D3814B4C0CC84250E46F0083
+    sig_test = ecc.ecdsa_sign("test", priv, nonce_k=k_test)
+    assert sig_test == (r_test, s_test)
+    assert ecc.ecdsa_verify("test", sig_test, pub) is True
 
     # Out-of-range r or s returns False
-    assert ecc.ecdsa_verify("sample", (0, sig[1]), pub) is False
-    assert ecc.ecdsa_verify("sample", (sig[0], ecc.P256_N), pub) is False
+    assert ecc.ecdsa_verify("sample", (0, sig_sample[1]), pub) is False
+    assert ecc.ecdsa_verify("sample", (sig_sample[0], ecc.P256_N), pub) is False
+
+
+def test_nist_sp800_56a_ecdh_p256_kat():
+    """Verify ECDH P-256 shared-point agreement against RFC 5903 Sec 8.1 / NIST P-256 KAT."""
+    d_a = 0xC88F01F510D9AC3F70A292DAA2316DE544E9AAB8AFE84049C62A9C57862D1433
+    q_a_expected = (
+        0xDAD0B65394221CF9B051E1FECA5787D098DFE637FC90B9EF945D0C3772581180,
+        0x5271A0461CDB8252D61F1C456FA3E59AB1F45B33ACCF5F58389E0577B8990BB3,
+    )
+    d_b = 0xC6EF9C5D78AE012A011164ACB397CE2088685D8F06BF9BE0B283AB46476BEE53
+    q_b_expected = (
+        0xD12DFB5289C8D4F81208B70270398C342296970A0BCCB74C736FC7554494BF63,
+        0x56FBF3CA366CC23E8157854C13C58D6AAC23F046ADA30F8353E74F33039872AB,
+    )
+    assert ecc.derive_public_key(d_a) == q_a_expected
+    assert ecc.derive_public_key(d_b) == q_b_expected
+
+    point_ab, secret_ab = ecc.ecdh_shared_secret(d_a, q_b_expected)
+    point_ba, secret_ba = ecc.ecdh_shared_secret(d_b, q_a_expected)
+    assert point_ab == point_ba
+    assert secret_ab == secret_ba
+    assert ecc.is_on_curve(point_ab) is True
 
 
 def test_ecc_validation_errors():
