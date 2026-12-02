@@ -21,9 +21,18 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://cryptography-museum.vercel.app');
+
 export const metadata: Metadata = {
-  title: "Cryptography Museum | 3D Digital Archive",
-  description: "A living 3D archival museum of secret writing, cryptographic breakthroughs, and mathematical history.",
+  metadataBase: new URL(BASE_URL),
+  title: {
+    default: 'Cryptography Museum | Interactive Digital Archive',
+    template: '%s | Cryptography Museum',
+  },
+  description:
+    'An interactive 2D & 3D archival museum of secret writing, cryptographic breakthroughs, and mathematical history.',
 };
 
 export default function RootLayout({
