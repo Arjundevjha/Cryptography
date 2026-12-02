@@ -115,4 +115,27 @@ describe('Canonical Exhibit Catalog (ARJ-11)', () => {
     expect(source).not.toMatch(/from\s+['"]three['"]/);
     expect(source).not.toMatch(/ThreeMuseumScene/);
   });
+
+  it('has 8 priority exhibits fully sourced with objectives, explanation, security status, and references (ARJ-14)', () => {
+    const priorityIds = [
+      'caesar',
+      'vigenere',
+      'enigma',
+      'lorenz',
+      'diffie-hellman',
+      'rsa',
+      'aes',
+      'sha256',
+    ];
+
+    for (const id of priorityIds) {
+      const entry = getExhibitBySlug(id);
+      expect(entry).toBeDefined();
+      expect(entry!.contentStatus).toBe('sourced');
+      expect(entry!.learningObjectives.length).toBeGreaterThanOrEqual(2);
+      expect(entry!.explanation.length).toBeGreaterThanOrEqual(2);
+      expect(entry!.references.length).toBeGreaterThanOrEqual(2);
+      expect(entry!.modernSecurityStatus.trim().length).toBeGreaterThan(0);
+    }
+  });
 });

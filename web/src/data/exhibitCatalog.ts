@@ -145,16 +145,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['substitution', 'shift', 'monoalphabetic', 'roman', 'modular-arithmetic'],
     difficulty: 'beginner',
     formula: 'E(x) = (x + k) mod 26',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain fixed-shift monoalphabetic substitution using modular arithmetic mod 26.',
+      'Demonstrate why a key space of 25 shifts is trivially broken by exhaustive search and frequency analysis.',
+    ],
+    explanation: [
+      {
+        heading: 'Modular Shift Rule',
+        body: 'Each letter A–Z is mapped to an integer 0–25. Encryption adds a fixed key k modulo 26: E(x) = (x + k) mod 26. Decryption subtracts k modulo 26.',
+      },
+      {
+        heading: 'Cryptanalysis',
+        body: 'Because only 25 non-trivial shifts exist, an attacker can test every shift by hand or match ciphertext letter frequencies against standard language distributions.',
+      },
+    ],
     strengths: ['Simple mental arithmetic for field dispatches without complex equipment.'],
     limitations: [
       'Tiny key space of 25 non-trivial shifts; trivially broken by exhaustive search or frequency analysis.',
     ],
     modernSecurityStatus: 'Obsolete — educational only; broken in milliseconds.',
     relatedExhibits: ['affine', 'vigenere', 'substitution'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'Suetonius, De Vita Caesarum (Divus Julius, Chapter 56)',
+        publisher: 'Perseus Digital Library / Loeb Classical Library',
+        url: 'https://www.perseus.tufts.edu/hopper/text?doc=Suet.+Jul.+56',
+        type: 'archive',
+      },
+      {
+        title: 'The Codebreakers: The Story of Secret Writing',
+        publisher: 'David Kahn (1967, Macmillan)',
+        url: 'https://archive.org/details/codebreakersstor00kahn',
+        type: 'book',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=caesar',
     workbenchId: 'caesar',
     endpoint: {
@@ -235,14 +260,39 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['polyalphabetic', 'tabula-recta', 'kasiski', 'keyword'],
     difficulty: 'beginner',
     formula: 'C_i = (P_i + K_{i mod m}) mod 26',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain how polyalphabetic substitution uses a repeating keyword to vary the shift per position.',
+      'Describe how Kasiski examination and the Index of Coincidence recover the key length m.',
+    ],
+    explanation: [
+      {
+        heading: 'Tabula Recta & Repeating Key',
+        body: 'A keyword of length m is repeated beneath the plaintext. Each plaintext letter P_i is shifted by the alphabet index of K_{i mod m} mod 26, flattening single-letter frequency peaks.',
+      },
+      {
+        heading: 'Breaking Periodic Keys',
+        body: 'Friedrich Kasiski (1863) showed that repeated n-grams in the ciphertext often occur at distances that are multiples of m. Once m is found, each slice is a simple Caesar cipher.',
+      },
+    ],
     strengths: ['Flattens single-letter frequency peaks compared to monoalphabetic ciphers.'],
     limitations: ['Repeating keyword length can be recovered via Kasiski examination or Index of Coincidence.'],
     modernSecurityStatus: 'Obsolete — educational only; repeating keys leak periodic structure.',
     relatedExhibits: ['caesar', 'enigma', 'otp-chacha20'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'La Cifra del Sig. Giovan Battista Bellaso (1553)',
+        publisher: 'Archive.org Historical Collection',
+        url: 'https://archive.org/details/lacifradelsiggi00bellgoog',
+        type: 'archive',
+      },
+      {
+        title: 'Die Geheimschriften und die Dechiffrir-Kunst (Friedrich Kasiski, 1863)',
+        publisher: 'Bavarian State Library / Google Books',
+        url: 'https://books.google.com/books?id=A61AAAAAcAAJ',
+        type: 'book',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=vigenere',
     workbenchId: 'vigenere',
     endpoint: {
@@ -453,16 +503,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['rotor', 'wwii', 'bletchley-park', 'electromechanical', 'reciprocal'],
     difficulty: 'intermediate',
     formula: 'E(x) = P^-1 R_1^-1 R_2^-1 R_3^-1 U R_3 R_2 R_1 P(x)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Trace the signal path through the Steckerbrett plugboard, stepping rotors, and reflector.',
+      'Explain why the reflector guarantees reciprocity while preventing any letter from encrypting to itself.',
+    ],
+    explanation: [
+      {
+        heading: 'Stepping Rotors & Reflector',
+        body: 'Each keypress advances the rightmost rotor before closing an electrical circuit through the plugboard, three rotors, a fixed reflector (Umkehrwalze), and back out in reverse.',
+      },
+      {
+        heading: 'Wartime Cryptanalysis',
+        body: 'Marian Rejewski used permutation cycle theory on repeated message indicators, and Alan Turing & Gordon Welchman built the Bombe to rule out rotor settings against known-plaintext cribs.',
+      },
+    ],
     strengths: ['Reciprocal wiring and stepping rotors created enormous daily key configurations.'],
     limitations: [
       'Reflector involution meant no letter ever encrypted to itself, enabling Bombe crib attacks.',
     ],
     modernSecurityStatus: 'Obsolete — historical cipher broken during WWII.',
     relatedExhibits: ['lorenz', 'vigenere', 'jefferson-disk'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'How Polish Mathematicians Deciphered the Enigma (Marian Rejewski, 1981)',
+        publisher: 'Annals of the History of Computing (IEEE)',
+        url: 'https://ieeexplore.ieee.org/document/4640538',
+        type: 'paper',
+      },
+      {
+        title: 'Bletchley Park Trust — Technical History of the Enigma & Bombe',
+        publisher: 'Bletchley Park',
+        url: 'https://bletchleypark.org.uk/our-story/the-enigma-machine/',
+        type: 'archive',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=enigma',
     workbenchId: 'enigma',
     endpoint: {
@@ -504,14 +579,39 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['stream-cipher', 'teleprinter', 'baudot', 'colossus', 'wwii'],
     difficulty: 'intermediate',
     formula: 'C = P xor Chi xor Psi  (5-bit Baudot ITA2)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Describe how 5-bit ITA2 Baudot characters are XORed with chi and irregular psi pinwheel streams.',
+      'Explain why Bill Tutte’s 1+2 statistical attack motivated the Colossus electronic computer.',
+    ],
+    explanation: [
+      {
+        heading: 'Twelve Pinwheels & Irregular Stepping',
+        body: 'Five chi wheels step on every character, while five psi wheels step only when controlled by two motor (mu) wheels, producing a complex Vernam-style 5-bit keystream.',
+      },
+      {
+        heading: 'Tutte’s Statistical Break & Colossus',
+        body: 'Exploiting a 4,000-character depth transmission and non-uniform psi stepping, Bill Tutte discovered statistical dependencies across adjacent impulses that Colossus could test at electronic speed.',
+      },
+    ],
     strengths: ['Irregular motor-controlled psi stepping produced long keystream periods.'],
     limitations: ['Keystream reuse ("depths") and linear biases enabled statistical breaks on Colossus.'],
     modernSecurityStatus: 'Obsolete — historical cipher broken during WWII.',
     relatedExhibits: ['enigma', 'otp-chacha20', 'adfgvx'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'General Report on Tunny (1945, Declassified Bletchley Park Archive)',
+        publisher: 'The Alan Turing Internet Scrapbook / UK National Archives',
+        url: 'https://www.turing.org.uk/sources/tunny.html',
+        type: 'archive',
+      },
+      {
+        title: 'Colossus: The Secrets of Bletchley Park’s Codebreaking Computers',
+        publisher: 'B. Jack Copeland (Oxford University Press, 2006)',
+        url: 'https://global.oup.com/academic/product/colossus-9780192840554',
+        type: 'book',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=lorenz',
     workbenchId: 'lorenz',
     endpoint: {
@@ -551,8 +651,20 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['asymmetric', 'public-key', 'factorization', 'modular-exponentiation'],
     difficulty: 'intermediate',
     formula: 'C = M^e mod n,  M = C^d mod n,  ed = 1 mod phi(n)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Derive RSA public/private exponents (e, d) from primes p, q and totient phi(n) = (p-1)(q-1).',
+      'Explain why textbook RSA requires OAEP padding in practice and why small primes are insecure.',
+    ],
+    explanation: [
+      {
+        heading: 'Trapdoor Modular Exponentiation',
+        body: 'Given n = p · q, anyone can raise a padded message M to the public exponent e modulo n. Recovering M requires the private exponent d = e⁻¹ mod phi(n), which is infeasible without factoring n.',
+      },
+      {
+        heading: 'Padding & Quantum Threat',
+        body: 'Production RSA always uses randomized OAEP padding (RFC 8017) to prevent deterministic ciphertexts and algebraic attacks. Shor’s quantum algorithm factors n in polynomial time on fault-tolerant quantum hardware.',
+      },
+    ],
     strengths: ['Enables public-key encryption and key transport without pre-shared secrets.'],
     limitations: [
       'Textbook RSA without OAEP padding is malleable; vulnerable to Shor quantum factoring.',
@@ -560,8 +672,21 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     modernSecurityStatus:
       'Widely deployed with OAEP/PSS and >= 2048-bit moduli; transitioning toward post-quantum KEMs.',
     relatedExhibits: ['rsa-signatures', 'diffie-hellman', 'post-quantum-kem'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (Rivest, Shamir, Adleman, 1978)',
+        publisher: 'Communications of the ACM',
+        url: 'https://people.csail.mit.edu/rivest/Rsapaper.pdf',
+        type: 'paper',
+      },
+      {
+        title: 'RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc8017',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=rsa',
     workbenchId: 'rsa',
     endpoint: {
@@ -598,8 +723,20 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['block-cipher', 'symmetric', 'rijndael', 'ctr', 'cbc', 'nist'],
     difficulty: 'intermediate',
     formula: 'State -> AddRoundKey(MixColumns(ShiftRows(SubBytes(S))))',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Trace the four Rijndael round transformations (SubBytes, ShiftRows, MixColumns, AddRoundKey) on a 4×4 byte state.',
+      'Explain why AES-CTR requires unique nonces and why unauthenticated CTR/CBC modes do not detect tampering.',
+    ],
+    explanation: [
+      {
+        heading: 'Substitution-Permutation Rounds',
+        body: 'AES transforms a 128-bit (4×4 byte) state matrix over 10, 12, or 14 rounds (for 128-, 192-, or 256-bit keys) using non-linear S-box substitution, row shifts, GF(2⁸) column mixing, and round-key XOR.',
+      },
+      {
+        heading: 'Modes of Operation',
+        body: 'A block cipher alone only encrypts 16 bytes. Modes like CTR and CBC process arbitrary-length messages, while authenticated modes such as AES-GCM (SP 800-38D) add integrity protection.',
+      },
+    ],
     strengths: ['Strong confusion and diffusion; hardware-accelerated (AES-NI) globally.'],
     limitations: [
       'Unauthenticated CTR/CBC modes do not detect ciphertext tampering; nonce reuse breaks CTR.',
@@ -607,8 +744,21 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     modernSecurityStatus:
       'Current NIST standard (FIPS 197); use authenticated modes such as AES-GCM in production.',
     relatedExhibits: ['aes-gcm', 'otp-chacha20', 'hkdf'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'NIST FIPS 197: Advanced Encryption Standard (AES)',
+        publisher: 'National Institute of Standards and Technology',
+        url: 'https://csrc.nist.gov/pubs/fips/197/final',
+        type: 'standard',
+      },
+      {
+        title: 'NIST SP 800-38A: Recommendation for Block Cipher Modes of Operation',
+        publisher: 'National Institute of Standards and Technology',
+        url: 'https://csrc.nist.gov/pubs/sp/800/38/a/final',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=aes',
     workbenchId: 'aes',
     endpoint: {
@@ -650,16 +800,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['hash', 'digest', 'merkle-damgard', 'nist', 'integrity'],
     difficulty: 'beginner',
     formula: 'H_i = H_{i-1} + Compress(H_{i-1}, M_i)  (256-bit)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Define pre-image resistance, second pre-image resistance, and collision resistance for a 256-bit digest.',
+      'Explain the avalanche effect and why raw Merkle-Damgård hashes need HMAC for keyed authentication.',
+    ],
+    explanation: [
+      {
+        heading: 'Padding & 64-Round Compression',
+        body: 'Input messages are padded to a multiple of 512 bits with a 64-bit length trailer and processed through 64 rounds of bitwise rotations, shifts, and modular additions updating eight 32-bit state words.',
+      },
+      {
+        heading: 'Length-Extension Caution',
+        body: 'Because the final digest exposes the internal compression state, H(secret || message) is vulnerable to length-extension attacks; use HMAC-SHA256 (RFC 2104) for message authentication.',
+      },
+    ],
     strengths: ['Collision and pre-image resistance underpin TLS, code signing, and Merkle trees.'],
     limitations: [
       'Raw Merkle-Damgård construction is susceptible to length-extension attacks unless wrapped in HMAC.',
     ],
     modernSecurityStatus: 'Current NIST standard (FIPS 180-4) for cryptographic hashing.',
     relatedExhibits: ['hmac-hash', 'lamport-merkle', 'hkdf'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'NIST FIPS 180-4: Secure Hash Standard (SHS)',
+        publisher: 'National Institute of Standards and Technology',
+        url: 'https://csrc.nist.gov/pubs/fips/180-4/upd1/final',
+        type: 'standard',
+      },
+      {
+        title: 'RFC 6234: US Secure Hash Algorithms (SHA and SHA-based HMAC and HKDF)',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc6234',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=sha256',
     workbenchId: 'sha256',
     endpoint: {
@@ -743,8 +918,20 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['key-exchange', 'discrete-log', 'asymmetric', 'public-key'],
     difficulty: 'intermediate',
     formula: 'A = g^a mod p,  B = g^b mod p  =>  S = g^(ab) mod p',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Derive the shared secret g^(ab) mod p from public values A = g^a mod p and B = g^b mod p.',
+      'Explain why unauthenticated Diffie-Hellman is vulnerable to Man-in-the-Middle attacks.',
+    ],
+    explanation: [
+      {
+        heading: 'Public Agreement via Discrete Logs',
+        body: 'Alice and Bob agree on a public prime modulus p and generator g. Each picks a secret exponent (a and b) and exchanges g^a mod p and g^b mod p. Both compute g^(ab) mod p without transmitting a or b.',
+      },
+      {
+        heading: 'Authentication Requirement',
+        body: 'An active eavesdropper can intercept and substitute public values unless the exchange is authenticated with digital signatures or certificates, as in TLS 1.3.',
+      },
+    ],
     strengths: ['Establishes shared secrets over public channels without pre-shared keys.'],
     limitations: [
       'Requires authentication (signatures/certificates) to prevent Man-in-the-Middle attacks; vulnerable to Shor quantum algorithm.',
@@ -752,8 +939,21 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     modernSecurityStatus:
       'Ephemeral ECDHE/FFDHE with authentication is used in TLS; quantum-vulnerable long-term.',
     relatedExhibits: ['ecc', 'rsa', 'hkdf'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'New Directions in Cryptography (Whitfield Diffie & Martin E. Hellman, 1976)',
+        publisher: 'IEEE Transactions on Information Theory',
+        url: 'https://ee.stanford.edu/~hellman/publications/24.pdf',
+        type: 'paper',
+      },
+      {
+        title: 'RFC 7919: Negotiated Finite Field Diffie-Hellman Ephemeral Parameters for TLS',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc7919',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=diffie-hellman',
     workbenchId: 'diffie-hellman',
     endpoint: {
