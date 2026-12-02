@@ -7,7 +7,7 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
   const linkBase =
-    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400';
+    'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 whitespace-nowrap';
 
   return (
     <header className="sticky top-0 z-40 border-b border-amber-500/15 bg-[#090b10]/90 backdrop-blur-xl">
@@ -17,20 +17,20 @@ export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
       >
         Skip to main content
       </a>
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex flex-wrap max-w-6xl items-center justify-between gap-2 sm:gap-4 px-3 py-3 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-stone-100 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-md px-1"
+          className="flex items-center gap-2 text-stone-100 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-md px-1 min-w-0"
         >
-          <span className="text-amber-400 text-base" aria-hidden="true">
+          <span className="text-amber-400 text-base shrink-0" aria-hidden="true">
             ◈
           </span>
-          <span className="font-display text-sm sm:text-base tracking-[0.18em] uppercase font-semibold">
+          <span className="font-display text-xs sm:text-base tracking-[0.12em] sm:tracking-[0.18em] uppercase font-semibold truncate">
             Cryptography Museum
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-1.5 sm:gap-2">
+        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
           <Link
             href="/"
             aria-current={activeRoute === 'home' ? 'page' : undefined}

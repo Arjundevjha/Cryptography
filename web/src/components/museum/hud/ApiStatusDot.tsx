@@ -33,10 +33,9 @@ export function ApiStatusDot() {
 
   return (
     <div
-      tabIndex={0}
       role="status"
       aria-label={statusText}
-      className="select-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0c0e14]/90 backdrop-blur-md border border-stone-800 shadow-lg text-xs font-sans text-stone-300 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors cursor-help"
+      className="select-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0c0e14]/90 backdrop-blur-md border border-stone-800 shadow-lg text-xs font-sans text-stone-300 transition-colors"
       title={statusText}
     >
       <span
