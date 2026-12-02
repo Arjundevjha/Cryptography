@@ -43,7 +43,7 @@ test.describe('Mobile, Touch & Accessibility Audit', () => {
     test('Workbench fits mobile viewport with no horizontal overflow and zero runtime errors', async ({ page }) => {
       const { consoleErrors, pageErrors } = await setupCleanRuntime(page);
 
-      await page.goto('/');
+      await page.goto('/3d');
       await expect(page.locator('canvas').first()).toBeVisible({ timeout: 15000 });
 
       await openMapAndSelect(page, /Caesar Cipher/i);
@@ -67,7 +67,7 @@ test.describe('Mobile, Touch & Accessibility Audit', () => {
     test('StatueCuratorialDrawer modal, ARIA tabs, and Escape dismissal on mobile', async ({ page }) => {
       const { consoleErrors, pageErrors } = await setupCleanRuntime(page);
 
-      await page.goto('/');
+      await page.goto('/3d');
       await expect(page.locator('canvas').first()).toBeVisible({ timeout: 15000 });
 
       await openMapAndSelect(page, /Navigate to statue monument Al-Kindi/i);
@@ -105,7 +105,7 @@ test.describe('Mobile, Touch & Accessibility Audit', () => {
   test('Desktop keyboard & ARIA tab accessibility across map dialog and workbench', async ({ page }) => {
     const { consoleErrors, pageErrors } = await setupCleanRuntime(page);
 
-    await page.goto('/');
+    await page.goto('/3d');
     await expect(page.locator('canvas').first()).toBeVisible({ timeout: 15000 });
 
     // Map dialog opens and closes via Escape

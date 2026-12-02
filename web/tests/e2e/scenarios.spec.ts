@@ -3,7 +3,7 @@ import { openExhibit, executeCipher } from './helpers';
 
 test.describe('Tier 4: Real-World Application Scenarios E2E Tests', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
   });
 
   test('TC-T4-SCENARIO-01: Multi-Stage Classical Transmission', async ({ page }) => {

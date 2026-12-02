@@ -3,7 +3,7 @@ import { openExhibit, executeCipher } from './helpers';
 
 test.describe('Tier 3: Pairwise Interactions & Visual Integration E2E Tests', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
   });
 
   test('TC-T3-INTERACT-01 (Parameter State Persistence Across Exhibits)', async ({ page }) => {

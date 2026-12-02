@@ -126,6 +126,12 @@ export function MuseumCanvas() {
 
   useEffect(() => {
     setIsClient(true);
+    if (typeof window !== 'undefined') {
+      const exhibitParam = new URLSearchParams(window.location.search).get('exhibit');
+      if (exhibitParam && MUSEUM_EXHIBITS.some((e) => e.id === exhibitParam)) {
+        setCurrentView(exhibitParam);
+      }
+    }
   }, []);
 
   useEffect(() => {

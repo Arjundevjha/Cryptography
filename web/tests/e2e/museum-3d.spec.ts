@@ -13,7 +13,7 @@ test.describe('3D Cryptography Museum E2E Suite', () => {
     const pageErrors: string[] = [];
     page.on('pageerror', (err) => pageErrors.push(err.message));
 
-    await page.goto('/');
+    await page.goto('/3d');
 
     const canvas = page.locator('canvas').first();
     await expect(canvas).toBeVisible({ timeout: 15000 });
@@ -29,7 +29,7 @@ test.describe('3D Cryptography Museum E2E Suite', () => {
   });
 
   test('New exhibit: Substitution cipher roundtrip via backend', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
     await openExhibitViaMap(page, /Substitution Cipher/i);
 
     await expect(page.getByTestId('exhibit-substitution')).toBeVisible();
@@ -49,7 +49,7 @@ test.describe('3D Cryptography Museum E2E Suite', () => {
   });
 
   test('New exhibit: Multi-Hash Digest & HMAC Sign/Verify', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
     await openExhibitViaMap(page, /Multi-Hash & HMAC/i);
 
     await expect(page.getByTestId('exhibit-hmac-hash')).toBeVisible();
@@ -78,7 +78,7 @@ test.describe('3D Cryptography Museum E2E Suite', () => {
   });
 
   test('New exhibit: Diffie-Hellman Key Exchange', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
     await openExhibitViaMap(page, /Diffie-Hellman Exchange/i);
 
     await expect(page.getByTestId('exhibit-diffie-hellman')).toBeVisible();
@@ -95,7 +95,7 @@ test.describe('3D Cryptography Museum E2E Suite', () => {
   });
 
   test('Guided Tour Mode: All Wings itinerary, Next/Prev, and Escape exit', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
 
     await page.getByRole('button', { name: 'Toggle guided historical tour' }).click();
     const tourBar = page.getByRole('region', { name: 'Guided historical tour' });
@@ -115,7 +115,7 @@ test.describe('3D Cryptography Museum E2E Suite', () => {
   });
 
   test('Frequency Analysis & Step-by-Step Inspector tabs', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
     await openExhibitViaMap(page, /Caesar Cipher/i);
 
     // Cryptanalysis tab
@@ -134,7 +134,7 @@ test.describe('3D Cryptography Museum E2E Suite', () => {
   });
 
   test('Passport Challenge unlocks stamp and persists in localStorage', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
     await openExhibitViaMap(page, /Caesar Cipher/i);
 
     await page.getByRole('tab', { name: /Stamp/i }).click();
@@ -151,7 +151,7 @@ test.describe('3D Cryptography Museum E2E Suite', () => {
 
   test('Mobile viewport responsiveness & touch controls', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
+    await page.goto('/3d');
 
     const canvas = page.locator('canvas').first();
     await expect(canvas).toBeVisible({ timeout: 15000 });
