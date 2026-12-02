@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Search, RotateCcw, ArrowRight, Box, Tag } from 'lucide-react';
@@ -49,32 +49,70 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
   const [difficulty, setDifficulty] = useState<CatalogFilters['difficulty']>(() =>
     parseDifficulty(searchParams.get('difficulty'))
   );
+  const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchParamsKey = searchParams.toString();
 
-  const syncUrl = (next: CatalogFilters) => {
-    const params = new URLSearchParams();
-    if (next.query.trim()) params.set('q', next.query.trim());
-    if (next.category !== 'All') params.set('category', next.category);
-    if (next.difficulty !== 'All') params.set('difficulty', next.difficulty);
-    const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  };
+  // Keep UI state synchronized when URL query parameters change externally (Back/Forward or header links).
+  useEffect(() => {
+    const params = new URLSearchParams(searchParamsKey);
+    const nextQ = params.get('q') ?? '';
+    const nextCat = parseCategory(params.get('category'));
+    const nextDiff = parseDifficulty(params.get('difficulty'));
+    setQuery(nextQ);
+    setCategory(nextCat);
+    setDifficulty(nextDiff);
+  }, [searchParamsKey]);
+
+  useEffect(() => {
+    return () => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, []);
+
+  const syncUrl = useCallback(
+    (next: CatalogFilters) => {
+      const params = new URLSearchParams();
+      if (next.query.trim()) params.set('q', next.query.trim());
+      if (next.category !== 'All') params.set('category', next.category);
+      if (next.difficulty !== 'All') params.set('difficulty', next.difficulty);
+      const qs = params.toString();
+      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [pathname, router]
+  );
 
   const handleQueryChange = (value: string) => {
     setQuery(value);
-    syncUrl({ query: value, category, difficulty });
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
+    debounceTimerRef.current = setTimeout(() => {
+      syncUrl({ query: value, category, difficulty });
+    }, 200);
   };
 
   const handleCategoryChange = (nextCategory: CatalogFilters['category']) => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
     setCategory(nextCategory);
     syncUrl({ query, category: nextCategory, difficulty });
   };
 
   const handleDifficultyChange = (nextDifficulty: CatalogFilters['difficulty']) => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
     setDifficulty(nextDifficulty);
     syncUrl({ query, category, difficulty: nextDifficulty });
   };
 
   const handleReset = () => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
     setQuery(DEFAULT_CATALOG_FILTERS.query);
     setCategory(DEFAULT_CATALOG_FILTERS.category);
     setDifficulty(DEFAULT_CATALOG_FILTERS.difficulty);
@@ -259,6 +297,7 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
                 </Link>
                 <Link
                   href={`/3d?exhibit=${encodeURIComponent(exhibit.slug)}`}
+                  prefetch={false}
                   className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-400 hover:text-stone-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1.5 py-0.5"
                 >
                   <Box className="w-3 h-3" aria-hidden="true" />

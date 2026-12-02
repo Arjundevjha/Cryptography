@@ -57,6 +57,7 @@ export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
           </Link>
           <Link
             href="/3d"
+            aria-current={activeRoute === '3d' ? 'page' : undefined}
             className={`${linkBase} bg-amber-500 text-stone-950 hover:bg-amber-400 font-semibold`}
           >
             <Box className="w-3.5 h-3.5" aria-hidden="true" />

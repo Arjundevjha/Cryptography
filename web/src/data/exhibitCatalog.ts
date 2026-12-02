@@ -19,7 +19,7 @@ export interface ExhibitDefaultParams {
   [key: string]: unknown;
 }
 
-type ExhibitCategory = 'Classical' | 'Historical' | 'Modern';
+export type ExhibitCategory = 'Classical' | 'Historical' | 'Modern';
 type ExhibitDifficulty = 'beginner' | 'intermediate' | 'advanced';
 type ExhibitReferenceType = 'standard' | 'paper' | 'book' | 'archive' | 'other';
 type ExhibitContentStatus = 'sourced' | 'needs-sourcing';
@@ -1569,6 +1569,10 @@ export const STATUE_CATALOG: StatueCatalogEntry[] = [
 
 const ROUTE_SAFE_PATTERN = /^[a-z0-9-]+$/;
 
+export function getExhibitById(id: string): ExhibitCatalogEntry | undefined {
+  return EXHIBIT_CATALOG.find((item) => item.id === id);
+}
+
 export function getExhibitBySlug(slug: string): ExhibitCatalogEntry | undefined {
   return EXHIBIT_CATALOG.find((item) => item.slug === slug);
 }
@@ -1632,6 +1636,18 @@ export function validateExhibitCatalog(
     }
     if (entry.educationalOnly !== true) {
       errors.push(`Exhibit "${entry.id}" must mark educationalOnly: true`);
+    }
+    if (entry.threeDRoute !== `/3d?exhibit=${entry.slug}`) {
+      errors.push(`Exhibit "${entry.id}" has unexpected threeDRoute "${entry.threeDRoute}"`);
+    }
+    if (!entry.endpoint?.encrypt?.trim() || !entry.endpoint?.decrypt?.trim()) {
+      errors.push(`Exhibit "${entry.id}" is missing encrypt/decrypt endpoint paths`);
+    }
+    if (!WING_CATALOG.some((w) => w.name === entry.wing)) {
+      errors.push(`Exhibit "${entry.id}" references unknown wing "${entry.wing}"`);
+    }
+    if (entry.contentStatus === 'sourced' && entry.references.length === 0) {
+      errors.push(`Sourced exhibit "${entry.id}" must include at least one reference`);
     }
 
     for (const ref of entry.references) {
