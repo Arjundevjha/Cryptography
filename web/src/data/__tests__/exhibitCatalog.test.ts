@@ -6,11 +6,17 @@ import {
   STATUE_CATALOG,
   WING_CATALOG,
   getCatalogContentGaps,
+  getExhibitById,
   getExhibitBySlug,
   getRelatedExhibits,
   validateExhibitCatalog,
   type ExhibitCatalogEntry,
 } from '../exhibitCatalog';
+import {
+  MUSEUM_EXHIBITS,
+  MUSEUM_STATUES,
+  MUSEUM_WINGS,
+} from '@/src/components/museum/museumData';
 
 describe('Canonical Exhibit Catalog (ARJ-11)', () => {
   it('exports all 25 exhibits, 3 wings, and 4 statues from one canonical source', () => {
@@ -43,12 +49,23 @@ describe('Canonical Exhibit Catalog (ARJ-11)', () => {
     }
   });
 
-  it('resolves exhibits by slug and returns undefined for unknown slugs', () => {
+  it('resolves exhibits by id and slug and returns undefined for unknown keys', () => {
+    const caesarById = getExhibitById('caesar');
+    expect(caesarById).toBeDefined();
+    expect(caesarById?.name).toBe('Caesar Cipher');
+
     const caesar = getExhibitBySlug('caesar');
     expect(caesar).toBeDefined();
     expect(caesar?.name).toBe('Caesar Cipher');
 
+    expect(getExhibitById('nonexistent-cipher')).toBeUndefined();
     expect(getExhibitBySlug('nonexistent-cipher')).toBeUndefined();
+  });
+
+  it('maintains 1:1 ID parity between canonical catalog and 3D museumData adapter', () => {
+    expect(MUSEUM_EXHIBITS.map((e) => e.id)).toEqual(EXHIBIT_CATALOG.map((e) => e.id));
+    expect(MUSEUM_WINGS.map((w) => w.id)).toEqual(WING_CATALOG.map((w) => w.id));
+    expect(MUSEUM_STATUES.map((s) => s.id)).toEqual(STATUE_CATALOG.map((s) => s.id));
   });
 
   it('resolves related exhibits to existing canonical entries', () => {
