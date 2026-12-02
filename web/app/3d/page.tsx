@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import dynamic from 'next/dynamic';
 
 const MuseumCanvas = dynamic(
@@ -29,7 +30,9 @@ const MuseumCanvas = dynamic(
 export default function ThreeDMuseumPage() {
   return (
     <main className="w-screen h-screen overflow-hidden bg-[#090b10]">
-      <MuseumCanvas />
+      <Suspense fallback={null}>
+        <MuseumCanvas />
+      </Suspense>
     </main>
   );
 }

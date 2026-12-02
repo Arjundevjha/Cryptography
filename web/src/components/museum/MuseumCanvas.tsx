@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useSearchParams } from 'next/navigation';
 import ThreeMuseumScene from './ThreeMuseumScene';
 import { MUSEUM_EXHIBITS, MUSEUM_WINGS, MUSEUM_STATUES } from './museumData';
+import { getExhibitBySlug } from '@/src/data/exhibitCatalog';
 import { MuseumHUD, TourMode, TourStop } from './hud/MuseumHUD';
 import { MobileNavPad, MobileMoveDirection } from './hud/MobileNavPad';
 import { WorkbenchPanel } from './workbench/WorkbenchPanel';
@@ -124,15 +126,20 @@ export function MuseumCanvas() {
 
   const activeTourStops = tourMode === 'wings' ? wingTourStops : HISTORICAL_TOUR_STOPS;
 
+  const searchParams = useSearchParams();
+  const exhibitSlugParam = searchParams?.get('exhibit') ?? null;
+
   useEffect(() => {
     setIsClient(true);
-    if (typeof window !== 'undefined') {
-      const exhibitParam = new URLSearchParams(window.location.search).get('exhibit');
-      if (exhibitParam && MUSEUM_EXHIBITS.some((e) => e.id === exhibitParam)) {
-        setCurrentView(exhibitParam);
-      }
-    }
   }, []);
+
+  useEffect(() => {
+    if (!exhibitSlugParam) return;
+    const matched = getExhibitBySlug(exhibitSlugParam);
+    if (matched) {
+      setCurrentView(matched.id);
+    }
+  }, [exhibitSlugParam]);
 
   useEffect(() => {
     setIsCuratorialCollapsed(false);
