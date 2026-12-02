@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft, Library } from 'lucide-react';
+import { EXHIBIT_CATALOG } from '@/src/data/exhibitCatalog';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
 
@@ -10,13 +11,14 @@ export default function ExhibitNotFound() {
 
       <main
         id="main-content"
-        className="flex-1 mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-16 text-center space-y-5"
+        tabIndex={-1}
+        className="flex-1 mx-auto flex max-w-2xl flex-col items-center justify-center px-4 py-16 text-center space-y-5 focus:outline-none"
       >
         <p className="text-xs font-mono uppercase tracking-[0.22em] text-amber-400">404 • Archive Gap</p>
         <h1 className="font-display text-3xl font-semibold text-stone-100">Exhibit Not Found</h1>
         <p className="text-sm text-stone-300 leading-relaxed">
           The requested cryptographic exhibit could not be located in the museum catalogue. Browse
-          all 25 exhibits or return to the museum overview.
+          all {EXHIBIT_CATALOG.length} exhibits or return to the museum overview.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link

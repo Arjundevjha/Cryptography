@@ -38,14 +38,18 @@ export async function generateMetadata({ params }: ExhibitDetailPageProps): Prom
 
   if (!exhibit) {
     return {
-      title: 'Exhibit Not Found | Cryptography Museum',
+      title: 'Exhibit Not Found',
       description: 'The requested cryptographic exhibit was not found in the museum archive.',
+      robots: { index: false, follow: true },
     };
   }
 
   return {
-    title: `${exhibit.name} | Cryptography Museum`,
+    title: exhibit.name,
     description: exhibit.summary,
+    alternates: {
+      canonical: `/exhibits/${exhibit.slug}`,
+    },
   };
 }
 
@@ -64,17 +68,23 @@ export default async function ExhibitDetailPage({ params }: ExhibitDetailPagePro
     <div className="min-h-screen flex flex-col bg-[#090b10] text-stone-100">
       <SiteHeader activeRoute="exhibits" />
 
-      <main id="main-content" className="flex-1 mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
-        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-stone-400">
-          <Link
-            href="/exhibits"
-            className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Exhibit Catalogue</span>
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="text-stone-200">{exhibit.name}</span>
+      <main id="main-content" tabIndex={-1} className="flex-1 mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 focus:outline-none">
+        <nav aria-label="Breadcrumb" className="mb-6">
+          <ol className="flex items-center gap-2 text-xs text-stone-400">
+            <li>
+              <Link
+                href="/exhibits"
+                className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Exhibit Catalogue</span>
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-stone-200">
+              {exhibit.name}
+            </li>
+          </ol>
         </nav>
 
         <article className="space-y-8">
@@ -124,7 +134,7 @@ export default async function ExhibitDetailPage({ params }: ExhibitDetailPagePro
 
           {/* Educational Disclaimer */}
           <div
-            data-testid="educational-disclaimer"
+            data-testid="exhibit-educational-disclaimer"
             className="flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-950/20 px-4 py-3 text-xs text-amber-200/90"
           >
             <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
@@ -234,12 +244,22 @@ export default async function ExhibitDetailPage({ params }: ExhibitDetailPagePro
               <h3 className="font-display text-base font-semibold text-rose-300">
                 Limitations &amp; Vulnerabilities
               </h3>
-              <ul className="space-y-2 text-sm text-stone-300 list-disc pl-4">
-                {exhibit.limitations.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-                <li>{exhibit.vulnerabilities}</li>
-              </ul>
+              {exhibit.limitations.length > 0 && (
+                <ul className="space-y-2 text-sm text-stone-300 list-disc pl-4">
+                  {exhibit.limitations.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
+              {exhibit.vulnerabilities &&
+                !exhibit.limitations.some(
+                  (lim) => lim.toLowerCase() === exhibit.vulnerabilities.toLowerCase()
+                ) && (
+                  <p className="text-xs text-stone-400 leading-relaxed pt-1 border-t border-stone-800/80">
+                    <span className="font-semibold text-stone-300">Cryptanalysis: </span>
+                    {exhibit.vulnerabilities}
+                  </p>
+                )}
             </div>
           </section>
 
@@ -262,6 +282,7 @@ export default async function ExhibitDetailPage({ params }: ExhibitDetailPagePro
                       className="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
                     >
                       <span>{ref.title}</span>
+                      <span className="sr-only"> (opens in a new tab)</span>
                       <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     </a>
                     {ref.publisher && (

@@ -30,12 +30,13 @@ describe('Exhibit Detail Page (/exhibits/[slug])', () => {
 
   it('generateMetadata returns unique metadata for valid slugs and fallback for invalid slugs', async () => {
     const validMeta = await generateMetadata({ params: Promise.resolve({ slug: 'aes' }) });
-    expect(validMeta.title).toContain('AES Vault');
+    expect(validMeta.title).toBe('AES Vault');
+    expect(validMeta.alternates?.canonical).toBe('/exhibits/aes');
 
     const missingMeta = await generateMetadata({
       params: Promise.resolve({ slug: 'unknown-cipher' }),
     });
-    expect(missingMeta.title).toContain('Not Found');
+    expect(missingMeta.title).toBe('Exhibit Not Found');
   });
 
   it('renders sourced priority exhibit with objectives, explanation, strengths, limitations, references, related exhibits, and 3D CTA', async () => {
@@ -45,7 +46,8 @@ describe('Exhibit Detail Page (/exhibits/[slug])', () => {
     });
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AES Vault');
-    expect(screen.getAllByTestId('educational-disclaimer').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByTestId('exhibit-educational-disclaimer')).toBeInTheDocument();
+    expect(screen.getByTestId('educational-disclaimer')).toBeInTheDocument();
     expect(screen.getByText(/learning objectives/i)).toBeInTheDocument();
     expect(screen.getByText(/how it works/i)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /^strengths$/i })).toBeInTheDocument();

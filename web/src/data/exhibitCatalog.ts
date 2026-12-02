@@ -53,7 +53,6 @@ export interface ExhibitCatalogEntry {
   tags: string[];
   difficulty: ExhibitDifficulty;
   formula?: string;
-  problemStatement?: string;
   learningObjectives: string[];
   explanation: ExhibitContentSection[];
   strengths: string[];
@@ -131,13 +130,13 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     name: 'Caesar Cipher',
     category: 'Classical',
     wing: 'Classical Ciphers Wing',
-    subtitle: 'Monoalphabetic Shift Cipher & Ancient Scytale',
+    subtitle: 'Monoalphabetic Shift Cipher',
     summary:
       'Used by Julius Caesar to protect military communications by shifting letters by a fixed offset.',
     description:
       'Used by Julius Caesar to protect military communications by shifting letters by a fixed offset.',
     historicalContext:
-      'Dating back to 58 BC, Roman commanders used the Scytale (a wooden rod with wrapped parchment) and letter-shift rules to send confidential battlefield dispatches across Gaul.',
+      'Dating back to 58 BC during the Gallic Wars, Julius Caesar used a fixed letter-shift of 3 positions in the alphabet to protect confidential military dispatches, as recorded by Roman historian Suetonius.',
     vulnerabilities:
       'Extremely vulnerable to frequency analysis and brute-force key search (only 25 possible shift keys in the English alphabet).',
     timeline: 'c. 58 BC – Roman Empire Era',
@@ -170,13 +169,15 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
         title: 'Suetonius, De Vita Caesarum (Divus Julius, Chapter 56)',
         publisher: 'Perseus Digital Library / Loeb Classical Library',
         url: 'https://www.perseus.tufts.edu/hopper/text?doc=Suet.+Jul.+56',
+        accessedAt: '2026-12-02',
         type: 'archive',
       },
       {
-        title: 'The Codebreakers: The Story of Secret Writing',
-        publisher: 'David Kahn (1967, Macmillan)',
-        url: 'https://archive.org/details/codebreakersstor00kahn',
-        type: 'book',
+        title: 'Caesar Cipher — Historical & Cryptographic Overview',
+        publisher: 'Encyclopaedia Britannica',
+        url: 'https://www.britannica.com/topic/Caesar-cipher',
+        accessedAt: '2026-12-02',
+        type: 'other',
       },
     ],
     contentStatus: 'sourced',
@@ -280,16 +281,18 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     relatedExhibits: ['caesar', 'enigma', 'otp-chacha20'],
     references: [
       {
-        title: 'La Cifra del Sig. Giovan Battista Bellaso (1553)',
-        publisher: 'Archive.org Historical Collection',
-        url: 'https://archive.org/details/lacifradelsiggi00bellgoog',
-        type: 'archive',
+        title: 'Die Geheimschriften und die Dechiffrir-Kunst (Friedrich Kasiski, 1863)',
+        publisher: 'Austrian National Library (ÖNB Digital)',
+        url: 'https://digital.onb.ac.at/OnbViewer/viewer.faces?doc=ABO_+Z224431001',
+        accessedAt: '2026-12-02',
+        type: 'book',
       },
       {
-        title: 'Die Geheimschriften und die Dechiffrir-Kunst (Friedrich Kasiski, 1863)',
-        publisher: 'Bavarian State Library / Google Books',
-        url: 'https://books.google.com/books?id=A61AAAAAcAAJ',
-        type: 'book',
+        title: 'Vigenère Cipher — Polyalphabetic Substitution History',
+        publisher: 'Encyclopaedia Britannica',
+        url: 'https://www.britannica.com/topic/Vigenere-cipher',
+        accessedAt: '2026-12-02',
+        type: 'other',
       },
     ],
     contentStatus: 'sourced',
@@ -528,12 +531,14 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
         title: 'How Polish Mathematicians Deciphered the Enigma (Marian Rejewski, 1981)',
         publisher: 'Annals of the History of Computing (IEEE)',
         url: 'https://ieeexplore.ieee.org/document/4640538',
+        accessedAt: '2026-12-02',
         type: 'paper',
       },
       {
-        title: 'Bletchley Park Trust — Technical History of the Enigma & Bombe',
-        publisher: 'Bletchley Park',
-        url: 'https://bletchleypark.org.uk/our-story/the-enigma-machine/',
+        title: 'Enigma Cipher Machine Technical Archive',
+        publisher: 'Crypto Museum',
+        url: 'https://www.cryptomuseum.com/crypto/enigma/index.htm',
+        accessedAt: '2026-12-02',
         type: 'archive',
       },
     ],
@@ -599,15 +604,17 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     relatedExhibits: ['enigma', 'otp-chacha20', 'adfgvx'],
     references: [
       {
-        title: 'General Report on Tunny (1945, Declassified Bletchley Park Archive)',
-        publisher: 'The Alan Turing Internet Scrapbook / UK National Archives',
-        url: 'https://www.turing.org.uk/sources/tunny.html',
+        title: 'General Report on Tunny with Emphasis on Statistical Methods (1945)',
+        publisher: 'The Turing Archive for the History of Computing',
+        url: 'https://www.alanturing.net/turing_archive/archive/tunny/tunny_toc.html',
+        accessedAt: '2026-12-02',
         type: 'archive',
       },
       {
         title: 'Colossus: The Secrets of Bletchley Park’s Codebreaking Computers',
         publisher: 'B. Jack Copeland (Oxford University Press, 2006)',
         url: 'https://global.oup.com/academic/product/colossus-9780192840554',
+        accessedAt: '2026-12-02',
         type: 'book',
       },
     ],
