@@ -633,7 +633,7 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     description:
       'Uses stepping mechanical rotors, a plugboard (Steckerbrett), and a reflector to continuously alter substitution paths.',
     historicalContext:
-      'Adopted by the German military during WWII. Broken by Alan Turing, Marian Rejewski, and Bletchley Park cryptanalysts using the electromechanical Bombe machine.',
+      'Adopted by the German military in the 1920s–30s; first broken by Marian Rejewski in 1932, then attacked at Bletchley Park (Turing–Welchman Bombe) during WWII.',
     vulnerabilities:
       'No letter could ever encrypt to itself, a fundamental flaw exploited by Bletchley Park codebreakers along with predictable cribs.',
     timeline: '1918–1945 AD – World War II',
@@ -741,7 +741,7 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
       {
         title: 'General Report on Tunny with Emphasis on Statistical Methods (1945)',
         publisher: 'The Turing Archive for the History of Computing',
-        url: 'https://www.alanturing.net/turing_archive/archive/tunny/tunny_toc.html',
+        url: 'https://www.alanturing.net/turing_archive/archive/index/tunnyreportindex.html',
         accessedAt: '2026-12-02',
         type: 'archive',
       },
@@ -785,7 +785,7 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     description:
       'Utilizes asymmetric key pairs based on the mathematical difficulty of factoring large composite prime products n = p * q.',
     historicalContext:
-      'Published in 1977 by Ron Rivest, Adi Shamir, and Leonard Adleman at MIT. Formed the foundation of modern internet security, TLS/SSL, and digital signatures.',
+      'Introduced in 1977 and published in 1978 by Ron Rivest, Adi Shamir, and Leonard Adleman at MIT. Formed the foundation of modern internet security, TLS/SSL, and digital signatures.',
     vulnerabilities:
       'Shor algorithm on quantum computers can solve prime factorization in polynomial time. Small primes are vulnerable to Fermat or Pollard factorization.',
     timeline: '1977 AD – Digital Era',
@@ -859,7 +859,7 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     description:
       'Rijndael cipher utilizing 128-bit blocks with 128/192/256-bit keys through SubBytes, ShiftRows, MixColumns, and AddRoundKey operations. Supports Counter (CTR) and Cipher Block Chaining (CBC) modes with PKCS#7 padding.',
     historicalContext:
-      'Selected by NIST in 2001 after a 5-year open competition to replace DES. Protects classified government communications and worldwide disk encryption.',
+      'Selected by NIST in October 2000 (standardized as FIPS 197 in 2001) after a 5-year open competition to replace DES. Protects classified government communications and worldwide disk encryption.',
     vulnerabilities:
       'No known practical attack against full AES-128/256. Quantum Grover algorithm reduces effective key security to 64/128 bits. Reusing an IV/nonce leaks P1⊕P2 in CTR mode and reveals identical prefix blocks in CBC mode.',
     timeline: '2001 AD – Present Standard',
@@ -938,7 +938,7 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     description:
       'Produces a deterministic 256-bit (32-byte) hash digest for any arbitrary input message.',
     historicalContext:
-      'Designed by the NSA and published by NIST in 2001 in FIPS PUB 180-2.',
+      'Designed by the NSA and published by NIST in 2002 (draft 2001) in FIPS PUB 180-2.',
     vulnerabilities:
       'Pre-image resistant, second pre-image resistant, collision resistant. No known practical collision.',
     timeline: '2001 AD – Secure Hashing',
