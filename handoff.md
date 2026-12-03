@@ -9,6 +9,8 @@
   - **Wave 3A (`ARJ-19`, `ARJ-20`, branch `feat/arj-19-20-progress-and-checks`)**: Created `web/src/lib/learningProgress.ts` (`cryptography-museum-learning-progress-v1`, strictly separate from `cryptography-museum-passport-v1`, with v0 migration, corrupt-JSON fallback, and `localStorage` error resilience), `useLearningProgress.ts`, `PathCardProgress.tsx`, `PathOverviewClient.tsx` (inline confirmation-gated reset + privacy notice + completion summary), `KnowledgeCheck.tsx` (`<fieldset>`/`<legend>`, `aria-live="polite"`, explanatory feedback), `StepInteractiveClient.tsx`, and unit tests (`learningProgress.test.ts`, `KnowledgeCheck.test.tsx`).
   - **Wave 3B (`ARJ-34`, branch `feat/arj-34-source-remaining-exhibits`)**: Verified live primary references via web search and populated `learningObjectives`, `explanation`, `references` (with `accessedAt`), and `contentStatus: 'sourced'` for all remaining 17 exhibits in `web/src/data/exhibitCatalog.ts`. `getCatalogContentGaps(EXHIBIT_CATALOG)` now returns `[]` across all 25 exhibits.
   - **Wave 4 (`ARJ-21`, branch `feat/arj-21-learning-paths-qa`)**: Added `web/tests/e2e/museum-learn.spec.ts` covering WebGL-disabled rendering, 0 `.glb` requests, full learner journey (wrong -> retry -> right -> reload persistence -> completion summary -> confirmation reset with passport preservation), responsive zero-overflow (`375/390/768/1280`), heading hierarchy, skip-link focus, keyboard-only quiz, and reduced motion. Fixed mobile nav wrapping in `SiteHeader.tsx` for 375px viewports.
+- **Started Sprint 3 (`M4 — TLS 1.3 Protocol Experience`)**:
+  - **Wave 1 (`ARJ-22`, branch `feat/arj-22`)**: Created `web/src/data/tls13Walkthrough.ts` (zero `three` imports) defining the RFC 8446-backed 7-stage Full 1-RTT Handshake walkthrough (`TLS13_STAGES`), `TLS13_KEY_SCHEDULE` (`Early Secret` -> `Handshake Secret` -> `Master Secret` via `HKDF-Extract` / `Derive-Secret` / `HKDF-Expand-Label`), `TLS13_GLOSSARY` (7 core terms), and `validateTls13Walkthrough(stages, catalog)`, plus `web/src/data/__tests__/tls13Walkthrough.test.ts` (9/9 passed).
 
 ## Active State & Branches
 - **Sprint 1 (M2) branches on `origin`**:
@@ -35,5 +37,5 @@
   - `graphify update .`: Updated (`2786 nodes, 4836 edges, 164 communities`)
 
 ## Next Steps (Sprint 3 — `M4 — TLS 1.3 Walkthrough`)
-1. Open/review/merge M2 and M3 PRs into `main` (per Unified Batch Integration policy) and move `ARJ-10`–`ARJ-21`, `ARJ-33`, and `ARJ-34` to `Done`.
-2. Start **M4 (`TLS 1.3 Walkthrough`)**: Inspect Linear issues for M4 before implementation.
+1. `ARJ-22` (`feat/arj-22`): Verified on `feat/arj-22` (`npm test`: 27 suites / 211 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
+2. Proceed to `ARJ-23` (TLS 1.3 handshake timeline & `/protocols/tls-1-3` route), `ARJ-24` (key schedule & cryptographic roles), and `ARJ-25` (glossary, references & accuracy review).
