@@ -16,6 +16,10 @@
     - Created `web/app/protocols/tls-1-3/page.tsx` (Server Component) with `<main id="main-content" tabIndex={-1}>`, bare `metadata` (`title: 'TLS 1.3 Protocol Walkthrough'`, `alternates: { canonical: '/protocols/tls-1-3' }`), educational-only notice (`data-testid="tls-educational-notice"`), and clean commented section slots for `ARJ-24` and `ARJ-25`.
     - Wired `/protocols/tls-1-3` into `web/src/components/site/SiteHeader.tsx` (`activeRoute="protocols"`, `TLS 1.3` link), `web/src/components/site/SiteFooter.tsx`, `web/app/page.tsx`, and `web/app/sitemap.ts`.
     - Added `web/src/components/protocols/__tests__/TlsHandshakeTimeline.test.tsx` and updated `web/app/__tests__/sitemap.test.ts`.
+  - **Wave 3 (`ARJ-24`, branch `feat/arj-24`)**:
+    - Created `web/src/components/protocols/TlsKeyScheduleDiagram.tsx` (`'use client'`, zero `three` imports, zero network requests) rendering the RFC 8446 §7.1 HKDF key schedule ladder (`Early Secret` → `Handshake Secret` → `Handshake Traffic Secrets` → `Master Secret` → `Application Traffic Keys & Per-Record IV`) with `HKDF-Extract`, `Derive-Secret`, and `HKDF-Expand-Label` steps, keyboard-accessible node selection (`aria-current="step"`, `aria-live="polite"`), inputs, transcript-hash context, derived outputs, security properties, conceptual/illustrative labeling (`not wire-compatible`), and explicit cryptographic role separation cards (`Key Establishment (ECDHE)`, `Key Derivation (HKDF)`, `Authentication (Certificate + CertificateVerify)`, `Transcript Integrity (Finished HMAC)`, and `Record Protection (AEAD)`) linking to `/exhibits/hkdf`, `/exhibits/rsa-signatures`, `/exhibits/sha256`, `/exhibits/hmac-hash`, `/exhibits/aes-gcm`, `/exhibits/diffie-hellman`, `/exhibits/ecc`, and `/exhibits/otp-chacha20`.
+    - Integrated `TlsKeyScheduleDiagram` into `web/app/protocols/tls-1-3/page.tsx` under `HKDF Key Schedule & Cryptographic Roles`.
+    - Added `web/src/components/protocols/__tests__/TlsKeyScheduleDiagram.test.tsx` covering RFC 8446 §7.1 progression, node inspection, role separation, exhibit links, deterministic rendering, and zero `three` imports.
 
 ## Active State & Branches
 - **Sprint 1 (M2) branches on `origin`**:
@@ -43,5 +47,6 @@
 
 ## Next Steps (Sprint 3 — `M4 — TLS 1.3 Walkthrough`)
 1. `ARJ-22` (`feat/arj-22`): Merged to `main` (`#452`).
-2. `ARJ-23` (`feat/arj-23`): Implemented and verified (`npm test`: 28 suites / 216 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
-3. Proceed to `ARJ-24` (key schedule & cryptographic roles), `ARJ-25` (glossary, references & accuracy review), and `ARJ-26` (TLS walkthrough accessibility, correctness & regression tests).
+2. `ARJ-23` (`feat/arj-23`): Merged to `main`.
+3. `ARJ-24` (`feat/arj-24`): Implemented and verified (`npm test`: 29 suites / 222 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
+4. Proceed to `ARJ-25` (glossary, references & accuracy review) and `ARJ-26` (TLS walkthrough accessibility, correctness & regression tests).

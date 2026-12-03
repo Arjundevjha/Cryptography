@@ -3,6 +3,7 @@ import { Shield, ShieldAlert } from 'lucide-react';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
 import { TlsHandshakeTimeline } from '@/src/components/protocols/TlsHandshakeTimeline';
+import { TlsKeyScheduleDiagram } from '@/src/components/protocols/TlsKeyScheduleDiagram';
 
 export const metadata: Metadata = {
   title: 'TLS 1.3 Protocol Walkthrough',
@@ -68,7 +69,23 @@ export default function Tls13ProtocolPage() {
           <TlsHandshakeTimeline />
         </section>
 
-        {/* Slot reserved for ARJ-24: TLS 1.3 HKDF Key Schedule & Cryptographic Roles */}
+        <section aria-labelledby="key-schedule-heading" className="space-y-5">
+          <div className="space-y-1">
+            <h2
+              id="key-schedule-heading"
+              className="font-display text-2xl font-semibold text-stone-100"
+            >
+              HKDF Key Schedule &amp; Cryptographic Roles
+            </h2>
+            <p className="text-sm text-stone-400">
+              Inspect how RFC 8446 §7.1 derives Early, Handshake, and Master secrets via HKDF
+              and separates key establishment, authentication, transcript integrity, and AEAD
+              record protection.
+            </p>
+          </div>
+
+          <TlsKeyScheduleDiagram />
+        </section>
 
         {/* Slot reserved for ARJ-25: TLS 1.3 Glossary & Primary RFC References */}
       </main>
