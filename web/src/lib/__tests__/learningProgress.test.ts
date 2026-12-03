@@ -35,7 +35,13 @@ describe('Privacy-Preserving Local Learning Progress (ARJ-19)', () => {
     markStepCompleted('history-of-secret-writing', 'substitution', steps);
     const completed = loadLearningProgress();
     expect(completed.paths['history-of-secret-writing']?.completedStepSlugs).toHaveLength(3);
-    expect(completed.paths['history-of-secret-writing']?.completedAt).toBeTruthy();
+    const savedCompletedAt = completed.paths['history-of-secret-writing']?.completedAt;
+    expect(savedCompletedAt).toBeTruthy();
+
+    // Preserves existing completedAt if a future step is added to allStepSlugs
+    markStepCompleted('history-of-secret-writing', 'scytale', [...steps, 'vigenere']);
+    const afterExpansion = loadLearningProgress();
+    expect(afterExpansion.paths['history-of-secret-writing']?.completedAt).toBe(savedCompletedAt);
   });
 
   it('resets a single path or all paths without touching cryptography-museum-passport-v1', () => {

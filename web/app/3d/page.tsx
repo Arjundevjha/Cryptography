@@ -29,7 +29,7 @@ const MuseumCanvas = dynamic(
 
 export default function ThreeDMuseumPage() {
   return (
-    <main className="w-screen h-screen overflow-hidden bg-[#090b10]">
+    <main id="main-content" tabIndex={-1} className="w-screen h-screen overflow-hidden bg-[#090b10] focus:outline-none">
       <Suspense fallback={null}>
         <MuseumCanvas />
       </Suspense>

@@ -71,12 +71,12 @@ export const LEARNING_PATHS: LearningPath[] = [
         guidedExplanation:
           'The ancient Spartan scytale is a transposition cipher: every letter in the message stays the exact same letter, but its position changes. Wrapping a strip of parchment around a wooden rod of fixed diameter aligns letters along columns; unwrapping the strip scrambles those columns into a linear sequence. Anyone with a rod of the exact same diameter can recover the message, while an interceptor sees only a permutation of the original letters.',
         workedExample: {
-          title: 'Transposing with a 3-row Scytale',
-          input: 'HELPME (6 characters, 3 rows x 2 columns)',
+          title: 'Transposing with a 3-Column Scytale',
+          input: 'HELPME (6 characters, 2 rows x 3 columns)',
           walkthrough: [
-            'Write the plaintext down 3 rows, filling columns left to right: Row 1 = H, E; Row 2 = L, P; Row 3 = M, E.',
-            'Unwrap the strip and read across each row in order: Row 1 (HE) + Row 2 (LP) + Row 3 (ME) — or read row-by-row when written across columns: H M E L P E depending on wrap convention.',
-            'Using standard column-write / row-read on a 3-column grid (width = 3): Row 1 = H E L, Row 2 = P M E -> read columns down: H P, E M, L E.',
+            'Write the plaintext across rows of a 3-column grid (width = 3): Row 1 = H E L, Row 2 = P M E.',
+            'Read down each column from top to bottom: Column 1 = H P, Column 2 = E M, Column 3 = L E.',
+            'Concatenate the column strings to form the ciphertext; wrapping the strip around a 3-column rod aligns the columns back into readable rows.',
           ],
           output: 'HPEMLE (same letter counts: 2x E, 1x H, L, M, P)',
         },
@@ -145,7 +145,7 @@ export const LEARNING_PATHS: LearningPath[] = [
           title: 'Spotting High-Frequency Ciphertext Letters',
           input: 'Ciphertext snippet: "XQZ XQ XQQZ"',
           walkthrough: [
-            'Count symbol frequencies: Q appears 4 times, X appears 3 times, Z appears 3 times.',
+            'Count symbol frequencies: Q appears 4 times, X appears 3 times, Z appears 2 times.',
             'In English, E, T, A, O, I, N dominate long texts, and 2-letter words are often TO, OF, IN, IS, IT.',
             'Mapping the most frequent ciphertext letters and common short-word patterns iteratively reveals the full substitution table.',
           ],

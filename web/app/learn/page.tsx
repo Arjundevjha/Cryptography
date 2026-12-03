@@ -99,6 +99,7 @@ export default function LearnCataloguePage() {
 
               <PathCardProgress
                 pathSlug={path.slug}
+                pathTitle={path.title}
                 stepSlugs={path.steps.map((step) => step.slug)}
               />
             </article>

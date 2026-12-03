@@ -42,9 +42,10 @@ export function PathOverviewClient({
   const totalCount = steps.length;
   const isComplete = totalCount > 0 && completedCount === totalCount;
 
+  const lastVisited = pathState?.lastVisitedStepSlug;
   const resumeSlug =
-    pathState?.lastVisitedStepSlug && validSlugs.has(pathState.lastVisitedStepSlug)
-      ? pathState.lastVisitedStepSlug
+    lastVisited && validSlugs.has(lastVisited) && !completedSet.has(lastVisited)
+      ? lastVisited
       : steps.find((s) => !completedSet.has(s.slug))?.slug ?? steps[0]?.slug;
 
   const hasAnyProgress = completedCount > 0 || Boolean(pathState?.lastVisitedStepSlug);

@@ -160,6 +160,22 @@ describe('Guided Learning Path Curricula (ARJ-17)', () => {
     expect(result.errors.some((e) => e.includes('feedback'))).toBe(true);
   });
 
+  it('contains valid worked-example arithmetic and frequency counts for Scytale and Substitution', () => {
+    const scytale = getLearningStep('history-of-secret-writing', 'scytale')?.step;
+    expect(scytale).toBeDefined();
+    expect(scytale!.workedExample.title).toContain('3-Column');
+    expect(scytale!.workedExample.input).toContain('2 rows x 3 columns');
+    expect(scytale!.workedExample.output).toContain('HPEMLE');
+
+    const substitution = getLearningStep('history-of-secret-writing', 'substitution')?.step;
+    expect(substitution).toBeDefined();
+    const snippet = 'XQZ XQ XQQZ';
+    const countChar = (ch: string) => snippet.split('').filter((c) => c === ch).length;
+    expect(substitution!.workedExample.walkthrough[0]).toContain(`Q appears ${countChar('Q')} times`);
+    expect(substitution!.workedExample.walkthrough[0]).toContain(`X appears ${countChar('X')} times`);
+    expect(substitution!.workedExample.walkthrough[0]).toContain(`Z appears ${countChar('Z')} times`);
+  });
+
   it('contains zero Three.js or 3D scene imports in learningPaths.ts', () => {
     const filePath = path.join(__dirname, '..', 'learningPaths.ts');
     const source = fs.readFileSync(filePath, 'utf-8');

@@ -147,26 +147,6 @@ describe('Canonical Exhibit Catalog (ARJ-11)', () => {
   });
 
   it('has all 25 exhibits sourced with objectives, explanation, security status, and references (ARJ-14 / ARJ-34)', () => {
-    const arj34Ids = new Set([
-      'affine',
-      'playfair',
-      'polybius',
-      'scytale',
-      'substitution',
-      'hmac-hash',
-      'rsa-signatures',
-      'zkp-schnorr',
-      'post-quantum-kem',
-      'ecc',
-      'otp-chacha20',
-      'shamir-secret-sharing',
-      'adfgvx',
-      'jefferson-disk',
-      'aes-gcm',
-      'lamport-merkle',
-      'hkdf',
-    ]);
-
     for (const entry of EXHIBIT_CATALOG) {
       expect(entry.contentStatus).toBe('sourced');
       expect(entry.learningObjectives.length).toBeGreaterThanOrEqual(2);
@@ -174,10 +154,8 @@ describe('Canonical Exhibit Catalog (ARJ-11)', () => {
       expect(entry.references.length).toBeGreaterThanOrEqual(2);
       expect(entry.modernSecurityStatus.trim().length).toBeGreaterThan(0);
 
-      if (arj34Ids.has(entry.id)) {
-        for (const ref of entry.references) {
-          expect(ref.accessedAt).toBeTruthy();
-        }
+      for (const ref of entry.references) {
+        expect(ref.accessedAt).toBeTruthy();
       }
     }
   });

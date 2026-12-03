@@ -6,25 +6,27 @@ import { useLearningProgress } from './useLearningProgress';
 
 interface PathCardProgressProps {
   pathSlug: string;
+  pathTitle: string;
   stepSlugs: string[];
 }
 
-export function PathCardProgress({ pathSlug, stepSlugs }: PathCardProgressProps) {
+export function PathCardProgress({ pathSlug, pathTitle, stepSlugs }: PathCardProgressProps) {
   const store = useLearningProgress();
   const pathState = store.paths[pathSlug];
   const validSlugs = new Set(stepSlugs);
-  const completedCount = (pathState?.completedStepSlugs ?? []).filter((s) =>
-    validSlugs.has(s)
-  ).length;
+  const completedSet = new Set(
+    (pathState?.completedStepSlugs ?? []).filter((s) => validSlugs.has(s))
+  );
+  const completedCount = completedSet.size;
   const totalCount = stepSlugs.length;
   const isComplete = totalCount > 0 && completedCount === totalCount;
   const pct = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;
 
+  const lastVisited = pathState?.lastVisitedStepSlug;
   const resumeSlug =
-    pathState?.lastVisitedStepSlug && validSlugs.has(pathState.lastVisitedStepSlug)
-      ? pathState.lastVisitedStepSlug
-      : stepSlugs.find((slug) => !(pathState?.completedStepSlugs ?? []).includes(slug)) ??
-        stepSlugs[0];
+    lastVisited && validSlugs.has(lastVisited) && !completedSet.has(lastVisited)
+      ? lastVisited
+      : stepSlugs.find((slug) => !completedSet.has(slug)) ?? stepSlugs[0];
 
   const ctaHref =
     completedCount > 0 || pathState?.lastVisitedStepSlug
@@ -55,7 +57,8 @@ export function PathCardProgress({ pathSlug, stepSlugs }: PathCardProgressProps)
           aria-valuenow={completedCount}
           aria-valuemin={0}
           aria-valuemax={totalCount}
-          aria-label={`Progress for ${pathSlug}`}
+          aria-label={`Progress for ${pathTitle}`}
+          aria-valuetext={`${completedCount} of ${totalCount} steps complete`}
           className="h-1.5 w-full rounded-full bg-stone-800 overflow-hidden"
         >
           <div

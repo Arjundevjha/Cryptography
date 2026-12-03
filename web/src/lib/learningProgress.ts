@@ -180,7 +180,9 @@ export function markStepCompleted(
 
   const allCompleted =
     allStepSlugs.length > 0 && allStepSlugs.every((slug) => completedSet.has(slug));
-  const completedAt = allCompleted ? existing.completedAt ?? new Date().toISOString() : null;
+  const completedAt = allCompleted
+    ? existing.completedAt ?? new Date().toISOString()
+    : existing.completedAt;
 
   const next: LearningProgressStore = {
     version: 1,
