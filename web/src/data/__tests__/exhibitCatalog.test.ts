@@ -116,12 +116,25 @@ describe('Canonical Exhibit Catalog (ARJ-11)', () => {
     expect(validation.errors.some((e) => e.includes('Invalid reference URL'))).toBe(true);
   });
 
-  it('explicitly tracks content gaps without fabricating sources', () => {
-    const gaps = getCatalogContentGaps(EXHIBIT_CATALOG);
-    expect(Array.isArray(gaps)).toBe(true);
-    for (const gap of gaps) {
-      expect(gap.missingReferences || gap.missingLearningObjectives).toBe(true);
-    }
+  it('reports zero content gaps across all 25 exhibits and detects synthetic gaps', () => {
+    expect(getCatalogContentGaps(EXHIBIT_CATALOG)).toEqual([]);
+
+    const syntheticUnsourced: ExhibitCatalogEntry = {
+      ...EXHIBIT_CATALOG[0],
+      id: 'unsourced-mock',
+      slug: 'unsourced-mock',
+      references: [],
+      learningObjectives: [],
+      contentStatus: 'needs-sourcing',
+    };
+    const gaps = getCatalogContentGaps([syntheticUnsourced]);
+    expect(gaps).toHaveLength(1);
+    expect(gaps[0]).toEqual({
+      id: 'unsourced-mock',
+      name: EXHIBIT_CATALOG[0].name,
+      missingReferences: true,
+      missingLearningObjectives: true,
+    });
   });
 
   it('contains zero Three.js or ThreeMuseumScene imports so 2D routes stay isolated', () => {
@@ -133,26 +146,39 @@ describe('Canonical Exhibit Catalog (ARJ-11)', () => {
     expect(source).not.toMatch(/ThreeMuseumScene/);
   });
 
-  it('has 8 priority exhibits fully sourced with objectives, explanation, security status, and references (ARJ-14)', () => {
-    const priorityIds = [
-      'caesar',
-      'vigenere',
-      'enigma',
-      'lorenz',
-      'diffie-hellman',
-      'rsa',
-      'aes',
-      'sha256',
-    ];
+  it('has all 25 exhibits sourced with objectives, explanation, security status, and references (ARJ-14 / ARJ-34)', () => {
+    const arj34Ids = new Set([
+      'affine',
+      'playfair',
+      'polybius',
+      'scytale',
+      'substitution',
+      'hmac-hash',
+      'rsa-signatures',
+      'zkp-schnorr',
+      'post-quantum-kem',
+      'ecc',
+      'otp-chacha20',
+      'shamir-secret-sharing',
+      'adfgvx',
+      'jefferson-disk',
+      'aes-gcm',
+      'lamport-merkle',
+      'hkdf',
+    ]);
 
-    for (const id of priorityIds) {
-      const entry = getExhibitBySlug(id);
-      expect(entry).toBeDefined();
-      expect(entry!.contentStatus).toBe('sourced');
-      expect(entry!.learningObjectives.length).toBeGreaterThanOrEqual(2);
-      expect(entry!.explanation.length).toBeGreaterThanOrEqual(2);
-      expect(entry!.references.length).toBeGreaterThanOrEqual(2);
-      expect(entry!.modernSecurityStatus.trim().length).toBeGreaterThan(0);
+    for (const entry of EXHIBIT_CATALOG) {
+      expect(entry.contentStatus).toBe('sourced');
+      expect(entry.learningObjectives.length).toBeGreaterThanOrEqual(2);
+      expect(entry.explanation.length).toBeGreaterThanOrEqual(2);
+      expect(entry.references.length).toBeGreaterThanOrEqual(2);
+      expect(entry.modernSecurityStatus.trim().length).toBeGreaterThan(0);
+
+      if (arj34Ids.has(entry.id)) {
+        for (const ref of entry.references) {
+          expect(ref.accessedAt).toBeTruthy();
+        }
+      }
     }
   });
 });

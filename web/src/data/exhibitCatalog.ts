@@ -217,14 +217,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['substitution', 'monoalphabetic', 'modular-inverse', 'linear'],
     difficulty: 'beginner',
     formula: 'E(x) = (ax + b) mod 26,  gcd(a, 26) = 1',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain why the multiplier a in E(x) = (ax + b) mod 26 must be coprime to 26 (gcd(a, 26) = 1).',
+      'Compute the modular multiplicative inverse a^-1 mod 26 to decrypt an affine ciphertext.',
+    ],
+    explanation: [
+      {
+        heading: 'Linear Transformation Modulo 26',
+        body: 'Each letter A–Z is mapped to an integer 0–25 and transformed by E(x) = (ax + b) mod 26. Decryption applies D(y) = a^-1(y - b) mod 26, which exists if and only if gcd(a, 26) = 1.',
+      },
+      {
+        heading: 'Key Space and Cryptanalysis',
+        body: 'Because only 12 integers in 0..25 are coprime to 26 and b has 26 choices, the affine cipher has just 312 keys (including the identity) and preserves single-letter frequencies.',
+      },
+    ],
     strengths: ['Introduces coprime modular inverses and linear transformations over Z_26.'],
     limitations: ['Only 312 possible keys; preserves single-letter frequency distributions.'],
     modernSecurityStatus: 'Obsolete — educational only; vulnerable to brute force and known-plaintext.',
     relatedExhibits: ['caesar', 'substitution', 'vigenere'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'Affine Cipher — Mathematical Formulation and Cryptanalysis',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Affine_cipher',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+      {
+        title: 'Implementation and Modular Inverse of the Affine Cipher',
+        publisher: 'GeeksforGeeks',
+        url: 'https://www.geeksforgeeks.org/implementation-affine-cipher/',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=affine',
     workbenchId: 'affine',
     endpoint: {
@@ -332,14 +359,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['digraph', 'bigram', 'matrix', 'victorian', 'wwi'],
     difficulty: 'beginner',
     formula: 'Digraph (P_1, P_2) -> Rectangle / Row / Col Shift',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Construct a 5x5 Playfair key square by deduplicating a keyword and merging I/J.',
+      'Apply the same-row, same-column, and rectangle rules to encrypt plaintext digraphs.',
+    ],
+    explanation: [
+      {
+        heading: '5x5 Keyword Matrix Construction',
+        body: 'A keyword is written into a 5x5 grid without duplicate letters (combining I and J into one cell), followed by the remaining letters of the alphabet in order.',
+      },
+      {
+        heading: 'Digraph Substitution Rules',
+        body: 'Plaintext is split into two-letter pairs (inserting X between repeated letters). Pairs in the same row shift right, pairs in the same column shift down, and pairs forming a rectangle swap columns.',
+      },
+    ],
     strengths: ['Masks single-letter frequencies by operating on 600+ digraph pairs.'],
     limitations: ['Vulnerable to digraph frequency analysis and reverse-pair symmetry.'],
     modernSecurityStatus: 'Obsolete — educational only.',
     relatedExhibits: ['polybius', 'adfgvx', 'substitution'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'Playfair Cipher — History and Digraph Rules',
+        publisher: 'Encyclopaedia Britannica',
+        url: 'https://www.britannica.com/topic/Playfair-cipher',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+      {
+        title: 'Playfair Cipher — Wheatstone-Playfair Bigram Substitution',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Playfair_cipher',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=playfair',
     workbenchId: 'playfair',
     endpoint: {
@@ -374,14 +428,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['checkerboard', 'coordinates', 'fractionalization', 'greek'],
     difficulty: 'beginner',
     formula: 'Letter -> (Row in 1..5, Col in 1..5)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Encode and decode letters as (row, column) coordinate pairs on a 5x5 Polybius checkerboard.',
+      'Explain how fractionation reduces a 26-letter alphabet to a 5-symbol signaling alphabet.',
+    ],
+    explanation: [
+      {
+        heading: 'Coordinate Fractionation',
+        body: 'Each letter is mapped to its row and column index (1–5) on a 5x5 square (merging I and J). This converts 25 letters into pairs drawn from just 5 symbols.',
+      },
+      {
+        heading: 'From Torch Telegraphy to Modern Ciphers',
+        body: 'Polybius described the square in his Histories for optical torch signaling. Later ciphers such as ADFGVX and Bifid combined keyed Polybius squares with transposition to diffuse symbols.',
+      },
+    ],
     strengths: ['Converts 26 letters into a 5-symbol alphabet suitable for optical/acoustic signals.'],
     limitations: ['Unkeyed or static square provides no confidentiality against frequency analysis.'],
     modernSecurityStatus: 'Obsolete — educational encoding building block.',
     relatedExhibits: ['playfair', 'adfgvx', 'scytale'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'Polybius Square — Fractionation and Torch Signaling',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Polybius_square',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+      {
+        title: 'Polybius Square Interactive Reference',
+        publisher: 'Interactive Maths',
+        url: 'https://crypto.interactive-maths.com/polybius-square.html',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=polybius',
     workbenchId: 'polybius',
     endpoint: {
@@ -417,14 +498,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['transposition', 'sparta', 'columnar', 'geometric'],
     difficulty: 'beginner',
     formula: 'C[i] = P[(i mod d) * rows + floor(i / d)]',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Distinguish transposition ciphers (permuting character positions) from substitution ciphers.',
+      'Explain why a scytale preserves plaintext letter frequencies and falls to rod-width guessing.',
+    ],
+    explanation: [
+      {
+        heading: 'Geometric Columnar Transposition',
+        body: 'A parchment strip is wound spirally around a wooden rod of fixed diameter d, and the message is written lengthwise along the rod. Unwinding the strip separates adjacent letters by intervals of d.',
+      },
+      {
+        heading: 'Plutarch and Cryptanalytic Weakness',
+        body: 'Described by Plutarch in Life of Lysander, the scytale requires both parties to share a matching rod diameter. An interceptor can test every small integer width until readable text emerges.',
+      },
+    ],
     strengths: ['Demonstrates pure transposition without altering letter identities.'],
     limitations: ['Key space is bounded by small integer rod widths; trivially brute-forced.'],
     modernSecurityStatus: 'Obsolete — educational only.',
     relatedExhibits: ['caesar', 'polybius', 'adfgvx'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'Scytale — Ancient Spartan Transposition Cipher',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Scytale',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+      {
+        title: 'Plutarch, Life of Lysander (Chapter 19) — Historical Context',
+        publisher: 'Antigone Journal',
+        url: 'https://antigonejournal.com/2023/08/spartan-scytale/',
+        accessedAt: '2026-12-03',
+        type: 'archive',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=scytale',
     workbenchId: 'scytale',
     endpoint: {
@@ -461,14 +569,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['substitution', 'monoalphabetic', 'frequency-analysis', 'permutation'],
     difficulty: 'beginner',
     formula: 'E(x) = pi(x),  pi in S_26  (|S_26| = 26!)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain why a 26! (~4 x 10^26) key space does not protect monoalphabetic substitution from frequency analysis.',
+      'Describe Al-Kindi’s statistical method of matching ciphertext symbol frequencies and common digrams to plaintext.',
+    ],
+    explanation: [
+      {
+        heading: 'Fixed 1-to-1 Alphabet Permutation',
+        body: 'Each plaintext letter maps to a unique ciphertext letter via a secret permutation of the 26-letter alphabet. While exhaustive key search is infeasible, every occurrence of a letter maps identically.',
+      },
+      {
+        heading: 'Al-Kindi and Frequency Analysis',
+        body: 'In his 9th-century treatise on deciphering cryptographic messages, Al-Kindi showed that natural language letter frequencies (such as E, T, A, O in English) and common short words leak the substitution table.',
+      },
+    ],
     strengths: ['26! (~4e26) permutations defeat naive exhaustive key search.'],
     limitations: ['Completely broken by statistical frequency analysis and pattern matching.'],
     modernSecurityStatus: 'Obsolete — educational only.',
     relatedExhibits: ['caesar', 'affine', 'vigenere'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'Substitution Cipher — Monoalphabetic Permutations and Cryptanalysis',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Substitution_cipher',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+      {
+        title: 'Al-Kindi and the Birth of Cryptanalysis',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Al-Kindi#Cryptography',
+        accessedAt: '2026-12-03',
+        type: 'archive',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=substitution',
     workbenchId: 'substitution',
     endpoint: {
@@ -878,14 +1013,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['hmac', 'mac', 'sha256', 'sha3', 'blake2', 'md5'],
     difficulty: 'intermediate',
     formula: "HMAC(K, m) = H((K' xor opad) || H((K' xor ipad) || m))",
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain why naive H(K || m) fails against length-extension attacks on Merkle-Damgård hashes.',
+      'Trace the nested inner (ipad = 0x36) and outer (opad = 0x5c) key-padding structure of HMAC.',
+    ],
+    explanation: [
+      {
+        heading: 'Preventing Length-Extension Attacks',
+        body: 'In Merkle-Damgård hashes like SHA-256, H(K || m) leaks the internal compression state, allowing an attacker to append extra data. HMAC wraps the inner hash inside a second outer hash with a separate padded key.',
+      },
+      {
+        heading: 'Standardized Authentication (RFC 2104 & RFC 4231)',
+        body: 'Keys shorter than the 64-byte SHA-256 block size are zero-padded; longer keys are hashed first. Verification must use constant-time tag comparison to prevent timing side-channel leaks.',
+      },
+    ],
     strengths: ['Prevents length-extension attacks and authenticates messages with a shared key.'],
     limitations: ['MD5/SHA-1 comparison algorithms are broken for collision resistance.'],
     modernSecurityStatus: 'HMAC-SHA256 is current standard; MD5 and SHA-1 are deprecated.',
     relatedExhibits: ['sha256', 'hkdf', 'aes-gcm'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'RFC 2104: HMAC: Keyed-Hashing for Message Authentication',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc2104',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+      {
+        title: 'RFC 4231: Identifiers and Test Vectors for HMAC-SHA-224, HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc4231',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=hmac-hash',
     workbenchId: 'hmac-hash',
     endpoint: {
@@ -998,14 +1160,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['signatures', 'rsa', 'authentication', 'non-repudiation'],
     difficulty: 'intermediate',
     formula: 's = H(m)^d mod n,  Verify: H(m) == s^e mod n',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Distinguish RSA digital signatures (signing with the signer private key d) from RSA encryption (encrypting with the recipient public key e).',
+      'Explain why modern RSA signatures hash the message first and require randomized PSS padding (RFC 8017).',
+    ],
+    explanation: [
+      {
+        heading: 'Signing vs. Encrypting',
+        body: 'A digital signature proves authenticity and integrity without hiding the message. The signer computes a hash digest H(m) and applies their private exponent d, while anyone with the public key (n, e) verifies s^e mod n.',
+      },
+      {
+        heading: 'Why PSS Padding Is Required',
+        body: 'Raw textbook RSA signatures are algebraically malleable (s1 * s2 = (m1 * m2)^d mod n). RFC 8017 (PKCS #1 v2.2) and NIST FIPS 186-5 standardize RSASSA-PSS with probabilistic salt padding.',
+      },
+    ],
     strengths: ['Provides public verifiability and signer authentication.'],
     limitations: ['Requires probabilistic padding (PSS) in production; quantum-vulnerable.'],
     modernSecurityStatus: 'Standardized in RFC 8017 (RSA-PSS); quantum-vulnerable long-term.',
     relatedExhibits: ['rsa', 'ecc', 'lamport-merkle'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'RFC 8017: PKCS #1: RSA Cryptography Specifications Version 2.2',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc8017',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+      {
+        title: 'FIPS 186-5: Digital Signature Standard (DSS)',
+        publisher: 'NIST',
+        url: 'https://csrc.nist.gov/pubs/fips/186-5/final',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=rsa-signatures',
     workbenchId: 'rsa-signatures',
     endpoint: {
@@ -1043,14 +1232,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['zkp', 'schnorr', 'zero-knowledge', 'discrete-log'],
     difficulty: 'advanced',
     formula: 't = g^r,  c <- Z_q,  s = r + c*x mod q  =>  g^s == t * y^c',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Trace the three-move Sigma protocol (Commitment, Challenge, Response) of a Schnorr proof of knowledge.',
+      'Explain why reusing the commitment nonce r across two challenges leaks the secret witness x.',
+    ],
+    explanation: [
+      {
+        heading: 'Three-Move Zero-Knowledge Identification',
+        body: 'The Prover commits to random r via t = g^r mod p, receives a random challenge c from the Verifier, and responds with s = r + c*x mod q. The Verifier checks g^s ≡ t * y^c (mod p) without ever learning x.',
+      },
+      {
+        heading: 'Fiat-Shamir and Non-Interactive Proofs',
+        body: 'Replacing the Verifier challenge c with a cryptographic hash H(g || y || t || m) turns the interactive identification scheme into a non-interactive zero-knowledge proof (RFC 8235) or Schnorr digital signature.',
+      },
+    ],
     strengths: ['Proves knowledge of a secret without leaking it; linear signature aggregation.'],
     limitations: ['Commitment nonce reuse immediately reveals the secret witness x.'],
     modernSecurityStatus: 'Active modern primitive (e.g., BIP-340 Schnorr signatures, Sigma protocols).',
     relatedExhibits: ['diffie-hellman', 'ecc', 'shamir-secret-sharing'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'RFC 8235: Schnorr Non-interactive Zero-Knowledge Proof',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc8235',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+      {
+        title: 'Schnorr Signature — Identification Scheme and Fiat-Shamir Transform',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Schnorr_signature',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=zkp-schnorr',
     workbenchId: 'zkp-schnorr',
     endpoint: {
@@ -1088,14 +1304,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['post-quantum', 'lattice', 'ml-kem', 'lwe', 'fips-203'],
     difficulty: 'advanced',
     formula: 't = A*s + e (mod q)   [NIST FIPS 203]',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain why Shor’s algorithm threatens RSA/ECC ("harvest now, decrypt later") and motivates lattice-based KEMs.',
+      'Describe how Encaps(ek) and Decaps(dk, ct) establish a shared secret in NIST FIPS 203 (ML-KEM).',
+    ],
+    explanation: [
+      {
+        heading: 'Module Learning With Errors (MLWE)',
+        body: 'ML-KEM hides a secret vector s inside noisy linear lattice equations t = A*s + e (mod q). Without the small noise term e, solving for s is trivial Gaussian elimination; with bounded noise, the problem resists known classical and quantum algorithms.',
+      },
+      {
+        heading: 'Key Encapsulation vs. Direct Encryption',
+        body: 'Rather than encrypting arbitrary messages directly, ML-KEM encapsulates a fresh random shared secret into a ciphertext ct. Protocols like TLS 1.3 pair ML-KEM with X25519 and HKDF to derive AES-GCM session keys.',
+      },
+    ],
     strengths: ['Believed resistant to both classical and quantum (Shor) cryptanalysis.'],
     limitations: ['Larger public keys/ciphertexts than ECDH; careful side-channel hardening required.'],
     modernSecurityStatus: 'Current NIST Post-Quantum Standard (FIPS 203, 2024).',
     relatedExhibits: ['lamport-merkle', 'diffie-hellman', 'rsa'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard',
+        publisher: 'NIST',
+        url: 'https://csrc.nist.gov/pubs/fips/203/final',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+      {
+        title: 'Kyber / ML-KEM — Lattice-Based Key Encapsulation',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Kyber',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=post-quantum-kem',
     workbenchId: 'post-quantum-kem',
     endpoint: {
@@ -1133,14 +1376,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['ecc', 'ecdh', 'ecdsa', 'p-256', 'elliptic-curve'],
     difficulty: 'advanced',
     formula: 'y^2 = x^3 + ax + b (mod p),  Q = d * G',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Distinguish ECDH (key exchange) from ECDSA (digital signatures) over elliptic curve groups.',
+      'Explain why 256-bit ECC provides ~128-bit classical security and why ECDSA nonce reuse leaks the private key.',
+    ],
+    explanation: [
+      {
+        heading: 'Elliptic Curve Group Arithmetic',
+        body: 'Points on y^2 = x^3 + ax + b (mod p) form an abelian group under chord-and-tangent point addition. Scalar multiplication Q = d*G is fast via double-and-add, while inverting Q to find d (ECDLP) lacks known sub-exponential classical attacks.',
+      },
+      {
+        heading: 'Deterministic Nonces and Primitive Separation',
+        body: 'ECDH derives a shared secret point S = d_A * Q_B, whereas ECDSA signs message digests using a per-signature nonce k. Reusing k across two signatures leaks d directly, motivating deterministic nonces (RFC 6979).',
+      },
+    ],
     strengths: ['256-bit ECC matches ~3072-bit RSA classical security with faster operations.'],
     limitations: ['ECDSA nonce reuse leaks private keys; quantum-vulnerable long-term.'],
     modernSecurityStatus: 'Current standard in TLS 1.3 (ECDHE/ECDSA); quantum-vulnerable long-term.',
     relatedExhibits: ['diffie-hellman', 'rsa-signatures', 'hkdf'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'RFC 6090: Fundamental Elliptic Curve Cryptography Algorithms',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc6090',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+      {
+        title: 'FIPS 186-5: Digital Signature Standard (ECDSA & EdDSA)',
+        publisher: 'NIST',
+        url: 'https://csrc.nist.gov/pubs/fips/186-5/final',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=ecc',
     workbenchId: 'ecc',
     endpoint: {
@@ -1178,8 +1448,20 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['stream-cipher', 'one-time-pad', 'chacha20', 'arx', 'shannon'],
     difficulty: 'intermediate',
     formula: 'OTP: C = P xor K  |  ChaCha20: ARX(a, b, c, d) x 20',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'State Shannon’s three conditions for perfect secrecy in a One-Time Pad (true random key, length >= plaintext, never reused).',
+      'Explain how ChaCha20 uses Add-Rotate-XOR (ARX) quarter-rounds to generate a constant-time pseudorandom keystream.',
+    ],
+    explanation: [
+      {
+        heading: 'Information-Theoretic Secrecy (OTP)',
+        body: 'In 1949 Claude Shannon proved that XORing plaintext with a uniformly random, single-use key at least as long as the message reveals zero information about the plaintext—but any key reuse leaks P1 XOR P2.',
+      },
+      {
+        heading: 'ChaCha20-Poly1305 in Software (RFC 8439)',
+        body: 'ChaCha20 expands a 256-bit key, 96-bit nonce, and 32-bit counter through 20 rounds of 32-bit addition, rotation, and XOR—avoiding table-lookup cache-timing side channels and pairing with Poly1305 for AEAD.',
+      },
+    ],
     strengths: [
       'OTP achieves information-theoretic secrecy; ChaCha20 runs fast in constant-time software.',
     ],
@@ -1187,8 +1469,23 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     modernSecurityStatus:
       'ChaCha20-Poly1305 (RFC 8439) is a current TLS 1.3 standard; OTP is impractical at scale.',
     relatedExhibits: ['aes', 'aes-gcm', 'lorenz'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'RFC 8439: ChaCha20 and Poly1305 for IETF Protocols',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc8439',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+      {
+        title: 'Communication Theory of Secrecy Systems (Claude Shannon, 1949)',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Communication_Theory_of_Secrecy_Systems',
+        accessedAt: '2026-12-03',
+        type: 'paper',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=otp-chacha20',
     workbenchId: 'otp-chacha20',
     endpoint: {
@@ -1226,14 +1523,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['threshold', 'secret-sharing', 'lagrange', 'polynomial'],
     difficulty: 'intermediate',
     formula: 'f(x) = S + a1*x + ... + a_{k-1}*x^{k-1} (mod p)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain how a degree-(k-1) polynomial over GF(p) enables (k, n) threshold secret sharing.',
+      'Prove why k - 1 shares reveal zero information about the secret constant term S.',
+    ],
+    explanation: [
+      {
+        heading: 'Polynomial Construction Over GF(p)',
+        body: 'To split secret S into n shares with threshold k, choose k - 1 uniformly random coefficients over a prime field GF(p) to form f(x) with f(0) = S, then evaluate (i, f(i)) for i = 1..n.',
+      },
+      {
+        heading: 'Lagrange Interpolation & Perfect Threshold Secrecy',
+        body: 'Any k distinct points uniquely determine f(x) via Lagrange interpolation to recover f(0) = S. With only k - 1 points, every candidate secret S in GF(p) corresponds to a valid polynomial, yielding information-theoretic secrecy.',
+      },
+    ],
     strengths: ['Information-theoretically secure against fewer than k colluding share holders.'],
     limitations: ['Dealer is a single point of trust during splitting unless distributed keygen is used.'],
     modernSecurityStatus: 'Active modern threshold primitive in HSMs and MPC systems.',
     relatedExhibits: ['zkp-schnorr', 'rsa', 'ecc'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'How to Share a Secret (Adi Shamir, 1979)',
+        publisher: 'Communications of the ACM',
+        url: 'https://dl.acm.org/doi/10.1145/359168.359176',
+        accessedAt: '2026-12-03',
+        type: 'paper',
+      },
+      {
+        title: "Shamir's Secret Sharing — Threshold Cryptography",
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=shamir-secret-sharing',
     workbenchId: 'shamir-secret-sharing',
     endpoint: {
@@ -1271,14 +1595,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['wwi', 'fractionation', 'transposition', 'polybius', 'morse'],
     difficulty: 'intermediate',
     formula: 'M -> {A,D,F,G,V,X}^2 -> Keyed Columnar Readout',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Trace the two-stage ADFGVX encryption: 6x6 Polybius fractionation followed by keyed columnar transposition.',
+      'Explain why A, D, F, G, V, X were selected for WWI Morse radio transmission and how Painvin broke reused keys.',
+    ],
+    explanation: [
+      {
+        heading: '6x6 Fractionation for Morse Radio',
+        body: 'Each plaintext letter or digit (36 symbols) maps to a pair of coordinates from {A, D, F, G, V, X}—six letters whose Morse code patterns are maximally distinct to reduce radio transcription errors.',
+      },
+      {
+        heading: 'Keyed Columnar Transposition',
+        body: 'The fractionated stream is written into rows beneath a transposition keyword and read out by alphabetical column order, separating each symbol’s two coordinate halves across the ciphertext.',
+      },
+    ],
     strengths: ['Early combination of substitution (fractionation) and transposition (diffusion).'],
     limitations: ['Reused transposition keys and stereotyped headers enabled Painvin’s cryptanalysis.'],
     modernSecurityStatus: 'Obsolete — historical cipher broken in 1918.',
     relatedExhibits: ['polybius', 'scytale', 'enigma'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'ADFGVX Cipher — WWI Fractionating Transposition',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/ADFGVX_cipher',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+      {
+        title: 'ADFGVX Cipher Mechanics and Cryptanalysis',
+        publisher: 'Interactive Maths',
+        url: 'https://crypto.interactive-maths.com/adfgvx-cipher.html',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=adfgvx',
     workbenchId: 'adfgvx',
     endpoint: {
@@ -1316,14 +1667,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['mechanical', 'wheel-cipher', 'polyalphabetic', 'm-94'],
     difficulty: 'intermediate',
     formula: 'C_i = Wheel_{order[i]}[(pos(P_i) + offset) mod 26]',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain how ordering 36 scrambled alphabet disks on a spindle creates a polyalphabetic cipher.',
+      'Describe how selecting any alternative row along the cylinder produces ciphertext decrypted by scanning rows.',
+    ],
+    explanation: [
+      {
+        heading: '36-Wheel Mechanical Polyalphabetic Cylinder',
+        body: 'Thomas Jefferson’s 1795 wheel cipher mounts 36 wooden disks, each inscribed with a different scrambled 26-letter alphabet, onto an iron axle. The secret key is the specific ordering of the disks.',
+      },
+      {
+        heading: 'Row Alignment and M-94 Legacy',
+        body: 'To encrypt, the sender rotates the disks to spell plaintext on one row and copies any other row as ciphertext. The recipient aligns the ciphertext on one row and scans the remaining 25 rows for the readable plaintext.',
+      },
+    ],
     strengths: ['Ahead of its time; 36! wheel orderings resisted 19th-century cryptanalysis.'],
     limitations: ['Static wheel wirings can be reconstructed from known-plaintext cribs.'],
     modernSecurityStatus: 'Obsolete — historical mechanical cipher.',
     relatedExhibits: ['enigma', 'vigenere', 'lorenz'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'Wheel Cipher — Thomas Jefferson Encyclopedia',
+        publisher: 'Monticello',
+        url: 'https://www.monticello.org/research-education/thomas-jefferson-encyclopedia/wheel-cipher/',
+        accessedAt: '2026-12-03',
+        type: 'archive',
+      },
+      {
+        title: 'Jefferson Disk (Bazeries Cylinder)',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Jefferson_disk',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=jefferson-disk',
     workbenchId: 'jefferson-disk',
     endpoint: {
@@ -1361,14 +1739,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['aead', 'aes-gcm', 'ghash', 'tls-1.3', 'nist'],
     difficulty: 'advanced',
     formula: 'Tag = GHASH(H, AAD, C) xor E_K(J0)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Explain how AES-GCM combines AES-CTR confidentiality with GHASH authentication over GF(2^128) for both ciphertext and AAD.',
+      'Demonstrate why 96-bit nonce uniqueness under a given key is mandatory to prevent keystream XOR leaks and GHASH forgery.',
+    ],
+    explanation: [
+      {
+        heading: 'Authenticated Encryption with Associated Data (AEAD)',
+        body: 'AES-GCM encrypts plaintext with AES-CTR and authenticates both unencrypted Additional Authenticated Data (AAD) and ciphertext using GHASH polynomial multiplication in GF(2^128). Any 1-bit tamper causes tag verification to fail before plaintext is released.',
+      },
+      {
+        heading: 'Catastrophic Nonce Reuse',
+        body: 'Reusing a nonce under the same key repeats the CTR keystream (exposing P1 XOR P2) and reveals the GHASH subkey H = E_K(0^128), enabling an attacker to forge valid authentication tags on arbitrary ciphertexts.',
+      },
+    ],
     strengths: ['Simultaneous confidentiality and integrity with parallelizable GHASH authentication.'],
     limitations: ['Nonce reuse under the same key completely breaks both confidentiality and authenticity.'],
     modernSecurityStatus: 'Current NIST standard (SP 800-38D) and primary AEAD in TLS 1.3.',
     relatedExhibits: ['aes', 'hmac-hash', 'hkdf'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'NIST SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC',
+        publisher: 'NIST',
+        url: 'https://csrc.nist.gov/pubs/sp/800/38/d/final',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+      {
+        title: 'RFC 5116: An Interface and Algorithms for Authenticated Encryption',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc5116',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=aes-gcm',
     workbenchId: 'aes-gcm',
     endpoint: {
@@ -1406,15 +1811,42 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['post-quantum', 'hash-based', 'merkle-tree', 'lamport', 'signatures'],
     difficulty: 'advanced',
     formula: 'Root = H(H(L0 || L1) || H(L2 || L3))',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Construct a Lamport one-time signature from hash preimage pairs and explain why each key pair can sign only one message.',
+      'Describe how a Merkle hash tree aggregates many one-time verification keys under a single root public key.',
+    ],
+    explanation: [
+      {
+        heading: 'Lamport One-Time Signatures (OTS)',
+        body: 'For a 256-bit message digest, the signer generates 256 pairs of random secrets and publishes their hashes as the public key. Signing reveals one secret per digest bit; signing a second message exposes both secrets at differing bit positions.',
+      },
+      {
+        heading: 'Merkle Trees and Post-Quantum Standardization',
+        body: 'Ralph Merkle placed many OTS public keys at the leaves of a binary hash tree, publishing only the root hash. Modern descendants XMSS, LMS, and NIST FIPS 205 (SLH-DSA) rely solely on hash security against quantum computers.',
+      },
+    ],
     strengths: ['Relies solely on hash function security without number-theoretic assumptions.'],
     limitations: ['One-time keys require strict state management or stateless hypertrees (SLH-DSA).'],
     modernSecurityStatus:
       'Foundation for NIST SP 800-208 (LMS/XMSS) and NIST FIPS 205 (SLH-DSA / SPHINCS+).',
     relatedExhibits: ['sha256', 'post-quantum-kem', 'rsa-signatures'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'Lamport Signature — One-Time Hash-Based Signatures',
+        publisher: 'Wikipedia',
+        url: 'https://en.wikipedia.org/wiki/Lamport_signature',
+        accessedAt: '2026-12-03',
+        type: 'other',
+      },
+      {
+        title: 'FIPS 205: Stateless Hash-Based Digital Signature Standard (SLH-DSA)',
+        publisher: 'NIST',
+        url: 'https://csrc.nist.gov/pubs/fips/205/final',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=lamport-merkle',
     workbenchId: 'lamport-merkle',
     endpoint: {
@@ -1452,14 +1884,41 @@ export const EXHIBIT_CATALOG: ExhibitCatalogEntry[] = [
     tags: ['hkdf', 'kdf', 'hmac', 'tls-1.3', 'rfc-5869'],
     difficulty: 'intermediate',
     formula: 'PRK = HMAC(salt, IKM) -> OKM = Expand(PRK, info, L)',
-    learningObjectives: [],
-    explanation: [],
+    learningObjectives: [
+      'Distinguish the HKDF-Extract stage (concentrating entropy into PRK) from HKDF-Expand (deriving domain-separated output keys).',
+      'Explain why distinct `info` context labels prevent key reuse across protocol roles and directions.',
+    ],
+    explanation: [
+      {
+        heading: 'Extract-then-Expand Paradigm (RFC 5869)',
+        body: 'Raw key-agreement outputs (such as ECDH or ML-KEM shared secrets) are not uniformly distributed. HKDF-Extract(salt, IKM) uses HMAC to produce a uniform pseudorandom key PRK, which HKDF-Expand(PRK, info, L) stretches into arbitrary-length keys.',
+      },
+      {
+        heading: 'Domain Separation via Context Info',
+        body: 'Passing explicit context strings in `info` (e.g., client vs. server write keys in TLS 1.3) binds each derived key to its exact purpose so keys never collide across roles.',
+      },
+    ],
     strengths: ['Cleanly separates entropy extraction from domain-separated key expansion.'],
     limitations: ['Not a password-hashing function; do not replace Argon2/scrypt for low-entropy passwords.'],
     modernSecurityStatus: 'Current IETF standard (RFC 5869) used across TLS 1.3 and Signal.',
     relatedExhibits: ['hmac-hash', 'diffie-hellman', 'aes-gcm'],
-    references: [],
-    contentStatus: 'needs-sourcing',
+    references: [
+      {
+        title: 'RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)',
+        publisher: 'IETF',
+        url: 'https://www.rfc-editor.org/rfc/rfc5869',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+      {
+        title: 'NIST SP 800-56C Rev. 2: Recommendation for Key-Derivation Methods in Key-Establishment Schemes',
+        publisher: 'NIST',
+        url: 'https://csrc.nist.gov/pubs/sp/800/56/c/r2/final',
+        accessedAt: '2026-12-03',
+        type: 'standard',
+      },
+    ],
+    contentStatus: 'sourced',
     threeDRoute: '/3d?exhibit=hkdf',
     workbenchId: 'hkdf',
     endpoint: {
