@@ -6,6 +6,7 @@ import { LEARNING_PATHS, getLearningPathBySlug } from '@/src/data/learningPaths'
 import { getExhibitById } from '@/src/data/exhibitCatalog';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
+import { PathOverviewClient } from '@/src/components/learn/PathOverviewClient';
 
 interface LearningPathPageProps {
   params: Promise<{ pathSlug: string }>;
@@ -143,82 +144,25 @@ export default async function LearningPathDetailPage({ params }: LearningPathPag
           )}
         </header>
 
-        <section aria-labelledby="steps-heading" className="space-y-4">
-          <h2 id="steps-heading" className="font-display text-2xl font-semibold text-stone-100">
-            Curriculum Steps
-          </h2>
-          <ol className="space-y-3">
-            {path.steps.map((step, index) => {
-              const exhibit = getExhibitById(step.exhibitId);
-              return (
-                <li key={step.slug}>
-                  <Link
-                    href={`/learn/${path.slug}/${step.slug}`}
-                    className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-stone-800 bg-[#11141d] p-5 hover:border-amber-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                        <span className="text-amber-400">
-                          Step {index + 1} of {path.steps.length}
-                        </span>
-                        {exhibit && (
-                          <span className="text-stone-400">• Exhibit: {exhibit.name}</span>
-                        )}
-                      </div>
-                      <h3 className="font-display text-lg font-semibold text-stone-100 group-hover:text-amber-300 transition-colors">
-                        {step.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-stone-300">{step.learningObjective}</p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 shrink-0">
-                      <span>Open lesson</span>
-                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-
-        <section
-          id="completion-summary"
-          aria-labelledby="next-path-heading"
-          className="rounded-2xl border border-amber-500/20 bg-[#11141d] p-6 space-y-3"
-        >
-          <h2 id="next-path-heading" className="font-display text-xl font-semibold text-stone-100">
-            {nextPath ? 'Recommended Next Path' : 'Path Completion'}
-          </h2>
-          {nextPath ? (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="space-y-1">
-                <p className="text-sm font-semibold text-amber-300">{nextPath.title}</p>
-                <p className="text-xs text-stone-300">{nextPath.subtitle}</p>
-              </div>
-              <Link
-                href={`/learn/${nextPath.slug}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-[#0b0e15] px-4 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 shrink-0"
-              >
-                <span>Continue to Next Path</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          ) : (
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="text-xs sm:text-sm text-stone-300">
-                You have reached the capstone path. Explore all 25 exhibits in the 2D Catalogue or
-                experiment interactively in the 3D Museum.
-              </p>
-              <Link
-                href="/exhibits"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-[#0b0e15] px-4 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 shrink-0"
-              >
-                <span>Browse Exhibit Catalogue</span>
-                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          )}
-        </section>
+        <PathOverviewClient
+          pathSlug={path.slug}
+          pathTitle={path.title}
+          steps={path.steps.map((step) => ({
+            slug: step.slug,
+            title: step.title,
+            learningObjective: step.learningObjective,
+            exhibitName: getExhibitById(step.exhibitId)?.name,
+          }))}
+          recommendedNextPath={
+            nextPath
+              ? {
+                  slug: nextPath.slug,
+                  title: nextPath.title,
+                  subtitle: nextPath.subtitle,
+                }
+              : undefined
+          }
+        />
       </main>
 
       <SiteFooter />

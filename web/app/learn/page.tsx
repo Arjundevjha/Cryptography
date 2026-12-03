@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowRight, Clock, GraduationCap, CheckCircle2, BookOpen } from 'lucide-react';
+import { Clock, GraduationCap, CheckCircle2, BookOpen } from 'lucide-react';
 import { LEARNING_PATHS } from '@/src/data/learningPaths';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
+import { PathCardProgress } from '@/src/components/learn/PathCardProgress';
 
 export const metadata: Metadata = {
   title: 'Guided Learning Paths',
@@ -97,15 +97,10 @@ export default function LearnCataloguePage() {
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-stone-800/80">
-                <Link
-                  href={`/learn/${path.slug}`}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
-                >
-                  <span>Start Path</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
+              <PathCardProgress
+                pathSlug={path.slug}
+                stepSlugs={path.steps.map((step) => step.slug)}
+              />
             </article>
           ))}
         </section>

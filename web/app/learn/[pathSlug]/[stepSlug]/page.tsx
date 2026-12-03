@@ -14,6 +14,7 @@ import { LEARNING_PATHS, getLearningStep } from '@/src/data/learningPaths';
 import { getExhibitById } from '@/src/data/exhibitCatalog';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
+import { StepInteractiveClient } from '@/src/components/learn/StepInteractiveClient';
 
 interface LearningStepPageProps {
   params: Promise<{ pathSlug: string; stepSlug: string }>;
@@ -166,6 +167,13 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
               {step.workedExample.output}
             </div>
           </section>
+
+          <StepInteractiveClient
+            pathSlug={path.slug}
+            stepSlug={step.slug}
+            allStepSlugs={path.steps.map((s) => s.slug)}
+            knowledgeCheck={step.knowledgeCheck}
+          />
 
           {exhibit && (
             <section
