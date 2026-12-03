@@ -1,106 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { CipherExhibit } from '../museumData';
+import { CipherExhibit, ExhibitChallenge } from '../museumData';
+import { getExhibitById } from '@/src/data/exhibitCatalog';
 import { Award, CheckCircle2, HelpCircle, Send, AlertCircle } from 'lucide-react';
 import { playVaultChime } from '../audio/museumAudio';
 
 export const PASSPORT_STORAGE_KEY = 'cryptography-museum-passport-v1';
 export const PASSPORT_UPDATED_EVENT = 'museum-passport-updated';
-
-export interface ExhibitChallenge {
-  prompt: string;
-  ciphertext: string;
-  hint: string;
-  answer: string;
-}
-
-const DEFAULT_CHALLENGES: Record<string, ExhibitChallenge> = {
-  caesar: {
-    prompt: 'Decrypt this intercepted Roman dispatch shifted forward by 3.',
-    ciphertext: 'YHQH YLGL YLFL',
-    hint: 'Shift each letter backward by 3 positions (Y -> V).',
-    answer: 'VENE VIDI VICI',
-  },
-  affine: {
-    prompt: 'Crack the Affine ciphertext encrypted with a = 5, b = 8.',
-    ciphertext: 'IHHWV',
-    hint: 'Use modular inverse a⁻¹ = 21 mod 26: D(y) = 21(y - 8) mod 26.',
-    answer: 'HELLO',
-  },
-  vigenere: {
-    prompt: 'Decrypt the Vigenère message encrypted with key "KEY".',
-    ciphertext: 'RIJVS',
-    hint: 'Subtract K(10), E(4), Y(24) cyclically from RIJVS.',
-    answer: 'HELLO',
-  },
-  playfair: {
-    prompt: 'Decrypt the Playfair digraphs using key "MONARCHY".',
-    ciphertext: 'GATLMZCLRQTX',
-    hint: 'Split into pairs (GA TL MZ CL RQ TX) in the 5x5 MONARCHY grid.',
-    answer: 'INSTRUMENTSZ',
-  },
-  polybius: {
-    prompt: 'Decode these Polybius square coordinates (standard 5x5 grid, I=J).',
-    ciphertext: '23 15 31 31 34',
-    hint: 'Row 2 Col 3 = H, Row 1 Col 5 = E...',
-    answer: 'HELLO',
-  },
-  scytale: {
-    prompt: 'Unwrap this Spartan Scytale message with cylinder width 4.',
-    ciphertext: 'HLOEL',
-    hint: 'Read across 4 columns or test width=2/3/4 in the workbench.',
-    answer: 'HELLO',
-  },
-  substitution: {
-    prompt: 'Recover the plaintext from this monoalphabetic substitution.',
-    ciphertext: 'QEB NRFZH YOLTK CLU GRJMP LSBO QEB IXWV ALD',
-    hint: 'Three-letter word "QEB" appears twice — likely "THE".',
-    answer: 'THE QUICK BROWN FOX JUMPS OVER THE LAZY DOG',
-  },
-  enigma: {
-    prompt: 'Use Enigma Rotors I-II-III, Reflector B, Positions AAA, Plugboard "AB CD" to decrypt:',
-    ciphertext: 'ILBDA',
-    hint: 'Enigma is reciprocal — encrypting ILBDA with the same settings returns plaintext.',
-    answer: 'HELLO',
-  },
-  lorenz: {
-    prompt: 'Decrypt this Lorenz SZ40 stream with all 12 wheel positions set to 0.',
-    ciphertext: 'HELLO',
-    hint: 'Test the Lorenz workbench with all positions at 0.',
-    answer: 'JFMMP',
-  },
-  rsa: {
-    prompt: 'Given RSA primes p = 61, q = 53, compute modulus n = p × q.',
-    ciphertext: 'n = 61 × 53 = ?',
-    hint: 'Multiply 61 by 53.',
-    answer: '3233',
-  },
-  aes: {
-    prompt: 'What is the block size (in bits) of the AES Rijndael state matrix?',
-    ciphertext: '4 × 4 bytes = ? bits',
-    hint: '16 bytes × 8 bits per byte.',
-    answer: '128',
-  },
-  sha256: {
-    prompt: 'What is the fixed output digest length of SHA-256 in hexadecimal characters?',
-    ciphertext: '256 bits / 4 bits per hex char = ?',
-    hint: '256 divided by 4.',
-    answer: '64',
-  },
-  'hmac-hash': {
-    prompt: 'Verify what HMAC combines with the message before hashing to prevent length-extension attacks.',
-    ciphertext: 'H(K ⊕ opad || H(K ⊕ ipad || m))',
-    hint: 'A secret shared ___ (3 letters).',
-    answer: 'KEY',
-  },
-  'diffie-hellman': {
-    prompt: 'With p = 23, g = 5, Alice secret a = 6, Bob secret b = 15, what is the shared secret S?',
-    ciphertext: 'A = 8, B = 19, S = B^a mod 23 = ?',
-    hint: 'Compute 19^6 mod 23 (or run the Diffie-Hellman visualizer).',
-    answer: '2',
-  },
-};
 
 function loadPassportStamps(): string[] {
   if (typeof window === 'undefined') return [];
@@ -137,8 +44,8 @@ interface PassportChallengeViewProps {
 
 export function PassportChallengeView({ exhibit }: PassportChallengeViewProps) {
   const challenge: ExhibitChallenge =
-    (exhibit as CipherExhibit & { challenge?: ExhibitChallenge }).challenge ||
-    DEFAULT_CHALLENGES[exhibit.id] || {
+    exhibit.challenge ||
+    getExhibitById(exhibit.id)?.challenge || {
       prompt: `Verify your mastery of ${exhibit.name} by entering its core cipher name.`,
       ciphertext: exhibit.subtitle,
       hint: `Check the exhibit title: ${exhibit.name}`,

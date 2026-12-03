@@ -1,30 +1,39 @@
 # Session Handoff — Cryptography Museum
 
 ## Executive Summary
-- Completed **Linear Sprint Overhaul** across `P-ARJ-1` (`M1`–`M5`, `ARJ-5`–`ARJ-33`) with sprint/domain/size labels, `blockedBy` dependency links, expanded 9-section issue specs, and the **Orchestrator Ticket-Writing & Review Protocol** in `07 — Sprint Plan & Agent Execution Queue`.
-- Completed **Sprint 0 (`M1 — Baseline & Quality Gate`)** on feature branch `sprint-0/m1-baseline-hardening`:
-  - **`ARJ-5`** (`Done`): Reviewed and closed baseline audit.
-  - **`ARJ-7`** (`Done`): Completed modern cryptographic KAT coverage audit; exact NIST/RFC vector checklist appended to `ARJ-33` (Sprint 1).
-  - **`ARJ-8`** (`Done`): Defined canonical exhibit content contract (`exhibitCatalog.ts` + `sceneLayout.ts` + `museumData.ts` adapter) and locked routing decision (`/` = 2D Landing & Catalogue, `/3d` = 3D WebGL Museum).
-  - **`ARJ-9`** (`Done`): Documented UI accessibility, mobile `< 1024px`, 3D bundle isolation, and 3D regression smoke-test baseline.
-  - **`ARJ-6`** (`In Review`): Reconciled `README.md` exhibit inventory (25 cipher exhibits / 32 total entries) and test badges/tables.
-  - **`ARJ-31`** (`In Review`): Installed Next 16 ESLint (`eslint@^9.0.0`, `eslint-config-next@16.2.9`), added `web/eslint.config.mjs`, aligned `@types/three@0.160.0`, added `outputFileTracingExcludes` for `./public/models/**/*`, and removed `body { overflow: hidden; }` from `web/app/globals.css`.
-  - **`ARJ-32`** (`In Review`): Added `RequestSizeLimitMiddleware` (64 KiB -> HTTP 413) and `RateLimitMiddleware` (HTTP 429) in `web/api/main.py`, bounded RSA PEM length / modulus `n` (`<= 4096` bits) / exponent `e` (`3..65537`) in `methods/modern/rsa.py`, updated `SECURITY.md` per `ADR-002`, and added `data-testid="educational-disclaimer"` in `WorkbenchPanel.tsx`.
+- Completed **Sprint 0 (`M1 — Baseline & Quality Gate`)** (`ARJ-5`–`ARJ-9`, `ARJ-31`, `ARJ-32`, merged via PR #439).
+- Implemented **Sprint 1 (`M2 — 2D Museum & Exhibit Catalogue`)** across **5 stacked feature branches** (`ARJ-33`, `ARJ-11`, `ARJ-10`, `ARJ-12`, `ARJ-13`, `ARJ-14`, `ARJ-15`, `ARJ-16` -> `In Review`).
+- Implemented **Sprint 2 (`M3 — Guided Learning Paths`)** across **5 stacked feature branches** (`ARJ-17`, `ARJ-18`, `ARJ-19`, `ARJ-20`, `ARJ-34`, `ARJ-21` -> `In Review`):
+  - **Wave 1 (`ARJ-17`, branch `feat/arj-17-learning-paths-curriculum`)**: Created `web/src/data/learningPaths.ts` (zero `three` imports) defining 3 versioned paths (`history-of-secret-writing`, `mathematics-behind-cryptography`, `modern-cryptographic-engineering`) and 16 ordered steps with worked examples, measurable objectives, non-conflated Path B primitives (encryption vs. key exchange vs. digital signatures), and objective-aligned knowledge checks with per-option explanatory feedback, plus `learningPaths.test.ts` (7/7 passed).
+  - **Wave 2 (`ARJ-18`, branch `feat/arj-18-learning-paths-routes`)**: Added `/learn`, `/learn/[pathSlug]`, `/learn/[pathSlug]/not-found.tsx`, `/learn/[pathSlug]/[stepSlug]`, `Learn` nav links in `SiteHeader.tsx`, `SiteFooter.tsx`, and `web/app/page.tsx`, registered all 20 `/learn/**` routes in `web/app/sitemap.ts`, and added `learnRoutes.test.tsx`.
+  - **Wave 3A (`ARJ-19`, `ARJ-20`, branch `feat/arj-19-20-progress-and-checks`)**: Created `web/src/lib/learningProgress.ts` (`cryptography-museum-learning-progress-v1`, strictly separate from `cryptography-museum-passport-v1`, with v0 migration, corrupt-JSON fallback, and `localStorage` error resilience), `useLearningProgress.ts`, `PathCardProgress.tsx`, `PathOverviewClient.tsx` (inline confirmation-gated reset + privacy notice + completion summary), `KnowledgeCheck.tsx` (`<fieldset>`/`<legend>`, `aria-live="polite"`, explanatory feedback), `StepInteractiveClient.tsx`, and unit tests (`learningProgress.test.ts`, `KnowledgeCheck.test.tsx`).
+  - **Wave 3B (`ARJ-34`, branch `feat/arj-34-source-remaining-exhibits`)**: Verified live primary references via web search and populated `learningObjectives`, `explanation`, `references` (with `accessedAt`), and `contentStatus: 'sourced'` for all remaining 17 exhibits in `web/src/data/exhibitCatalog.ts`. `getCatalogContentGaps(EXHIBIT_CATALOG)` now returns `[]` across all 25 exhibits.
+  - **Wave 4 (`ARJ-21`, branch `feat/arj-21-learning-paths-qa`)**: Added `web/tests/e2e/museum-learn.spec.ts` covering WebGL-disabled rendering, 0 `.glb` requests, full learner journey (wrong -> retry -> right -> reload persistence -> completion summary -> confirmation reset with passport preservation), responsive zero-overflow (`375/390/768/1280`), heading hierarchy, skip-link focus, keyboard-only quiz, and reduced motion. Fixed mobile nav wrapping in `SiteHeader.tsx` for 375px viewports.
 
-## Active State
-- Branch: `sprint-0/m1-baseline-hardening` (PR opened against `main`).
-- Total exhibits: **25** cipher exhibits (`MUSEUM_EXHIBITS`), **3** wings, **4** Hall of Fame statues (**32** total entries).
-- Verified quality gates:
-  - `python3 -m pytest -q`: **941 passed**, 5 warnings
+## Active State & Branches
+- **Sprint 1 (M2) branches on `origin`**:
+  1. `feat/arj-33-nist-rfc-kats` (base: `main`)
+  2. `feat/arj-11-canonical-exhibit-catalog` (base: `main`)
+  3. `feat/arj-10-12-2d-homepage-catalogue` (base: `feat/arj-11-canonical-exhibit-catalog`)
+  4. `feat/arj-13-14-exhibit-detail-pages` (base: `feat/arj-10-12-2d-homepage-catalogue`)
+  5. `feat/arj-15-16-metadata-sitemap-a11y-qa` (base: `feat/arj-13-14-exhibit-detail-pages`)
+- **Sprint 2 (M3) branches on `origin`** (stacked on `feat/arj-15-16-metadata-sitemap-a11y-qa`):
+  6. `feat/arj-17-learning-paths-curriculum` (base: `feat/arj-15-16-metadata-sitemap-a11y-qa`)
+  7. `feat/arj-18-learning-paths-routes` (base: `feat/arj-17-learning-paths-curriculum`)
+  8. `feat/arj-19-20-progress-and-checks` (base: `feat/arj-18-learning-paths-routes`)
+  9. `feat/arj-34-source-remaining-exhibits` (base: `feat/arj-19-20-progress-and-checks`)
+  10. `feat/arj-21-learning-paths-qa` (base: `feat/arj-34-source-remaining-exhibits`)
+- **Verified quality gates (Wave 4 tip)**:
+  - `python3 -m pytest -q`: **941 passed**, 5 warnings (`963 passed` on `feat/arj-33-nist-rfc-kats`)
   - `python3 -m pylint methods/`: **10.00/10**
-  - `cd web && npm run lint`: **0 errors**, 10 warnings
+  - `cd web && npm test -- --watchAll=false`: **26 suites passed** (201 tests)
   - `cd web && npx tsc --noEmit`: **0 errors**
-  - `cd web && npm test -- --watchAll=false`: **16 suites, 153 tests passed**
-  - `cd web && npx -y fallow dead-code`: **0 issues found**
-  - `cd web && npm run build`: **production build succeeded**
-  - `Snyk__snyk_code_scan`: **0 issues** in `methods/modern/rsa.py` and `WorkbenchPanel.tsx`; 0 new issues in `web/api/`
+  - `cd web && npm run lint`: **0 errors**, 13 pre-existing warnings
+  - `cd web && npx -y fallow dead-code`: **0 issues**
+  - Playwright E2E (`museum-learn.spec.ts` + `museum-2d-smoke.spec.ts` + `museum-2d-a11y.spec.ts` against Next dev on port 3099): **44/44 passed**
+  - `Snyk__snyk_code_scan`: **0 issues** across all scanned Sprint 2 files
+  - `graphify update .`: Updated (`2786 nodes, 4836 edges, 164 communities`)
 
-## Next Steps (Sprint 1 — `M2`)
-1. Review and merge Sprint 0 PR (`ARJ-6`, `ARJ-31`, `ARJ-32` -> `Done`).
-2. Start **`ARJ-11`** (Canonical exhibit catalogue data adapter) and **`ARJ-33`** (Official NIST/RFC KAT vectors for AES, AES-CTR, AES-GCM, ECC P-256) in parallel.
-3. Follow with **`ARJ-10`** (`/` 2D landing + `/3d` move), **`ARJ-12`** (searchable/filterable catalogue), **`ARJ-13`** (exhibit detail template), **`ARJ-14`** (first 8 priority exhibit pages), **`ARJ-15`** (sitemap + no-WebGL smoke tests), and **`ARJ-16`** (responsive/a11y QA).
+## Next Steps (Sprint 3 — `M4 — TLS 1.3 Walkthrough`)
+1. Open/review/merge M2 and M3 PRs into `main` (per Unified Batch Integration policy) and move `ARJ-10`–`ARJ-21`, `ARJ-33`, and `ARJ-34` to `Done`.
+2. Start **M4 (`TLS 1.3 Walkthrough`)**: Inspect Linear issues for M4 before implementation.

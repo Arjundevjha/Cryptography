@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cinzel, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { getSiteUrl } from "@/src/lib/siteUrl";
 import "./globals.css";
 
 const cinzel = Cinzel({
@@ -22,8 +23,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Cryptography Museum | 3D Digital Archive",
-  description: "A living 3D archival museum of secret writing, cryptographic breakthroughs, and mathematical history.",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: 'Cryptography Museum | Interactive Digital Archive',
+    template: '%s | Cryptography Museum',
+  },
+  description:
+    'An interactive 2D & 3D archival museum of secret writing, cryptographic breakthroughs, and mathematical history.',
 };
 
 export default function RootLayout({

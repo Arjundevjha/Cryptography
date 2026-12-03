@@ -206,14 +206,13 @@ describe('Accessibility (A11y) Unit Tests', () => {
     expect(shiftInput).toHaveAttribute('id', `param-shift-${caesarExhibit.id}`);
   });
 
-  it('renders ApiStatusDot with accessible role="status", aria-label, tabIndex, and focus styles', () => {
+  it('renders ApiStatusDot with accessible role="status" and aria-label without passive tabIndex', () => {
     render(<ApiStatusDot />);
 
     const statusWidget = screen.getByRole('status');
     expect(statusWidget).toBeInTheDocument();
-    expect(statusWidget).toHaveAttribute('tabindex', '0');
+    expect(statusWidget).not.toHaveAttribute('tabindex');
     expect(statusWidget).toHaveAttribute('aria-label');
-    expect(statusWidget.className).toContain('focus-visible:ring-2');
   });
 
   it('renders StatueCuratorialDrawer with aria-modal="true" and supports Escape key dismissal', () => {

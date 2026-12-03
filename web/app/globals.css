@@ -65,6 +65,10 @@ section {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .animate-drift {
     animation: none !important;
     transform: translateY(50vh) !important;

@@ -3,7 +3,7 @@ import { openExhibit, executeCipher } from './helpers';
 
 test.describe('Classical Ciphers E2E Tests', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/3d');
   });
 
   // ==========================================
