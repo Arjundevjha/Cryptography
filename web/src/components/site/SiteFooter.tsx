@@ -33,6 +33,12 @@ export function SiteFooter() {
               Exhibit Catalogue
             </Link>
             <Link
+              href="/learn"
+              className="hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
+            >
+              Learning Paths
+            </Link>
+            <Link
               href="/3d"
               className="hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
             >

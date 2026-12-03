@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Box, Library, ShieldCheck, Compass } from 'lucide-react';
+import { ArrowRight, Box, Library, ShieldCheck, Compass, GraduationCap } from 'lucide-react';
 import { EXHIBIT_CATALOG, WING_CATALOG, STATUE_CATALOG } from '@/src/data/exhibitCatalog';
+import { LEARNING_PATHS } from '@/src/data/learningPaths';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
 
@@ -56,6 +57,13 @@ export default function Home() {
                 <Library className="w-4 h-4" aria-hidden="true" />
                 <span>Browse Exhibits</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/learn"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-700 bg-[#12151f] px-6 py-3.5 text-sm font-semibold text-stone-100 hover:border-amber-400/50 hover:text-amber-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                <GraduationCap className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                <span>Guided Learning ({LEARNING_PATHS.length} Paths)</span>
               </Link>
             </div>
           </div>

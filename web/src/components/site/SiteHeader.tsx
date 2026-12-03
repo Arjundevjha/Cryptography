@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import { Compass, Library, Box } from 'lucide-react';
+import { Compass, Library, Box, GraduationCap } from 'lucide-react';
 
 interface SiteHeaderProps {
-  activeRoute?: 'home' | 'exhibits' | '3d';
+  activeRoute?: 'home' | 'exhibits' | 'learn' | '3d';
 }
 
 export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
   const linkBase =
-    'inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 whitespace-nowrap';
+    'inline-flex items-center gap-1.5 px-2 sm:px-3 py-1.5 rounded-lg text-xs font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 whitespace-nowrap';
 
   return (
     <header className="sticky top-0 z-40 border-b border-amber-500/15 bg-[#090b10]/90 backdrop-blur-xl">
@@ -54,6 +54,18 @@ export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
           >
             <Library className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Exhibits</span>
+          </Link>
+          <Link
+            href="/learn"
+            aria-current={activeRoute === 'learn' ? 'page' : undefined}
+            className={`${linkBase} ${
+              activeRoute === 'learn'
+                ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                : 'text-stone-300 hover:text-stone-100 hover:bg-stone-800/60'
+            }`}
+          >
+            <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Learn</span>
           </Link>
           <Link
             href="/3d"
