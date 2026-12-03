@@ -392,16 +392,17 @@ def generate_iv() -> bytes:
     """Generate a random 128-bit (16 bytes) initialization vector."""
     return secrets.token_bytes(BLOCK_SIZE)
 
-def encrypt(message: str, key: bytes, iv: bytes) -> bytes:
-    """Encrypt a message string using AES-256-CBC with PKCS7 padding."""
+def cbc_encrypt_blocks(data: bytes, key: bytes, iv: bytes) -> bytes:
+    """Encrypt block-aligned bytes using AES-CBC without adding padding."""
     if len(iv) != BLOCK_SIZE:
         raise ValueError(f"IV must be exactly {BLOCK_SIZE} bytes")
+    if not data or len(data) % BLOCK_SIZE != 0:
+        raise ValueError(f"Data length must be a non-empty multiple of {BLOCK_SIZE} bytes")
     round_keys = key_expansion(key)
-    padded_data = pkcs7_pad(message.encode('utf-8'))
     ciphertext_blocks = []
     prev_block = iv
-    for i in range(0, len(padded_data), BLOCK_SIZE):
-        block = padded_data[i : i + BLOCK_SIZE]
+    for i in range(0, len(data), BLOCK_SIZE):
+        block = data[i : i + BLOCK_SIZE]
         # OPTIMIZATION: Convert 16-byte blocks to integers and use C-level bitwise XOR
         # to replace generator iteration/zip overhead (~3.3x speedup per block XOR).
         xor_block = (
@@ -412,8 +413,9 @@ def encrypt(message: str, key: bytes, iv: bytes) -> bytes:
         prev_block = enc_block
     return b"".join(ciphertext_blocks)
 
-def decrypt(ciphertext: bytes, key: bytes, iv: bytes) -> str:
-    """Decrypt ciphertext bytes using AES-256-CBC and remove PKCS7 padding."""
+
+def cbc_decrypt_blocks(ciphertext: bytes, key: bytes, iv: bytes) -> bytes:
+    """Decrypt block-aligned bytes using AES-CBC without removing padding."""
     if len(iv) != BLOCK_SIZE:
         raise ValueError(f"IV must be exactly {BLOCK_SIZE} bytes")
     if not ciphertext or len(ciphertext) % BLOCK_SIZE != 0:
@@ -431,7 +433,18 @@ def decrypt(ciphertext: bytes, key: bytes, iv: bytes) -> str:
         ).to_bytes(BLOCK_SIZE, 'big')
         decrypted_blocks.append(xor_block)
         prev_block = block
-    decrypted_data = b"".join(decrypted_blocks)
+    return b"".join(decrypted_blocks)
+
+
+def encrypt(message: str, key: bytes, iv: bytes) -> bytes:
+    """Encrypt a message string using AES-256-CBC with PKCS7 padding."""
+    padded_data = pkcs7_pad(message.encode('utf-8'))
+    return cbc_encrypt_blocks(padded_data, key, iv)
+
+
+def decrypt(ciphertext: bytes, key: bytes, iv: bytes) -> str:
+    """Decrypt ciphertext bytes using AES-256-CBC and remove PKCS7 padding."""
+    decrypted_data = cbc_decrypt_blocks(ciphertext, key, iv)
     unpadded_data = pkcs7_unpad(decrypted_data)
     return unpadded_data.decode('utf-8')
 
