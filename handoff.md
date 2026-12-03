@@ -25,6 +25,9 @@
     - Created `web/src/components/protocols/TlsGlossaryAndReferences.tsx` (pure Server Component, zero `three` imports, zero network requests) rendering all 7 `TLS13_GLOSSARY` terms with RFC 8446 citations and canonical `/exhibits/[slug]` links, side-by-side protocol comparison cards (`TLS 1.3 vs. TLS 1.2` and `Full 1-RTT vs. PSK Resumption & 0-RTT`), normative references with `accessedAt` verification dates, and an explicit educational visualization scope & limitations notice.
     - Wired `TlsGlossaryAndReferences` into `web/app/protocols/tls-1-3/page.tsx` under `Glossary, Protocol Comparisons & References`.
     - Added `web/src/components/protocols/__tests__/TlsGlossaryAndReferences.test.tsx` and updated `web/src/data/__tests__/tls13Walkthrough.test.ts`.
+  - **Wave 5 (`ARJ-26`, branch `feat/arj-26`)**:
+    - Added `web/tests/e2e/museum-tls13.spec.ts` (8 Playwright E2E tests) verifying `/protocols/tls-1-3` with WebGL disabled (`0` `<canvas>`, `0` `.glb` requests, `0` external host requests excluding dev Vercel Analytics), educational/illustrative notices, all 7 glossary terms and 5 normative references, 7-stage handshake navigation (Forward/Back/jump + `Simplified Overview` / `Detailed Protocol` toggle), 5-node HKDF Key Schedule inspection, 5 cryptographic role cards, `/exhibits/hkdf` navigation, responsive zero horizontal overflow (`375x667`, `390x844`, `768x1024`, `1280x800`), valid heading hierarchy, skip-link activation (`Enter` → `#main-content`), keyboard-only interaction, and `reducedMotion: 'reduce'`.
+    - Verified full quality gates: `python3 -m pytest -q` (**963 passed**, 5 warnings), `python3 -m pylint methods/` (**10.00/10**), `npm test -- --watchAll=false` (**30 suites / 228 tests passed**), `npx tsc --noEmit` (**0 errors**), `npm run lint` (**0 errors**, 13 pre-existing warnings), `npx -y fallow dead-code` (**0 issues**), Playwright E2E (`museum-tls13.spec.ts` + `museum-learn.spec.ts` + `museum-2d-smoke.spec.ts` + `museum-2d-a11y.spec.ts`: **52/52 passed**), and `Snyk__snyk_code_scan` (**0 issues**).
 
 ## Active State & Branches
 - **Sprint 1 (M2) branches on `origin`**:
@@ -55,4 +58,5 @@
 2. `ARJ-23` (`feat/arj-23`): Merged to `main`.
 3. `ARJ-24` (`feat/arj-24`): Implemented and verified (`npm test`: 29 suites / 222 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
 4. `ARJ-25` (`feat/arj-25`): Implemented and verified (`npm test`: 30 suites / 228 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
-5. Proceed to `ARJ-26` (TLS walkthrough accessibility, correctness & regression tests).
+5. `ARJ-26` (`feat/arj-26`): Implemented and verified (`museum-tls13.spec.ts`: 8/8 passed; full E2E regression suite: 52/52 passed; `pytest`: 963 passed; `pylint`: 10.00/10; `jest`: 30 suites / 228 tests passed; `tsc`: 0 errors; `eslint`: 0 errors; `fallow`: 0 issues; `Snyk__snyk_code_scan`: 0 issues).
+6. Proceed to `ARJ-27` (Perform release candidate audit and fix launch blockers).
