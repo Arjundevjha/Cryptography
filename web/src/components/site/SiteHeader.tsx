@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { Compass, Library, Box, GraduationCap } from 'lucide-react';
+import { Compass, Library, Box, GraduationCap, Shield } from 'lucide-react';
 
 interface SiteHeaderProps {
-  activeRoute?: 'home' | 'exhibits' | 'learn' | '3d';
+  activeRoute?: 'home' | 'exhibits' | 'learn' | 'protocols' | '3d';
 }
 
 export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
@@ -66,6 +66,18 @@ export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
           >
             <GraduationCap className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Learn</span>
+          </Link>
+          <Link
+            href="/protocols/tls-1-3"
+            aria-current={activeRoute === 'protocols' ? 'page' : undefined}
+            className={`${linkBase} ${
+              activeRoute === 'protocols'
+                ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
+                : 'text-stone-300 hover:text-stone-100 hover:bg-stone-800/60'
+            }`}
+          >
+            <Shield className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>TLS 1.3</span>
           </Link>
           <Link
             href="/3d"

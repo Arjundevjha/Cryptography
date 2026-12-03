@@ -39,6 +39,12 @@ export function SiteFooter() {
               Learning Paths
             </Link>
             <Link
+              href="/protocols/tls-1-3"
+              className="hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
+            >
+              TLS 1.3 Walkthrough
+            </Link>
+            <Link
               href="/3d"
               className="hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
             >
