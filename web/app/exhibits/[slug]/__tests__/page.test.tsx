@@ -6,12 +6,35 @@ const mockNotFound = jest.fn(() => {
   throw new Error('NEXT_NOT_FOUND');
 });
 
+let forceUnsourcedSlug: string | null = null;
+
+jest.mock('@/src/data/exhibitCatalog', () => {
+  const actual = jest.requireActual('@/src/data/exhibitCatalog');
+  return {
+    ...actual,
+    getExhibitBySlug: (slug: string) => {
+      const entry = actual.getExhibitBySlug(slug);
+      if (entry && forceUnsourcedSlug === slug) {
+        return {
+          ...entry,
+          references: [],
+          learningObjectives: [],
+          explanation: [],
+          contentStatus: 'needs-sourcing',
+        };
+      }
+      return entry;
+    },
+  };
+});
+
 jest.mock('next/navigation', () => ({
   notFound: () => mockNotFound(),
 }));
 
 describe('Exhibit Detail Page (/exhibits/[slug])', () => {
   beforeEach(() => {
+    forceUnsourcedSlug = null;
     mockNotFound.mockClear();
     global.fetch = jest.fn().mockImplementation(() =>
       Promise.resolve({
@@ -61,6 +84,7 @@ describe('Exhibit Detail Page (/exhibits/[slug])', () => {
   });
 
   it('renders unsourced exhibit honestly with a pending-sourcing notice and zero fabricated citations', async () => {
+    forceUnsourcedSlug = 'affine';
     const ui = await ExhibitDetailPage({ params: Promise.resolve({ slug: 'affine' }) });
     await act(async () => {
       render(ui);

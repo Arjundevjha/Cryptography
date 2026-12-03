@@ -30,7 +30,7 @@ export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="flex items-center gap-1 sm:gap-2">
+        <nav aria-label="Primary" className="flex flex-wrap items-center gap-1 sm:gap-2">
           <Link
             href="/"
             aria-current={activeRoute === 'home' ? 'page' : undefined}
