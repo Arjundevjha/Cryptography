@@ -8,11 +8,13 @@ import {
 import {
   TLS13_GLOSSARY,
   TLS13_KEY_SCHEDULE,
+  TLS13_REFERENCES,
   TLS13_STAGES,
   validateTls13Walkthrough,
   type TlsCryptographicRole,
   type TlsGlossaryTerm,
   type TlsKeyScheduleNode,
+  type TlsReference,
   type TlsStage,
 } from '../tls13Walkthrough';
 
@@ -246,6 +248,26 @@ describe('TLS 1.3 RFC 8446 Walkthrough Specification (ARJ-22)', () => {
       for (const exhibitId of entry.relatedExhibitIds) {
         expect(getExhibitById(exhibitId)).toBeDefined();
       }
+    }
+  });
+
+  it('defines TLS13_REFERENCES with verified HTTPS URLs and YYYY-MM-DD accessedAt dates', () => {
+    const refs: TlsReference[] = TLS13_REFERENCES;
+    expect(refs.length).toBeGreaterThanOrEqual(5);
+
+    const codes = refs.map((r) => r.code).join(' | ');
+    expect(codes).toContain('RFC 8446');
+    expect(codes).toContain('RFC 5869');
+    expect(codes).toContain('NIST SP 800-56C');
+    expect(codes).toContain('NIST SP 800-38D');
+    expect(codes).toContain('IANA TLS Parameters');
+
+    for (const ref of refs) {
+      expect(ref.url).toMatch(/^https:\/\//);
+      expect(ref.accessedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(ref.title.trim().length).toBeGreaterThan(5);
+      expect(ref.publisher.trim().length).toBeGreaterThan(1);
+      expect(ref.scope.trim().length).toBeGreaterThan(10);
     }
   });
 

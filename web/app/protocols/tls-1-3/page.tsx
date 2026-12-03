@@ -4,6 +4,7 @@ import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
 import { TlsHandshakeTimeline } from '@/src/components/protocols/TlsHandshakeTimeline';
 import { TlsKeyScheduleDiagram } from '@/src/components/protocols/TlsKeyScheduleDiagram';
+import { TlsGlossaryAndReferences } from '@/src/components/protocols/TlsGlossaryAndReferences';
 
 export const metadata: Metadata = {
   title: 'TLS 1.3 Protocol Walkthrough',
@@ -87,7 +88,22 @@ export default function Tls13ProtocolPage() {
           <TlsKeyScheduleDiagram />
         </section>
 
-        {/* Slot reserved for ARJ-25: TLS 1.3 Glossary & Primary RFC References */}
+        <section aria-labelledby="glossary-references-heading" className="space-y-5">
+          <div className="space-y-1">
+            <h2
+              id="glossary-references-heading"
+              className="font-display text-2xl font-semibold text-stone-100"
+            >
+              Glossary, Protocol Comparisons &amp; References
+            </h2>
+            <p className="text-sm text-stone-400">
+              Review RFC 8446 terminology, compare TLS 1.3 with TLS 1.2 and PSK resumption, and
+              verify every claim against primary standards.
+            </p>
+          </div>
+
+          <TlsGlossaryAndReferences />
+        </section>
       </main>
 
       <SiteFooter />

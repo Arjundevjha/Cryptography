@@ -57,6 +57,16 @@ export interface TlsGlossaryTerm {
   relatedExhibitIds: string[];
 }
 
+export interface TlsReference {
+  id: string;
+  code: string;
+  title: string;
+  publisher: string;
+  url: string;
+  accessedAt: string;
+  scope: string;
+}
+
 const ROUTE_SAFE_PATTERN = /^[a-z0-9-]+$/;
 const RFC_8446_SECTION_PATTERN = /^RFC 8446 §\d+(?:\.\d+)*$/;
 const VALID_ROLES = new Set<TlsCryptographicRole>([
@@ -553,6 +563,59 @@ export const TLS13_GLOSSARY: TlsGlossaryTerm[] = [
       'In RFC 8446 §2.2, a PSK can be paired with ephemeral ECDHE for forward secrecy. Optional 0-RTT early data (§2.3) lets clients send application data in the first flight, but lacks replay protection and is out of v1 interactive scope.',
     rfcSection: 'RFC 8446 §2.2',
     relatedExhibitIds: ['hkdf', 'diffie-hellman'],
+  },
+];
+
+export const TLS13_REFERENCES: TlsReference[] = [
+  {
+    id: 'rfc-8446',
+    code: 'RFC 8446',
+    title: 'The Transport Layer Security (TLS) Protocol Version 1.3',
+    publisher: 'IETF',
+    url: 'https://datatracker.ietf.org/doc/html/rfc8446',
+    accessedAt: '2026-12-03',
+    scope:
+      'Normative specification for the 1-RTT handshake (§2, §4), AEAD record protection & per-record nonces (§5.2–§5.3), and the HKDF key schedule (§7.1–§7.4).',
+  },
+  {
+    id: 'rfc-5869',
+    code: 'RFC 5869',
+    title: 'HMAC-based Extract-and-Expand Key Derivation Function (HKDF)',
+    publisher: 'IETF',
+    url: 'https://datatracker.ietf.org/doc/html/rfc5869',
+    accessedAt: '2026-12-03',
+    scope:
+      'Defines HKDF-Extract and HKDF-Expand, the two-stage extract-then-expand construction used throughout the TLS 1.3 key schedule.',
+  },
+  {
+    id: 'nist-sp-800-56c',
+    code: 'NIST SP 800-56C Rev. 2',
+    title: 'Recommendation for Key-Derivation Methods in Key-Establishment Schemes',
+    publisher: 'NIST',
+    url: 'https://csrc.nist.gov/pubs/sp/800/56/c/r2/final',
+    accessedAt: '2026-12-03',
+    scope:
+      'Guidance on two-step extraction-then-expansion key derivation from ephemeral (EC)DHE shared secrets.',
+  },
+  {
+    id: 'nist-sp-800-38d',
+    code: 'NIST SP 800-38D',
+    title: 'Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC',
+    publisher: 'NIST',
+    url: 'https://csrc.nist.gov/pubs/sp/800/38/d/final',
+    accessedAt: '2026-12-03',
+    scope:
+      'Defines AES-GCM authenticated encryption with associated data (AAD), authentication tags, and strict IV/nonce uniqueness requirements.',
+  },
+  {
+    id: 'iana-tls-parameters',
+    code: 'IANA TLS Parameters',
+    title: 'Transport Layer Security (TLS) Parameters Registry',
+    publisher: 'IANA',
+    url: 'https://www.iana.org/assignments/tls-parameters',
+    accessedAt: '2026-12-03',
+    scope:
+      'Authoritative registry for TLS 1.3 cipher suites, supported groups (e.g., X25519), signature schemes, and extension code points.',
   },
 ];
 
