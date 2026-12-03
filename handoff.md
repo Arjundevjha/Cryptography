@@ -11,6 +11,11 @@
   - **Wave 4 (`ARJ-21`, branch `feat/arj-21-learning-paths-qa`)**: Added `web/tests/e2e/museum-learn.spec.ts` covering WebGL-disabled rendering, 0 `.glb` requests, full learner journey (wrong -> retry -> right -> reload persistence -> completion summary -> confirmation reset with passport preservation), responsive zero-overflow (`375/390/768/1280`), heading hierarchy, skip-link focus, keyboard-only quiz, and reduced motion. Fixed mobile nav wrapping in `SiteHeader.tsx` for 375px viewports.
 - **Started Sprint 3 (`M4 — TLS 1.3 Protocol Experience`)**:
   - **Wave 1 (`ARJ-22`, branch `feat/arj-22`)**: Created `web/src/data/tls13Walkthrough.ts` (zero `three` imports) defining the RFC 8446-backed 7-stage Full 1-RTT Handshake walkthrough (`TLS13_STAGES`), `TLS13_KEY_SCHEDULE` (`Early Secret` -> `Handshake Secret` -> `Master Secret` via `HKDF-Extract` / `Derive-Secret` / `HKDF-Expand-Label`), `TLS13_GLOSSARY` (7 core terms), and `validateTls13Walkthrough(stages, catalog)`, plus `web/src/data/__tests__/tls13Walkthrough.test.ts` (9/9 passed).
+  - **Wave 2 (`ARJ-23`, branch `feat/arj-23`)**:
+    - Created `web/src/components/protocols/TlsHandshakeTimeline.tsx` (`'use client'`, zero `three` imports, zero network requests) rendering all 7 `TLS13_STAGES` in RFC 8446 order with `Stage X of 7` status indicator, `Previous Stage` / `Next Stage` controls, direct stage-jump bar (`aria-current="step"`), `Simplified Overview` vs. `Detailed Protocol` toggle preserving the active stage, deterministic synthetic payload inspector labeled `Illustrative synthetic example — not wire-compatible`, and canonical `/exhibits/[slug]` links.
+    - Created `web/app/protocols/tls-1-3/page.tsx` (Server Component) with `<main id="main-content" tabIndex={-1}>`, bare `metadata` (`title: 'TLS 1.3 Protocol Walkthrough'`, `alternates: { canonical: '/protocols/tls-1-3' }`), educational-only notice (`data-testid="tls-educational-notice"`), and clean commented section slots for `ARJ-24` and `ARJ-25`.
+    - Wired `/protocols/tls-1-3` into `web/src/components/site/SiteHeader.tsx` (`activeRoute="protocols"`, `TLS 1.3` link), `web/src/components/site/SiteFooter.tsx`, `web/app/page.tsx`, and `web/app/sitemap.ts`.
+    - Added `web/src/components/protocols/__tests__/TlsHandshakeTimeline.test.tsx` and updated `web/app/__tests__/sitemap.test.ts`.
 
 ## Active State & Branches
 - **Sprint 1 (M2) branches on `origin`**:
@@ -37,5 +42,6 @@
   - `graphify update .`: Updated (`2786 nodes, 4836 edges, 164 communities`)
 
 ## Next Steps (Sprint 3 — `M4 — TLS 1.3 Walkthrough`)
-1. `ARJ-22` (`feat/arj-22`): Verified on `feat/arj-22` (`npm test`: 27 suites / 211 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
-2. Proceed to `ARJ-23` (TLS 1.3 handshake timeline & `/protocols/tls-1-3` route), `ARJ-24` (key schedule & cryptographic roles), and `ARJ-25` (glossary, references & accuracy review).
+1. `ARJ-22` (`feat/arj-22`): Merged to `main` (`#452`).
+2. `ARJ-23` (`feat/arj-23`): Implemented and verified (`npm test`: 28 suites / 216 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
+3. Proceed to `ARJ-24` (key schedule & cryptographic roles), `ARJ-25` (glossary, references & accuracy review), and `ARJ-26` (TLS walkthrough accessibility, correctness & regression tests).

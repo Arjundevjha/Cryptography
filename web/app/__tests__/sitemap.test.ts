@@ -4,13 +4,14 @@ import { EXHIBIT_CATALOG } from '@/src/data/exhibitCatalog';
 import { LEARNING_PATHS } from '@/src/data/learningPaths';
 
 describe('Sitemap and Robots (ARJ-15 / ARJ-18)', () => {
-  it('includes /, /exhibits, /learn, /3d, all 25 exhibits, and all learning path routes', () => {
+  it('includes /, /exhibits, /learn, /protocols/tls-1-3, /3d, all 25 exhibits, and all learning path routes', () => {
     const entries = sitemap();
     const urls = entries.map((e) => e.url);
 
     expect(urls.some((u) => u.endsWith('/'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/exhibits'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/learn'))).toBe(true);
+    expect(urls.some((u) => u.endsWith('/protocols/tls-1-3'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/3d'))).toBe(true);
 
     for (const exhibit of EXHIBIT_CATALOG) {
@@ -27,7 +28,7 @@ describe('Sitemap and Robots (ARJ-15 / ARJ-18)', () => {
     }
 
     expect(entries).toHaveLength(
-      4 + EXHIBIT_CATALOG.length + LEARNING_PATHS.length + totalSteps
+      5 + EXHIBIT_CATALOG.length + LEARNING_PATHS.length + totalSteps
     );
   });
 

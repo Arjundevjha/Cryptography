@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Box, Library, ShieldCheck, Compass, GraduationCap } from 'lucide-react';
+import { ArrowRight, Box, Library, ShieldCheck, Compass, GraduationCap, Shield } from 'lucide-react';
 import { EXHIBIT_CATALOG, WING_CATALOG, STATUE_CATALOG } from '@/src/data/exhibitCatalog';
 import { LEARNING_PATHS } from '@/src/data/learningPaths';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
@@ -42,7 +42,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
               <Link
                 href="/3d"
                 className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 py-3.5 text-sm font-semibold text-stone-950 shadow-lg shadow-amber-500/15 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
@@ -64,6 +64,13 @@ export default function Home() {
               >
                 <GraduationCap className="w-4 h-4 text-amber-400" aria-hidden="true" />
                 <span>Guided Learning ({LEARNING_PATHS.length} Paths)</span>
+              </Link>
+              <Link
+                href="/protocols/tls-1-3"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-700 bg-[#12151f] px-6 py-3.5 text-sm font-semibold text-stone-100 hover:border-amber-400/50 hover:text-amber-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              >
+                <Shield className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                <span>TLS 1.3 Walkthrough</span>
               </Link>
             </div>
           </div>
