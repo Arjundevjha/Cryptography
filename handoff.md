@@ -20,6 +20,11 @@
     - Created `web/src/components/protocols/TlsKeyScheduleDiagram.tsx` (`'use client'`, zero `three` imports, zero network requests) rendering the RFC 8446 §7.1 HKDF key schedule ladder (`Early Secret` → `Handshake Secret` → `Handshake Traffic Secrets` → `Master Secret` → `Application Traffic Keys & Per-Record IV`) with `HKDF-Extract`, `Derive-Secret`, and `HKDF-Expand-Label` steps, keyboard-accessible node selection (`aria-current="step"`, `aria-live="polite"`), inputs, transcript-hash context, derived outputs, security properties, conceptual/illustrative labeling (`not wire-compatible`), and explicit cryptographic role separation cards (`Key Establishment (ECDHE)`, `Key Derivation (HKDF)`, `Authentication (Certificate + CertificateVerify)`, `Transcript Integrity (Finished HMAC)`, and `Record Protection (AEAD)`) linking to `/exhibits/hkdf`, `/exhibits/rsa-signatures`, `/exhibits/sha256`, `/exhibits/hmac-hash`, `/exhibits/aes-gcm`, `/exhibits/diffie-hellman`, `/exhibits/ecc`, and `/exhibits/otp-chacha20`.
     - Integrated `TlsKeyScheduleDiagram` into `web/app/protocols/tls-1-3/page.tsx` under `HKDF Key Schedule & Cryptographic Roles`.
     - Added `web/src/components/protocols/__tests__/TlsKeyScheduleDiagram.test.tsx` covering RFC 8446 §7.1 progression, node inspection, role separation, exhibit links, deterministic rendering, and zero `three` imports.
+  - **Wave 4 (`ARJ-25`, branch `feat/arj-25`)**:
+    - Added `TlsReference` and `TLS13_REFERENCES` to `web/src/data/tls13Walkthrough.ts` with 5 live-verified (HTTP 200 on `2026-12-03`) normative references: `RFC 8446`, `RFC 5869`, `NIST SP 800-56C Rev. 2`, `NIST SP 800-38D`, and `IANA TLS Parameters`.
+    - Created `web/src/components/protocols/TlsGlossaryAndReferences.tsx` (pure Server Component, zero `three` imports, zero network requests) rendering all 7 `TLS13_GLOSSARY` terms with RFC 8446 citations and canonical `/exhibits/[slug]` links, side-by-side protocol comparison cards (`TLS 1.3 vs. TLS 1.2` and `Full 1-RTT vs. PSK Resumption & 0-RTT`), normative references with `accessedAt` verification dates, and an explicit educational visualization scope & limitations notice.
+    - Wired `TlsGlossaryAndReferences` into `web/app/protocols/tls-1-3/page.tsx` under `Glossary, Protocol Comparisons & References`.
+    - Added `web/src/components/protocols/__tests__/TlsGlossaryAndReferences.test.tsx` and updated `web/src/data/__tests__/tls13Walkthrough.test.ts`.
 
 ## Active State & Branches
 - **Sprint 1 (M2) branches on `origin`**:
@@ -49,4 +54,5 @@
 1. `ARJ-22` (`feat/arj-22`): Merged to `main` (`#452`).
 2. `ARJ-23` (`feat/arj-23`): Merged to `main`.
 3. `ARJ-24` (`feat/arj-24`): Implemented and verified (`npm test`: 29 suites / 222 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
-4. Proceed to `ARJ-25` (glossary, references & accuracy review) and `ARJ-26` (TLS walkthrough accessibility, correctness & regression tests).
+4. `ARJ-25` (`feat/arj-25`): Implemented and verified (`npm test`: 30 suites / 228 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
+5. Proceed to `ARJ-26` (TLS walkthrough accessibility, correctness & regression tests).
