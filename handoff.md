@@ -93,6 +93,25 @@
 4. **Educational Scope**: `/protocols/tls-1-3` uses deterministic synthetic handshake/key-schedule examples (`not wire-compatible`) and cipher workbenches are for educational demonstration only.
 
 ### Next Steps (`M5 — Launch & Adoption`)
-1. `ARJ-28`: Rewrite `README.md` and publish technical architecture guide.
+1. `ARJ-28` (`feat/arj-28`): Rewrote `README.md` and published `docs/architecture.md` (in review).
 2. `ARJ-29`: Create launch demo, screenshots, and contributor starter issues.
 3. `ARJ-30`: Plan and execute staged public launch.
+
+## Sprint 4 (`M5 — Launch & Adoption`) — `ARJ-28` README & Technical Architecture Guide
+- **Branch**: `feat/arj-28`
+- **Files Inspected**: `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `pytest.ini`, `web/package.json`, `web/next.config.js`, `web/vercel.json`, `web/app/api/health/route.ts`, `web/app/sitemap.ts`, `web/app/3d/page.tsx`, `web/src/lib/siteUrl.ts`, `web/src/data/exhibitCatalog.ts`, `web/src/data/learningPaths.ts`, `web/src/data/tls13Walkthrough.ts`, `web/src/components/museum/museumData.ts`, `web/api/main.py`, `.github/workflows/ci.yml`, `scripts/diagnose.py`.
+- **Files Updated / Created**:
+  - `README.md`: Rewritten around live museum (`https://cryptography-delta.vercel.app`), feature tour (`/`, `/exhibits`, `/learn`, `/protocols/tls-1-3`, `/3d`), prominent ADR-002 educational-only disclaimer, 25-exhibit module table (fixing broken `methods.modern.shamir` link to `methods/modern/secret_sharing.py` and linking `digital_signatures.py` for HMAC and `symmetric.py` for AES-CBC), verified standalone Python usage snippet (`Enigma(Reflector, rotors, Plugboard, Keyboard)` + `process_message`, `AES-256-CBC`), clean-checkout setup/test commands aligned with `.github/workflows/ci.yml`, `pytest.ini`, and `web/package.json`, and live CI/license/stdlib badges.
+  - `web/src/lib/siteUrl.ts`: Updated fallback URL from `https://cryptography-museum.vercel.app` to `https://cryptography-delta.vercel.app`.
+  - `docs/architecture.md`: Published technical architecture guide covering Next.js App Router + FastAPI serverless rewrite topology (`VERCEL=1`, `VERCEL_URL` SSRF-safe health route, `VercelPathMiddleware`, `outputFileTracingExcludes`), LIFO ASGI middleware execution order (`Security Headers -> CORSMiddleware -> VercelPathMiddleware -> RateLimitMiddleware -> RequestSizeLimitMiddleware`), ADR-001 2D/3D bundle isolation and `museumData.ts` compatibility adapter, canonical data contracts (`exhibitCatalog.ts`, `learningPaths.ts`, `tls13Walkthrough.ts`), `methods/` stdlib engine, security middleware, and CI pipeline.
+- **Verification**:
+  - Relative markdown link check across `README.md` and `docs/architecture.md`: **0 missing targets**.
+  - `python3 -m pytest -q`: **963 passed**, 5 pre-existing warnings.
+  - `python3 -m pylint methods/`: **10.00/10**.
+  - `cd web && npm test -- --watchAll=false`: **30 suites / 228 tests passed**.
+  - `cd web && npx tsc --noEmit`: **0 errors**.
+  - `cd web && npm run lint`: **0 errors**, 13 pre-existing warnings.
+  - `cd web && npx --yes fallow dead-code`: **0 issues**.
+  - `Snyk__snyk_code_scan`: **0 High/Medium** (10 pre-existing Low `HardcodedNonCryptoSecret/test` findings in `methods/modern/tests/test_aead.py` and `web/api/test_main.py`).
+- **Remaining Placeholders for `ARJ-29`**:
+  - `README.md` includes a `[!NOTE]` deferring hosted screenshots and walkthrough demo media to `ARJ-29` (no binary media committed to git).
