@@ -60,3 +60,39 @@
 4. `ARJ-25` (`feat/arj-25`): Implemented and verified (`npm test`: 30 suites / 228 tests passed, `tsc --noEmit`: 0 errors, `npm run lint`: 0 errors / 13 pre-existing warnings, `fallow dead-code`: 0 issues, `Snyk__snyk_code_scan`: 0 issues).
 5. `ARJ-26` (`feat/arj-26`): Implemented and verified (`museum-tls13.spec.ts`: 8/8 passed; full E2E regression suite: 52/52 passed; `pytest`: 963 passed; `pylint`: 10.00/10; `jest`: 30 suites / 228 tests passed; `tsc`: 0 errors; `eslint`: 0 errors; `fallow`: 0 issues; `Snyk__snyk_code_scan`: 0 issues).
 6. Proceed to `ARJ-27` (Perform release candidate audit and fix launch blockers).
+
+## Sprint 4 (`M5 — Launch & Adoption`) — `ARJ-27` Release Candidate Audit
+
+### Blockers Resolved
+- **Critical/High Production Dependency Vulnerabilities**: `npm audit --omit=dev` and `Snyk__snyk_sca_scan` flagged Critical/High vulnerabilities in `next@16.2.9` (fixed in `16.4.5+`), `postcss@8.4.31`, `sharp@0.34.5`, `nanoid@3.3.12`, and `source-map-js`. Upgraded `next` and `eslint-config-next` from `16.2.9` to `^16.5.0` and ran `npm audit fix` in `web/` (`web/package.json`, `web/package-lock.json`). Post-fix `npm audit --omit=dev` and `Snyk__snyk_sca_scan` both report **0 vulnerabilities**.
+- **Zero open critical/high launch blockers** remain across backend, frontend, 2D routes, `/learn`, `/protocols/tls-1-3`, `/3d`, accessibility, or security.
+
+### Full Verification Matrix (Post-Fix)
+| Gate | Command / Tool | Result |
+| :--- | :--- | :--- |
+| Backend unit & KAT suite | `python3 -m pytest -q` | **963 passed**, 5 warnings |
+| FastAPI backend suite | `python3 -m pytest web/api/test_main.py -q` | **413 passed**, 2 warnings (before lockfile-only web bump; included in full 963 pytest run post-fix) |
+| Python static lint | `python3 -m pylint methods/` | **10.00/10** |
+| Frontend ESLint | `cd web && npm run lint` | **0 errors**, 13 pre-existing warnings |
+| Frontend TypeScript | `cd web && npx tsc --noEmit` | **0 errors** |
+| Frontend Jest suite | `cd web && npm test -- --watchAll=false` | **30 suites / 228 tests passed** |
+| Dead-code audit | `cd web && npx --yes fallow dead-code` | **0 issues** |
+| Production build | `cd web && npx next build --webpack` | **0 errors** (`Next.js 16.5.0`, 54/54 static/SSG routes generated) |
+| Production E2E preview | `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3099 npx playwright test --config=playwright.config.ts --reporter=list` (against `next start -p 3099` + `uvicorn` with `DISABLE_RATE_LIMIT=1` & `NO_PROXY=127.0.0.1,localhost`) | **162/162 passed** (all 11 specs across 2D, `/learn`, `/protocols/tls-1-3`, `/3d`, mobile, a11y, reduced motion, and backend roundtrips) |
+| Snyk SAST | `Snyk__snyk_code_scan` | **0 High/Medium** (10 Low `HardcodedNonCryptoSecret/test` findings on known-answer test vectors in `methods/modern/tests/test_aead.py` and `web/api/test_main.py`) |
+| Snyk SCA | `Snyk__snyk_sca_scan` (`web/package.json`) | **0 issues** (`issueCount: 0`) |
+| Production npm audit | `cd web && npm audit --omit=dev` | **0 vulnerabilities** |
+
+### Known Limitations & Non-Blocking Items
+1. **Local Sandbox Turbopack Google Fonts Fetch**: In environments routing HTTPS through a local MITM proxy CA (`NODE_EXTRA_CA_CERTS`), `next build` (Turbopack default) fails to fetch `Cinzel`, `JetBrains Mono`, and `Plus Jakarta Sans` from `fonts.googleapis.com` (`npx next build --webpack` succeeds). CI (`ubuntu-24.04`) and Vercel build without a local MITM proxy, so `web/package.json` `"build": "next build"` was intentionally preserved.
+2. **Parallel Playwright Rate Limiting**: Running Playwright with 5 parallel workers against `127.0.0.1:8000` exceeds FastAPI's `RateLimitMiddleware` default (`120 req/60s` per IP). CI runs with `workers: 1`; local parallel E2E runs should set `DISABLE_RATE_LIMIT=1` on the test backend.
+3. **Non-Blocking Warnings & Test-Vector Findings**:
+   - 13 pre-existing ESLint warnings (unused vars and `react-hooks/set-state-in-effect` in `ExhibitCatalogueClient.tsx`, `MuseumCanvas.tsx`, `WorkbenchPanel.tsx`).
+   - 10 Low-severity Snyk `HardcodedNonCryptoSecret/test` findings on NIST/RFC known-answer test keys in `methods/modern/tests/test_aead.py` and `web/api/test_main.py` (retained intentionally for KAT integrity).
+   - 5 pytest warnings (`StarletteDeprecationWarning`, `RuntimeWarning` in `lorenz/tests/test_main.py`, and intentional `SecurityWarning`s for MD5/SHA-1 educational demonstrations).
+4. **Educational Scope**: `/protocols/tls-1-3` uses deterministic synthetic handshake/key-schedule examples (`not wire-compatible`) and cipher workbenches are for educational demonstration only.
+
+### Next Steps (`M5 — Launch & Adoption`)
+1. `ARJ-28`: Rewrite `README.md` and publish technical architecture guide.
+2. `ARJ-29`: Create launch demo, screenshots, and contributor starter issues.
+3. `ARJ-30`: Plan and execute staged public launch.
