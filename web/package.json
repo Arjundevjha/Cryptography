@@ -12,6 +12,7 @@
     "test": "jest",
     "test:e2e": "bash ../scripts/run_e2e.sh",
     "e2e": "playwright test",
+    "capture:launch": "node scripts/capture-launch-assets.mjs",
     "pytest": "python3 -m pytest api"
   },
   "dependencies": {

@@ -40,7 +40,7 @@ Visitors can explore over two millennia of secret writing without requiring WebG
 | **Interactive 3D WebGL Museum** | [`/3d`](https://cryptography-delta.vercel.app/3d) | Dynamically loaded Three.js radial museum with 3 wings, 4 Hall of Fame memorial statues (Al-Kindi, Alan Turing, Claude Shannon, Diffie & Hellman with Ralph Merkle), WASD / OrbitControls traversal, 2D map HUD (`[M]`), procedural Web Audio, and the Museum Passport challenge. |
 
 > [!NOTE]
-> Hosted screenshots and walkthrough demo media are tracked in `ARJ-29` (external hosting — binary media assets are intentionally excluded from git).
+> Hosted screenshots and walkthrough demo media are generated via `npm run capture:launch` and hosted externally (zero binary media assets are committed to git). See the **[Launch Assets & Screenshot Guide](docs/launch-assets.md)** for exact capture commands, accessible alt text, and embed instructions.
 
 ---
 
@@ -193,7 +193,9 @@ digest = sha256("Provenance")
 ## 📚 Documentation & Governance
 
 - **[Technical Architecture Guide](docs/architecture.md)** — Next.js App Router + FastAPI serverless rewrite topology, canonical data contracts, 2D/3D bundle isolation, `methods/` layout, and security middleware.
-- **[Contributing Guide](CONTRIBUTING.md)** — Branching workflow, Python docstrings/type hints, and adding new cipher modules.
+- **[Launch Assets & Screenshot Guide](docs/launch-assets.md)** — Reproducible Playwright screenshot capture, accessible alt text, demo storyboard, and GitHub Release hosting instructions.
+- **[Good First Issues](docs/good-first-issues.md)** — Curated contributor starter issues with file pointers, acceptance criteria, and verification commands.
+- **[Contributing Guide](CONTRIBUTING.md)** — Branching workflow, architectural invariants, CI verification gates, and PR review expectations.
 - **[Security Policy](SECURITY.md)** — Vulnerability reporting, threat model, and ADR-002 non-production scope.
 - **[Python Style Guide](STYLE_GUIDE.md)** — Zero-external-crypto-dependency invariant and `pylint` rules.
 - **[License](LICENSE)** — MIT License.

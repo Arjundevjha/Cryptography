@@ -115,3 +115,32 @@
   - `Snyk__snyk_code_scan`: **0 High/Medium** (10 pre-existing Low `HardcodedNonCryptoSecret/test` findings in `methods/modern/tests/test_aead.py` and `web/api/test_main.py`).
 - **Remaining Placeholders for `ARJ-29`**:
   - `README.md` includes a `[!NOTE]` deferring hosted screenshots and walkthrough demo media to `ARJ-29` (no binary media committed to git).
+
+## Sprint 4 (`M5 — Launch & Adoption`) — `ARJ-29` Launch Demo, Screenshots & Contributor Starter Issues
+- **Branch**: `feat/arj-29`
+- **Files Created / Updated**:
+  - `.gitignore`: Added `artifacts/launch-media/` to enforce zero binary media commits.
+  - `web/scripts/capture-launch-assets.mjs`: Deterministic Playwright Chromium capture script (`desktop` `1440×900` @ `2x` = `2880×1800`, `mobile` `390×844` @ `2x` = `780×1688`, `reducedMotion: 'reduce'`, fresh context with empty `localStorage`) capturing `/`, `/exhibits`, `/learn`, `/protocols/tls-1-3`, and `/3d` plus `manifest.json` with PNG IHDR pixel dimensions and byte sizes; includes repo-root path containment validation on `--out-dir`.
+  - `web/package.json` & `web/.fallowrc.json`: Added `"capture:launch": "node scripts/capture-launch-assets.mjs"` and registered `scripts/capture-launch-assets.mjs` as a Fallow entry point.
+  - `docs/launch-assets.md`: Capture commands/options, accessible alt text for all 10 screenshots, 60–90s launch demo storyboard + alt text, and GitHub Release asset (`gh release create launch-media-v1 ...`) / CDN hosting & `README.md` embed snippets.
+  - `docs/good-first-issues.md`: 7 scoped contributor starter issues with labels, file pointers, acceptance criteria, verification commands, and `gh issue create` snippets.
+  - `.github/ISSUE_TEMPLATE/`: Added `config.yml`, `bug_report.yml`, `feature_request.yml`, and `good_first_issue.yml`.
+  - `CONTRIBUTING.md`: Updated with ADR-001/ADR-002 invariants, zero-binary-commit rule, all CI verification gates (`pytest`, `pylint`, `jest`, `tsc`, `eslint`, `fallow`, `next build`, Playwright E2E, `diagnose.py --check`), Python/Frontend standards, and PR review checklist.
+  - `README.md`: Cross-linked `docs/launch-assets.md` and `docs/good-first-issues.md`.
+- **Capture Script Run Results (`LAUNCH_BASE_URL=http://localhost:3098 npm run capture:launch`)**:
+  - Generated 10 PNGs + `manifest.json` in `artifacts/launch-media/` (gitignored; `git status` shows zero binary files):
+    - `home-desktop.png` (`2880×1800`, 309,006 B), `home-mobile.png` (`780×1688`, 171,537 B)
+    - `exhibits-desktop.png` (`2880×1800`, 328,758 B), `exhibits-mobile.png` (`780×1688`, 151,294 B)
+    - `learn-desktop.png` (`2880×1800`, 594,297 B), `learn-mobile.png` (`780×1688`, 180,086 B)
+    - `tls-1-3-desktop.png` (`2880×1800`, 309,644 B), `tls-1-3-mobile.png` (`780×1688`, 188,932 B)
+    - `museum-3d-desktop.png` (`2880×1800`, 1,577,640 B), `museum-3d-mobile.png` (`780×1688`, 407,980 B)
+- **Manual Upload Step for Hosted URLs**:
+  - Run `cd web && npm run capture:launch && cd ..`, upload `artifacts/launch-media/*.png` and `manifest.json` to GitHub Release `launch-media-v1` (see `docs/launch-assets.md`), and replace the `[!NOTE]` in `README.md` with the hosted image Markdown block.
+- **Verification Gates**:
+  - `python3 -m pytest -q`: **963 passed**, 5 pre-existing warnings.
+  - `python3 -m pylint methods/`: **10.00/10**.
+  - `cd web && npm run lint`: **0 errors**, 13 pre-existing warnings (0 warnings in new script).
+  - `cd web && npx tsc --noEmit`: **0 errors**.
+  - `cd web && npm test -- --watchAll=false`: **30 suites / 228 tests passed**.
+  - `cd web && npx --yes fallow dead-code`: **0 issues**.
+  - `Snyk__snyk_code_scan` (`web/scripts/capture-launch-assets.mjs`): **0 High/Medium** (1 Low `javascript/PT` CLI `--out-dir` note, mitigated with `REPO_ROOT` containment check).

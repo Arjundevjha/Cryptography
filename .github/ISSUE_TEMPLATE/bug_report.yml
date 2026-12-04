@@ -1,0 +1,51 @@
+name: Bug Report
+description: Report a bug in the web museum, FastAPI backend, or Python cipher modules.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug! Please check existing issues first and never submit real secrets or sensitive data.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - 2D Museum & Exhibit Catalogue (/, /exhibits)
+        - Guided Learning Paths (/learn)
+        - TLS 1.3 Walkthrough (/protocols/tls-1-3)
+        - 3D WebGL Museum (/3d)
+        - FastAPI Backend (web/api)
+        - Python Cipher Engine (methods/)
+        - Documentation / Tooling
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Route visited, inputs used, or command executed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version, Node.js version, and browser (if web).
+      placeholder: "macOS / Ubuntu 24.04, Python 3.12, Node 22, Chrome"
+    validations:
+      required: true
