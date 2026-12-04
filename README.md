@@ -1,533 +1,193 @@
-# 🏛️ Cryptography Museum & Cipher Engine
+# 🏛️ Cryptography Museum
 
 <div align="center">
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.2.9-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18.3.1-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![Three.js](https://img.shields.io/badge/Three.js-r160-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.111-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
+[![CI](https://github.com/Arjundevjha/Cryptography/actions/workflows/ci.yml/badge.svg)](https://github.com/Arjundevjha/Cryptography/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
+[![Python Engine: Stdlib Only](https://img.shields.io/badge/Python%20Crypto-Stdlib%20Only-3776AB?style=flat-square&logo=python&logoColor=white)](STYLE_GUIDE.md)
 
-[![Tests: 1094 Passed](https://img.shields.io/badge/Tests-1094%20Passed-10B981?style=flat-square&logo=pytest&logoColor=white)](scripts/diagnose.py)
-[![Python Tests](https://img.shields.io/badge/pytest-941%20passed-10B981?style=flat-square&logo=python&logoColor=white)](methods/)
-[![Web Tests](https://img.shields.io/badge/jest-153%20passed-10B981?style=flat-square&logo=jest&logoColor=white)](web/)
-[![Pylint](https://img.shields.io/badge/pylint-10.00%2F10-10B981?style=flat-square&logo=pylint&logoColor=white)](methods/)
-[![Dependencies: Zero External Crypto](https://img.shields.io/badge/crypto%20deps-zero%20external%20(stdlib%20only)-blue?style=flat-square)](STYLE_GUIDE.md)
+**An interactive 2D & 3D cryptography museum, structured learning curriculum, RFC 8446 TLS 1.3 walkthrough, and zero-dependency Python cipher engine.**
 
-**An immersive 3D WebGL museum and educational, zero-external-dependency Python cryptography engine.** *(Educational demonstrations only — not for production cryptographic use.)*
-
-[Explore Museum](#-quickstart--installation) • [Cipher Catalog](#-museum-wings--cipher-catalog) • [Architecture](#-architecture--system-design) • [Python Library](#-python-cryptography-engine) • [Diagnostic Checks](#-testing--diagnostics)
+[Live Museum](https://cryptography-museum.vercel.app) • [Feature Tour](#-feature-tour) • [Exhibit Catalog](#-25-exhibits--python-modules) • [Quickstart](#-clean-checkout-local-setup) • [Architecture](docs/architecture.md) • [Contributing](CONTRIBUTING.md) • [Security](SECURITY.md)
 
 </div>
+
+> [!CAUTION]
+> **Educational-Only Cryptography (ADR-002)**: All cryptographic algorithms in [`methods/`](methods/), interactive cipher workbenches, synthetic attack labs, and the TLS 1.3 walkthrough are **for educational demonstration only**. They are **not** constant-time, **not** audited for production, and **must never** be used to protect real data or production systems. Production applications should use established, maintained cryptographic libraries.
 
 ---
 
 ## 📖 Overview
 
-The **Cryptography Museum** is a dual-purpose educational platform combining an interactive, first-person 3D WebGL museum with an audited, high-performance Python cryptography engine.
+The **Cryptography Museum** pairs an accessible, progressive-enhancement Next.js web application with a pure-Python standard-library cryptography engine (`methods/`) served via FastAPI.
 
-Visitors can walk through three grand architectural wings spanning over two millennia of secrecy:
-1. **Classical Ciphers Wing** (400 BC – 1850s): Ancient Spartan Scytale cylinders, Caesar shift disks, Polybius watchtower squares, Renaissance Vigenère wheels, Affine gears, Playfair matrix boards, and keyed Substitution ciphers.
-2. **Historical Systems Wing** (1918 – 1945): Electromechanical WWII rotor engines, including the 3-rotor Enigma Machine (with plugboard and reflector) and the German High Command Lorenz SZ42 12-pinwheel teleprinter stream cipher.
-3. **Modern Cryptography Wing** (1970s – Present): Asymmetric public-key systems (RSA Vault, Diffie-Hellman Exchange, RSA Digital Signatures, Elliptic Curve Cryptography `secp256r1`), symmetric block & stream ciphers (AES-128 CTR/CBC, One-Time Pad & ChaCha20 RFC 8439), cryptographic hash cascades (SHA-256, Multi-Hash & HMAC), Schnorr Zero-Knowledge Proofs, and Post-Quantum ML-KEM (Lattice LWE).
+Visitors can explore over two millennia of secret writing without requiring WebGL, then optionally step into an interactive 3D Three.js museum:
 
-Every cipher in the 3D museum connects directly to a live curatorial workbench backed by a FastAPI microservice and native Python implementations, allowing real-time encryption, decryption, input/output swapping, step-by-step playback, and vulnerability exploration.
-
----
-
-## 🌟 Key Features
-
-- **🏛️ Spatial 3D Radial Museum**: Built with [Three.js](https://threejs.org/). Features an open entrance foyer with three grand exhibition wings radially spaced to prevent occlusion and provide natural acoustic and visual flow.
-- **🎮 Dual Traversal Modes**: Seamlessly switch between first-person **WASD / Arrow-key walking** across gallery halls and **OrbitControls 360° inspection** for examining exhibit artifacts up close.
-- **🧪 Interactive Curatorial Workbench**: Test ciphers live with custom plaintexts, dynamic keys, instant **Swap I/O**, playback speed sliders, step-by-step animation controls, and real-time ciphertext streaming.
-- **🔓 Cryptanalysis Attack Labs**: Three dedicated interactive attack laboratories (**Classical**, **Historical**, and **Modern**) for running live brute-force, Kasiski/IoC, Enigma Bombe crib matching, Lorenz depth attacks, AES CBC bit-flipping, and small-prime RSA factorization.
-- **🛂 Museum Passport Challenge**: Interactive per-exhibit decryption challenges across all museum exhibits with hints, live verification, and persistent stamp collection.
-- **📖 Curatorial Drawers & Vulnerability Analysis**: In-depth sliding curatorial dossiers detailing historical context, mathematical formulas, and cryptanalysis vulnerabilities (e.g. letter frequency analysis, Kasiski examination, crib attacks, depth attacks, Shor's quantum algorithm).
-- **🗿 Memorial Hall of Fame Statues**: High-fidelity 3D statues in the central foyer honoring four intellectual giants of cryptology: **Al-Kindi** (frequency analysis), **Alan Turing** (British Bombe & wartime cryptanalysis), **Claude Shannon** (information entropy and perfect secrecy), and **Whitfield Diffie & Martin Hellman [with Ralph Merkle]** (public-key cryptography).
-- **🗺️ Interactive 2D Map HUD**: Instant birds-eye museum navigation map accessible via keyboard shortcut (`[M]`) or HUD button.
-- **🔊 Procedural 3D Web Audio**: Immersive ambient hall resonance and interactive acoustic feedback synthesized directly via the Web Audio API.
-- **🐍 Pure Python Standard Library Invariant**: The entire `methods/` engine is written exclusively using Python standard library primitives (`hashlib`, `hmac`, `os`, `random`, `struct`). No third-party cryptography packages (`pycryptodome`, `cryptography`) are permitted, guaranteeing transparency, auditability, and educational value.
-- **⚡ Algorithmic Optimizations**: Precomputed Galois Field $GF(2^8)$ multiplication tables for AES-128 MixColumns (~16x speedup), immutable shift tables for Vigenère, direct codepoint translation maps for Affine/Substitution, and typed-array bitmasks for Playfair.
-- **🛡️ Hardened Security**: FastAPI endpoints protected with strict Pydantic input bounds, request length limits (preventing CPU DoS exhaustion), and security headers (`X-Permitted-Cross-Domain-Policies`, strict CORS, SSRF protection).
+- **2D-First Accessibility (ADR-001)**: All core educational content—25 sourced exhibits, 3 guided learning paths, and the TLS 1.3 protocol walkthrough—renders as fast, keyboard-navigable HTML with zero Three.js or `.glb` downloads on 2D routes.
+- **Canonical Exhibit Content**: One canonical registry ([`web/src/data/exhibitCatalog.ts`](web/src/data/exhibitCatalog.ts)) powers the 2D catalogue, exhibit detail pages, learning paths, and 3D museum pedestals to prevent content drift.
+- **Zero-External-Dependency Python Engine**: Every cipher, hash function, signature scheme, and cryptanalysis demonstration in [`methods/`](methods/) is implemented using only the Python standard library for transparency and auditability.
 
 ---
 
-## 🏛️ Museum Wings & Cipher Catalog
+## 🌟 Feature Tour
 
-| Wing | Exhibit / Cipher | Timeline | 3D Artifact Model | Core Cryptographic Mechanism | Known Vulnerabilities & Attacks | Python Module |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Classical** | **Caesar Cipher** | c. 58 BC | Concentric Brass Dial Disk | Monoalphabetic substitution: $C = (P + k) \bmod 26$ | Trivial brute-force (25 keys) & single-letter frequency analysis | [`methods.classical.caesar`](methods/classical/caesar.py) |
-| **Classical** | **Scytale Cipher** | c. 400 BC | Helical Parchment Cylinder | Transposition around fixed wooden cylinder of diameter $d$ | Divisor search across message lengths & anagramming | [`methods.historical.scytale`](methods/historical/scytale.py) |
-| **Classical** | **Polybius Square** | c. 150 BC | Torch Watchtower & Stone Grid | $5 \times 5$ fractionalization matrix mapping letters to $(row, col)$ | Preserves exact underlying language frequency distributions | [`methods.historical.polybius`](methods/historical/polybius.py) |
-| **Classical** | **Vigenère Cipher** | 1553 AD | Jefferson Multi-Rotor Disk Roll | Polyalphabetic substitution via keyword-driven Tabula Recta | Kasiski examination, Friedman test, Index of Coincidence | [`methods.classical.vigenere`](methods/classical/vigenere.py) |
-| **Classical** | **Affine Cipher** | c. 1600s | Dual-Gear Calculator Machine | Linear modular arithmetic: $E(x) = (ax + b) \bmod 26$ with $\gcd(a, 26)=1$ | Very small key space (312 keys); vulnerable to known-plaintext pairs | [`methods.classical.affine`](methods/classical/affine.py) |
-| **Classical** | **Playfair Cipher** | 1854 AD | Marble Matrix Board & Laser | Digraph substitution on $5 \times 5$ grid (row, col, rectangle rules) | Digram frequency analysis; leaves single-letter frequencies partially obscured | [`methods.classical.playfair`](methods/classical/playfair.py) |
-| **Classical** | **Substitution Cipher** | Ancient–1800s | Keyed Alphabet Permutation Wheel | Monoalphabetic keyed 26-letter permutation mapping | Frequency analysis & hill-climbing / pattern matching | [`methods.classical.substitution`](methods/classical/substitution.py) |
-| **Historical** | **Enigma Machine** | 1918–1945 | 3-Rotor Electromechanical Engine | Stepping mechanical rotors, plugboard (Steckerbrett), and reflector | Letters never encrypt to themselves; vulnerable to cribs and Turing Bombe | [`methods.historical.enigma`](methods/historical/enigma/) |
-| **Historical** | **Lorenz SZ42** | 1940–1945 | 12-Pinwheel Teleprinter Rig | Stream cipher XORing 5-bit ITA2 Baudot code with 12 pinwheels | Depth attacks from key reuse; broken by Bill Tutte & Colossus | [`methods.historical.lorenz`](methods/historical/lorenz/) |
-| **Historical** | **ADFGVX Cipher** | 1918 AD | WWI Field Polybius + Transposition | $6 \times 6$ Polybius grid substitution followed by keyed columnar transposition | Vulnerable to columnar key recovery and frequency analysis on mono-columns | [`methods.historical.adfgvx`](methods/historical/adfgvx.py) |
-| **Historical** | **Jefferson Wheel Cipher** | 1795 AD | Multi-Disk Rotor Cylinder | 36-disk rotating alphabet cylinder with offset row readout | Vulnerable to known-plaintext alignment and small-wheel-order search | [`methods.historical.jefferson_disk`](methods/historical/jefferson_disk.py) |
-| **Modern** | **RSA Vault** | 1977 AD | Interlocking Prime Rings & Vault | Asymmetric public key cryptography: $C \equiv M^e \pmod n$, factoring $n = pq$ | Vulnerable to small prime factorization; broken by Shor's quantum algorithm | [`methods.modern.rsa`](methods/modern/rsa.py) |
-| **Modern** | **AES Vault** | 2001 AD | $4 \times 4$ ShiftRows Matrix State | Rijndael SPN block cipher (CTR & CBC): SubBytes, ShiftRows, MixColumns, AddRoundKey | CBC bit-flipping & padding oracle without MAC; Grover's search halves effective key bits | [`methods.modern.aes`](methods/modern/aes.py) |
-| **Modern** | **AES-GCM (AEAD)** | 2007 AD | Authenticated Encryption Core | AES-CTR encryption combined with GHASH polynomial MAC over $GF(2^{128})$ | Catastrophic nonce reuse leaks GHASH key $H$ and plaintext XORs | [`methods.modern.aead`](methods/modern/aead.py) |
-| **Modern** | **SHA-256 Vault** | 2001 AD | Merkle Tree Compression Cascade | 64-round cryptographic compression function operating on 512-bit blocks | Pre-image resistant, second pre-image resistant, and collision resistant | [`methods.modern.hash_functions`](methods/modern/hash_functions.py) |
-| **Modern** | **Multi-Hash & HMAC** | 1996–2015 | Dual-Pass Hash & Keyed Pad Forge | Cryptographic digests (SHA-256, BLAKE2b/s, MD5) & keyed HMAC authentication | Length-extension on raw Merkle–Damgård hashes (mitigated by HMAC) | [`methods.modern.hash_functions`](methods/modern/hash_functions.py) |
-| **Modern** | **HKDF (RFC 5869)** | 2010 AD | Extract-and-Expand Key Forge | HMAC-based Key Derivation Function (`extract` + `expand`) | Weak input keying material (IKM) entropy without proper salt/info separation | [`methods.modern.kdf`](methods/modern/kdf.py) |
-| **Modern** | **Diffie-Hellman Exchange** | 1976 AD | Twin Modular Exponentiation Towers | Asymmetric key agreement $g^{ab} \bmod p$ over public channels | Vulnerable to MitM without authentication; broken by Shor's algorithm | [`methods.modern.keypair`](methods/modern/keypair.py) |
-| **Modern** | **RSA Digital Signatures** | 1978 AD | Wax-Seal & Prime Verification Pillar | Asymmetric authentication & non-repudiation via private-key signing | Weak padding or small-exponent attacks without proper hashing/PSS | [`methods.modern.digital_signatures`](methods/modern/digital_signatures.py) |
-| **Modern** | **Lamport-Merkle Signatures** | 1979 AD | One-Time Hash Tree Pillar | Post-quantum hash-based one-time & Merkle tree signatures | Reusing a one-time Lamport leaf key reveals half the private key bits | [`methods.modern.hash_signatures`](methods/modern/hash_signatures.py) |
-| **Modern** | **Shamir Secret Sharing** | 1979 AD | Threshold Polynomial Vault | $(t, n)$ threshold secret sharing via Lagrange interpolation over $GF(p)$ | Fewer than $t$ shares reveal zero information; share integrity requires verifiable extensions | [`methods.modern.shamir`](methods/modern/shamir.py) |
-| **Modern** | **Schnorr Zero-Knowledge Proof** | 1989 AD | Interactive Prover–Verifier Chamber | 3-move $\Sigma$-protocol proving knowledge of $x$ in $y = g^x \bmod p$ without revealing $x$ | Nonce ($r$) reuse leaks the secret key $x$ immediately | [`methods.modern.contemporary`](methods/modern/contemporary.py) |
-| **Modern** | **Post-Quantum ML-KEM** | 2024 AD | Lattice LWE Encapsulation Prism | Module Learning-With-Errors (LWE) lattice key encapsulation ($q = 3329$) | Resistant to Shor's quantum algorithm; relies on hardness of noisy lattice problems | [`methods.modern.contemporary`](methods/modern/contemporary.py) |
-| **Modern** | **Elliptic Curve Cryptography (ECC)** | 1985 AD | Secp256r1 Curve & Point-Addition Pedestal | ECDH key agreement & ECDSA signatures over `secp256r1` ($y^2 = x^3 + ax + b \pmod p$) | Nonce ($k$) reuse leaks private key; broken by Shor's quantum algorithm | [`methods.modern.ecc`](methods/modern/ecc.py) |
-| **Modern** | **One-Time Pad & ChaCha20** | 1917 / 2008 AD | Vernam XOR Tape & ARX Quarter-Round Core | Unconditionally secure OTP XOR & RFC 8439 ChaCha20 256-bit ARX stream cipher | Key/nonce reuse leaks $P_1 \oplus P_2$; OTP requires true-random key $\ge$ message length | [`methods.modern.stream_ciphers`](methods/modern/stream_ciphers.py) |
+| Experience | Route | Highlights |
+| :--- | :--- | :--- |
+| **Museum Homepage** | [`/`](https://cryptography-museum.vercel.app) | Accessible 2D entry point introducing the three wings, guided learning paths, TLS 1.3 walkthrough, and optional 3D gallery. |
+| **Exhibit Catalogue & Detail Pages** | [`/exhibits`](https://cryptography-museum.vercel.app/exhibits) & `/exhibits/[slug]` | Filter and search all **25 sourced exhibits** across Classical, Historical, and Modern wings; view primary-source references, live workbenches, and synthetic cryptanalysis attack labs. |
+| **Guided Learning Paths** | [`/learn`](https://cryptography-museum.vercel.app/learn) | **3 structured curricula** (*History of Secret Writing*, *Mathematics Behind Cryptography*, *Modern Cryptographic Engineering*) spanning **16 ordered steps** with worked examples, objective-aligned knowledge checks, and local-only `localStorage` progress. |
+| **TLS 1.3 Protocol Walkthrough** | [`/protocols/tls-1-3`](https://cryptography-museum.vercel.app/protocols/tls-1-3) | **RFC 8446** 7-stage Full 1-RTT handshake explorer, 5-node HKDF key-schedule ladder (`Early Secret` → `Handshake Secret` → `Master Secret`), cryptographic role separation, 7-term glossary, TLS 1.2 / 0-RTT comparisons, and 5 normative references (*illustrative synthetic examples — not wire-compatible*). |
+| **Interactive 3D WebGL Museum** | [`/3d`](https://cryptography-museum.vercel.app/3d) | Dynamically loaded Three.js radial museum with 3 wings, 4 Hall of Fame memorial statues (Al-Kindi, Alan Turing, Claude Shannon, Diffie & Hellman with Ralph Merkle), WASD / OrbitControls traversal, 2D map HUD (`[M]`), procedural Web Audio, and the Museum Passport challenge. |
 
-*Counted from `MUSEUM_EXHIBITS` in `web/src/components/museum/museumData.ts`: 25 cipher exhibits (plus 3 wing portals and 4 Hall of Fame statues = 32 total entries).*
+> [!NOTE]
+> Hosted screenshots and walkthrough demo media are tracked in `ARJ-29` (external hosting — binary media assets are intentionally excluded from git).
 
 ---
 
-## 🗿 The Cryptographic Hall of Fame
+## 🏛️ 25 Exhibits & Python Modules
 
-Located in the museum's central entrance rotunda are 4 interactive 3D memorial statues honoring fundamental pioneers:
+All 25 exhibits in [`web/src/data/exhibitCatalog.ts`](web/src/data/exhibitCatalog.ts) are backed by primary references and educational Python implementations:
 
-```
-                      [ HISTORICAL WINGS (Enigma, Lorenz) ]
-                                        ▲
-                                        │
-[ CLASSICAL WINGS ]  ◄─────── [ ENTRANCE ROTUNDA ] ───────►  [ MODERN WINGS ]
-(Caesar, Scytale,             [Turing]    [Shannon]          (RSA, AES, SHA-256,
- Affine, Vigenère,          [Al-Kindi]  [Diffie-Hellman]      HMAC, DH, ZKP, ML-KEM)
- Playfair, Polybius,                    ▲
- Substitution)                          │
-                                  [ MAIN FOYER ]
-```
-
-1. **Al-Kindi (c. 801–873 AD)** — *The Father of Cryptanalysis*  
-   Authored *A Manuscript on Deciphering Cryptographic Messages* at Baghdad's House of Wisdom. Introduced statistical frequency analysis, demonstrating that monoalphabetic ciphers could be systematically broken without knowing the key.
-   - *Interactive Demo*: Real-time letter frequency distribution analyzer.
-
-2. **Alan Turing (1912–1954)** — *The Titan of Wartime Cryptanalysis*  
-   At Bletchley Park's Hut 8 during World War II, Turing devised the British Bombe electromechanical machine to systematically break the German Naval Enigma cipher using known-plaintext "cribs", laying the foundations for modern computer science.
-   - *Interactive Demo*: Interactive Turing Bombe crib-matching simulator.
-
-3. **Claude Shannon (1916–2001)** — *The Architect of Mathematical Cryptography*  
-   Published *Communication Theory of Secrecy Systems* (1949). Defined Information Theory, entropy $H(X)$, the concepts of Confusion and Diffusion, and proved the unconditional secrecy of the One-Time Pad ($H(M|C) = H(M)$).
-   - *Interactive Demo*: Information entropy and redundancy calculator.
-
-4. **Whitfield Diffie & Martin Hellman [with Ralph Merkle]** — *Pioneers of Public-Key Cryptography*  
-   Published *New Directions in Cryptography* (1976). Solved the millennia-old key distribution problem using one-way trapdoor mathematical functions, establishing the bedrock for modern internet encryption (TLS/HTTPS).
-   - *Interactive Demo*: Interactive Diffie-Hellman modular exponentiation key exchange.
-
----
-
-## 🔓 Cryptanalysis Attack Labs & Passport Challenge
-
-### Cryptanalysis Attack Labs
-Inside the curatorial workbench, visitors can switch to the **Attack Lab** tab on supported exhibits to execute real cryptanalysis attacks against live ciphertexts:
-1. **Classical Attack Lab** (`caesar`, `affine`, `vigenere`):
-   - **Caesar**: Exhaustive 26-shift brute-force ranked by English $\chi^2$ letter-frequency scoring.
-   - **Affine**: 312-key brute-force and known-plaintext modular inverse recovery.
-   - **Vigenère**: Automated Index of Coincidence (IoC) and Kasiski examination key-length estimation + column frequency breaking.
-2. **Historical Attack Lab** (`enigma`, `lorenz`):
-   - **Enigma**: Turing Bombe crib-matching across rotor orders and ring/start positions.
-   - **Lorenz SZ42**: Depth-attack XOR recovery on two ciphertexts encrypted with reused keystreams ($C_1 \oplus C_2 = P_1 \oplus P_2$).
-3. **Modern Attack Lab** (`aes`, `rsa`):
-   - **AES-CBC**: Ciphertext bit-flipping malleability attack demonstrating why unauthenticated CBC mode allows predictable plaintext tampering.
-   - **RSA**: Small-prime modulus factorization using Fermat's factorization and Pollard's Rho to recover the private exponent $d$.
-
-### Museum Passport Challenge
-The **Passport Challenge** (`PassportChallengeView`) turns the museum into an interactive cryptographic scavenger hunt. Each exhibit features a curated decryption puzzle with an optional hint; solving it awards a persistent digital passport stamp stored in `localStorage` (`cryptography-museum-passport-v1`).
+| Wing | Exhibit | Era / Standard | Mechanism | Known Weakness / Limitation | Python Module |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Classical** | **Caesar Cipher** | c. 58 BC | Monoalphabetic shift: $C = (P + k) \bmod 26$ | Trivial 25-key brute-force & frequency analysis | [`methods/classical/caesar.py`](methods/classical/caesar.py) |
+| **Classical** | **Scytale Cipher** | c. 400 BC | Columnar transposition around a rod of diameter $d$ | Divisor search & anagramming | [`methods/historical/scytale.py`](methods/historical/scytale.py) |
+| **Classical** | **Polybius Square** | c. 150 BC | $5 \times 5$ matrix mapping letters to $(row, col)$ | Preserves underlying letter frequencies | [`methods/historical/polybius.py`](methods/historical/polybius.py) |
+| **Classical** | **Vigenère Cipher** | 1553 AD | Keyword-driven polyalphabetic substitution | Kasiski examination & Index of Coincidence | [`methods/classical/vigenere.py`](methods/classical/vigenere.py) |
+| **Classical** | **Affine Cipher** | c. 1600s | Linear map $E(x) = (ax + b) \bmod 26$, $\gcd(a, 26)=1$ | Small keyspace (312 keys) & known-plaintext attack | [`methods/classical/affine.py`](methods/classical/affine.py) |
+| **Classical** | **Playfair Cipher** | 1854 AD | $5 \times 5$ digraph substitution | Digram frequency analysis | [`methods/classical/playfair.py`](methods/classical/playfair.py) |
+| **Classical** | **Substitution Cipher** | Ancient–1800s | Keyed 26-letter alphabet permutation | Frequency analysis & pattern matching | [`methods/classical/substitution.py`](methods/classical/substitution.py) |
+| **Historical** | **Jefferson Wheel Cipher** | 1795 AD | 36-disk rotating alphabet cylinder | Known-plaintext alignment & small-order search | [`methods/historical/jefferson_disk.py`](methods/historical/jefferson_disk.py) |
+| **Historical** | **ADFGVX Cipher** | 1918 AD | $6 \times 6$ Polybius grid + keyed columnar transposition | Columnar key recovery & mono-column frequency | [`methods/historical/adfgvx.py`](methods/historical/adfgvx.py) |
+| **Historical** | **Enigma Machine** | 1918–1945 | Stepping rotors, plugboard, and reflector | Self-encryption impossible; Bombe crib attacks | [`methods/historical/enigma/`](methods/historical/enigma/) |
+| **Historical** | **Lorenz SZ42** | 1940–1945 | 12-pinwheel ITA2 Baudot stream cipher | Depth attacks on reused keystreams | [`methods/historical/lorenz/`](methods/historical/lorenz/) |
+| **Modern** | **Diffie-Hellman Exchange** | 1976 AD | Modular exponentiation key agreement $g^{ab} \bmod p$ | MitM without authentication; Shor's algorithm | [`methods/modern/keypair.py`](methods/modern/keypair.py) |
+| **Modern** | **RSA Vault** | 1977 AD | Asymmetric encryption $C \equiv M^e \pmod n$ | Small-prime factoring; Shor's algorithm | [`methods/modern/rsa.py`](methods/modern/rsa.py) |
+| **Modern** | **RSA Digital Signatures** | 1978 AD | Asymmetric authentication & non-repudiation | Weak padding or small-exponent attacks | [`methods/modern/digital_signatures.py`](methods/modern/digital_signatures.py) |
+| **Modern** | **Lamport-Merkle Signatures** | 1979 AD | Hash-based one-time & Merkle tree signatures | Leaf reuse leaks half of private key bits | [`methods/modern/hash_signatures.py`](methods/modern/hash_signatures.py) |
+| **Modern** | **Shamir Secret Sharing** | 1979 AD | $(t, n)$ threshold polynomial interpolation over $GF(p)$ | Requires verifiable extensions for share integrity | [`methods/modern/secret_sharing.py`](methods/modern/secret_sharing.py) |
+| **Modern** | **Elliptic Curve Cryptography** | 1985 AD | `secp256r1` ECDH key agreement & ECDSA signatures | Nonce ($k$) reuse leaks private key; Shor's algorithm | [`methods/modern/ecc.py`](methods/modern/ecc.py) |
+| **Modern** | **Schnorr Zero-Knowledge Proof** | 1989 AD | 3-move $\Sigma$-protocol proving knowledge of $x$ | Nonce ($r$) reuse leaks secret $x$ | [`methods/modern/contemporary.py`](methods/modern/contemporary.py) |
+| **Modern** | **Multi-Hash & HMAC** | 1996–2015 | SHA-256, BLAKE2b/s, MD5, and keyed HMAC | MD5 collision broken; raw Merkle–Damgård length-extension | [`methods/modern/hash_functions.py`](methods/modern/hash_functions.py) |
+| **Modern** | **AES Vault** | 2001 AD | Rijndael SPN block cipher (CTR & CBC) | Unauthenticated CBC bit-flipping & padding oracle | [`methods/modern/aes.py`](methods/modern/aes.py) |
+| **Modern** | **SHA-256 Vault** | 2001 AD | 64-round Merkle–Damgård compression function | Length-extension when used raw as a MAC | [`methods/modern/hash_functions.py`](methods/modern/hash_functions.py) |
+| **Modern** | **AES-GCM (AEAD)** | 2007 AD | AES-CTR confidentiality + GHASH integrity | Nonce reuse leaks GHASH key $H$ & XORs | [`methods/modern/aead.py`](methods/modern/aead.py) |
+| **Modern** | **HKDF (RFC 5869)** | 2010 AD | `HKDF-Extract` + `HKDF-Expand` key derivation | Weak input keying material (IKM) entropy | [`methods/modern/kdf.py`](methods/modern/kdf.py) |
+| **Modern** | **One-Time Pad & ChaCha20** | 1917 / 2008 | Vernam XOR & RFC 8439 ChaCha20 stream cipher | Key/nonce reuse leaks $P_1 \oplus P_2$ | [`methods/modern/stream_ciphers.py`](methods/modern/stream_ciphers.py) |
+| **Modern** | **Post-Quantum ML-KEM** | 2024 AD | Module Learning-With-Errors (LWE) lattice KEM | Educational toy parameters (`q = 3329`), not FIPS 203 prod | [`methods/modern/contemporary.py`](methods/modern/contemporary.py) |
 
 ---
 
-## 🏗️ Architecture & System Design
-
-```mermaid
-flowchart TD
-    subgraph Client["Next.js 16 Web Client (Port 3000)"]
-        UI["React 18 User Interface (Tailwind CSS)"]
-        Canvas["Three.js / React Three Fiber Canvas"]
-        Audio["Web Audio Procedural Engine"]
-        HUD["Museum HUD & 2D Map [M]"]
-        Workbench["Curatorial Workbench Panel"]
-        Drawers["Artifact Metadata & Statue Drawers"]
-    end
-
-    subgraph Proxy["Next.js Route Proxy"]
-        Rewrites["next.config.js Rewrites (/api/* -> :8000/api/*)"]
-    end
-
-    subgraph Backend["FastAPI Backend Service (Port 8000)"]
-        App["FastAPI ASGI Application (web/api/main.py)"]
-        Security["Middleware: Security Headers & SSRF Protection"]
-        Schemas["Pydantic Input Bounds & DoS Validation"]
-        Routes["Classical, Historical & Modern API Endpoints"]
-    end
-
-    subgraph Core["Pure Python Cryptographic Library (methods/)"]
-        Classical["methods.classical (Caesar, Affine, Vigenère, Playfair)"]
-        Historical["methods.historical (Enigma, Lorenz SZ42, Scytale, Polybius)"]
-        Modern["methods.modern (AES, RSA, SHA-256, Signatures)"]
-    end
-
-    Canvas --> UI
-    HUD --> UI
-    Workbench --> UI
-    Drawers --> UI
-    UI --> Rewrites
-    Rewrites --> App
-    App --> Security
-    Security --> Schemas
-    Schemas --> Routes
-    Routes --> Classical
-    Routes --> Historical
-    Routes --> Modern
-```
-
----
-
-## 🚀 Quickstart & Installation
+## 🚀 Clean-Checkout Local Setup
 
 ### Prerequisites
 
-| Tool | Minimum Version | Recommended | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Node.js** | `18.17.0+` | `20.x` or `22.x` | Next.js frontend runtime |
-| **npm** | `9.x+` | `10.x+` | Node package manager |
-| **Python** | `3.8+` | `3.10+` or `3.11+` | Backend API & cryptographic engines |
-| **pip** | `22.x+` | Latest | Python package installer |
+Aligned with [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+- **Python**: `3.11+` (CI tests `3.11` and `3.12`)
+- **Node.js**: `22.x` (CI runs Node `22`; `20+` supported)
+- **npm**: `10.x+`
 
-### 1. Clone the Repository
+### 1. Clone and Install Dependencies
 
 ```bash
 git clone https://github.com/Arjundevjha/Cryptography.git
 cd Cryptography
+
+# Python backend & test dependencies (plus pylint for static analysis)
+python3 -m pip install pytest pylint -r web/requirements.txt
+
+# Node.js frontend dependencies
+cd web && npm ci && cd ..
 ```
 
-### 2. Install Dependencies
+### 2. Run Locally
 
-```bash
-# 1. Install Python backend dependencies
-pip install -r web/requirements.txt
-
-# 2. Install Node.js frontend dependencies
-cd web && npm install && cd ..
-```
-
-### 3. Launch Frontend & Backend Concurrently
-
-From the `web/` directory, run both servers in a single command with hot-reloading:
+Launch both Next.js (`http://localhost:3000`) and FastAPI (`http://localhost:8000`) concurrently:
 
 ```bash
 cd web
 npm run dev:all
 ```
 
-- **3D Museum Frontend**: [http://localhost:3000](http://localhost:3000)
-- **FastAPI Backend**: [http://localhost:8000](http://localhost:8000)
-- **Interactive OpenAPI Documentation**: [http://localhost:8000/api/docs](http://localhost:8000/api/docs)
+- **2D Museum & Learning Paths**: `http://localhost:3000`
+- **3D WebGL Museum**: `http://localhost:3000/3d`
+- **FastAPI OpenAPI Docs**: `http://localhost:8000/api/docs`
+
+Or run each server in its own terminal:
+
+```bash
+# Terminal 1: FastAPI backend (uses pytest.ini / repo root PYTHONPATH)
+PYTHONPATH=. python3 -m uvicorn web.api.main:app --port 8000 --reload
+
+# Terminal 2: Next.js frontend
+cd web && npm run dev
+```
 
 ---
 
-### Running Services Separately (Optional)
+## 🧪 Verification & Test Gates
 
-If you prefer dedicated terminal sessions:
+Every command below is verified against [`web/package.json`](web/package.json), [`pytest.ini`](pytest.ini), and [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
 
-**Terminal 1 — FastAPI Backend**:
 ```bash
-export PYTHONPATH=$(pwd)
-python3 -m uvicorn web.api.main:app --port 8000 --reload
-```
+# 1. Python unit, Known-Answer Test (KAT), and FastAPI tests
+python3 -m pytest -q
+python3 -m pytest web/api/test_main.py -q
 
-**Terminal 2 — Next.js Frontend**:
-```bash
+# 2. Python static analysis (enforced at 10.00/10 in CI)
+python3 -m pylint methods/
+
+# 3. Frontend Jest unit tests, TypeScript check, ESLint, and dead-code audit
 cd web
-npm run dev
-```
+npm test -- --watchAll=false
+npx tsc --noEmit
+npm run lint
+npx --yes fallow dead-code
 
----
+# 4. Next.js production build
+npm run build
+cd ..
 
-## 🎮 Navigation & Keyboard Controls
+# 5. Playwright E2E suite (from repo root)
+bash scripts/run_e2e.sh
 
-| Control | Action |
-| :--- | :--- |
-| **`[W]`, `[A]`, `[S]`, `[D]`** or **Arrow Keys** | Walk through the museum halls and wings in first-person mode |
-| **Left Click + Drag** | Orbit camera 360° around exhibits and pedestals |
-| **Right Click + Drag** | Pan camera across the gallery floor |
-| **Scroll Wheel** | Zoom in / out to inspect fine artifact engravings and details |
-| **`[M]` Key** | Toggle the 2D Birds-Eye Architectural Map overlay |
-| **`[Esc]` Key** | Dismiss active Curatorial Metadata Drawer or Statue Modal |
-| **Pedestal Click** | Auto-lerp camera directly into exhibit inspection focus |
-
----
-
-## 🐍 Python Cryptography Engine
-
-All algorithms can be used as a standalone, zero-dependency Python library in any Python project.
-
-```python
-# -------------------------------------------------------------
-# 1. Caesar Shift Cipher
-# -------------------------------------------------------------
-from methods.classical.caesar import encrypt as caesar_encrypt, decrypt as caesar_decrypt
-
-ciphertext = caesar_encrypt("DEFEND THE EAST WALL", shift=7)
-# -> 'KLMLUK AOL LHZA DHSS'
-plaintext = caesar_decrypt(ciphertext, shift=7)
-# -> 'DEFEND THE EAST WALL'
-
-# -------------------------------------------------------------
-# 2. Ancient Spartan Scytale Transposition
-# -------------------------------------------------------------
-from methods.historical.scytale import encrypt as scytale_encrypt, decrypt as scytale_decrypt
-
-scytale_cipher = scytale_encrypt("SECRET BATTLEFIELD DISPATCH", diameter=5)
-scytale_plain = scytale_decrypt(scytale_cipher, diameter=5)
-
-# -------------------------------------------------------------
-# 3. Vigenère Polyalphabetic Cipher
-# -------------------------------------------------------------
-from methods.classical.vigenere import encrypt as vigenere_encrypt, decrypt as vigenere_decrypt
-
-v_cipher = vigenere_encrypt("ATTACK AT DAWN", key="LEMON")
-# -> 'LXFOPV EF RNHR'
-v_plain = vigenere_decrypt(v_cipher, key="LEMON")
-
-# -------------------------------------------------------------
-# 4. WWII 3-Rotor Enigma Machine Simulation
-# -------------------------------------------------------------
-from methods.historical.enigma.enigma import Enigma
-
-enigma = Enigma(
-    rotors=["I", "II", "III"],
-    positions=["A", "B", "C"],
-    rings=["A", "A", "A"],
-    plugboard_pairs=["AB", "CD", "EF"],
-    reflector="B"
-)
-enigma_cipher = enigma.encipher("OPERATION BARBAROSSA")
-
-# -------------------------------------------------------------
-# 5. WWII Lorenz SZ42 12-Pinwheel Teleprinter Stream Cipher
-# -------------------------------------------------------------
-from methods.historical.lorenz.lorenz import LorenzMachine
-
-lorenz = LorenzMachine(wheel_positions=[0] * 12)
-lorenz_cipher = lorenz.encrypt_message("TOP SECRET TELEPRINTER")
-
-# -------------------------------------------------------------
-# 6. AES-128 Symmetric Block Cipher (Pure Python Standard Library)
-# -------------------------------------------------------------
-from methods.modern.symmetric import generate_key, generate_iv, encrypt as aes_encrypt, decrypt as aes_decrypt
-
-key = generate_key()  # 16-byte random AES key
-iv = generate_iv()    # 16-byte random initialization vector
-cipher_bytes = aes_encrypt("Confidential Museum Manuscript", key, iv)
-recovered_text = aes_decrypt(cipher_bytes, key, iv)
-
-# -------------------------------------------------------------
-# 7. RSA-4096 Asymmetric Keypair & Cryptosystem
-# -------------------------------------------------------------
-from methods.modern.rsa import generate_keypair, encrypt as rsa_encrypt, decrypt as rsa_decrypt
-
-public_key, private_key = generate_keypair(bits=2048)
-encrypted_blocks = rsa_encrypt("Vault Access Code 9481", public_key)
-decrypted_secret = rsa_decrypt(encrypted_blocks, private_key)
-
-# -------------------------------------------------------------
-# 8. Cryptographic Hash Functions & Signatures
-# -------------------------------------------------------------
-from methods.modern.hash_functions import sha256
-from methods.modern.digital_signatures import sign_message, verify_signature
-
-digest = sha256("Provenance Certificate Document")
-# Deterministic 64-character hexadecimal SHA-256 string
-```
-
-> [!CAUTION]
-> **No External Cryptography Libraries Allowed**:  
-> In accordance with [`STYLE_GUIDE.md`](STYLE_GUIDE.md), importing third-party cryptography libraries (`cryptography`, `pycryptodome`, `pynacl`, etc.) is strictly prohibited. All implementations must use only Python standard library modules to preserve educational clarity and auditability.
-
----
-
-## ⚡ Performance & Optimization Standards
-
-All cryptography modules undergo rigorous benchmarking to ensure high-throughput execution:
-
-1. **AES Galois Field Lookup Tables**: Pre-computed 256-entry $GF(2^8)$ multiplication lookup tables (`MUL2`, `MUL3`, `MUL9`, `MUL11`, `MUL13`, `MUL14`) replace dynamic bitwise shifting in `MixColumns`, yielding a **~16x speedup** for AES decryption.
-2. **BLAKE2 Vectorized Unpacking**: Utilizes `struct.unpack('<16Q')` and inlined scalar variables in BLAKE2b/s round transformations for **~1.3x speedups**.
-3. **Vigenère Immutable Shift Arrays**: Precomputed module-level integer shift lookup tables eliminate character-by-character modular arithmetic and string concatenation allocations.
-4. **Playfair Typed Array Bitmasks**: Client-side TypeScript adapter uses 128-entry `Uint8Array` bitmasks and `Int32Array` coordinate maps to achieve $O(1)$ coordinate resolution without heap tuple allocations.
-5. **Affine Translation Tables**: Replaced character-by-character loops with pre-computed codepoint translation dictionaries executed via `str.translate()`, achieving **~60x speedups**.
-
----
-
-## 🧪 Testing & Diagnostics
-
-The repository features comprehensive automated test coverage across Python, TypeScript, and end-to-end browser environments.
-
-### Summary of Test Suites
-
-| Suite | Technology | Test Count | Scope |
-| :--- | :--- | :--- | :--- |
-| **Python Unit Tests** | `pytest` | **941 / 941** | Classical, historical, and modern algorithms (528), bounds validation, DoS protections, and FastAPI endpoints (413) |
-| **Web Unit Tests** | `jest` + React Testing Library | **153 / 153** | 16 suites covering React components, Three.js canvas isolation, HUD controls, a11y keyboard dismissal, and audio state |
-| **E2E Integration** | `playwright` | Multi-Tier | Full user walkthroughs, timeline navigation, workbench encryption flows, and error recovery |
-| **Code Style** | `pylint` | **10.00 / 10** | Strict adherence to PEP 8, docstrings, type annotations, and resource bounds |
-
-### 1. Run Automated Diagnostic Suite
-
-Use the persistent repository diagnostic tool to check all health layers at once:
-
-```bash
+# 6. Consolidated repository diagnostic check
 python3 scripts/diagnose.py --check
 ```
 
-Or for verbose error logs:
-```bash
-python3 scripts/diagnose.py --verbose
-```
+---
 
-### 2. Run Python Unit Tests
+## 🐍 Standalone Python Engine Usage
 
-```bash
-# Run all 941 Python tests
-pytest
+All `methods/` modules can be imported directly using only the Python standard library (see [`STYLE_GUIDE.md`](STYLE_GUIDE.md)):
 
-# Run tests with verbose output
-pytest -v
+```python
+from methods.classical.caesar import encrypt as caesar_encrypt, decrypt as caesar_decrypt
+from methods.historical.enigma.enigma import Enigma
+from methods.modern.hash_functions import sha256
+from methods.modern.symmetric import generate_key, generate_iv, encrypt as aes_encrypt, decrypt as aes_decrypt
 
-# Run tests for a specific category
-pytest methods/classical/
-pytest methods/historical/
-pytest methods/modern/
-```
+# Classical
+ct = caesar_encrypt("DEFEND THE EAST WALL", shift=7)
+assert caesar_decrypt(ct, shift=7) == "DEFEND THE EAST WALL"
 
-### 3. Run Web Unit & Accessibility Tests
+# Historical (Enigma)
+enigma = Enigma(rotors=["I", "II", "III"], positions=["A", "B", "C"], rings=["A", "A", "A"], plugboard_pairs=["AB"])
+enc = enigma.encipher("OPERATION")
 
-```bash
-cd web
-npm test
-```
-
-### 4. Run End-to-End Playwright Tests
-
-We provide a consolidated, automated test runner in `scripts/run_e2e.sh`:
-
-```bash
-# Option A: Via npm script (from web/ directory)
-cd web && npm run test:e2e
-
-# Option B: Run script directly from repository root
-bash scripts/run_e2e.sh
-
-# Option C: Run against dev server instead of production bundle
-bash scripts/run_e2e.sh --dev
-
-# Option D: Automatically install missing Python / Playwright dependencies first
-bash scripts/run_e2e.sh --install
+# Modern (Educational AES-128 & SHA-256)
+key, iv = generate_key(), generate_iv()
+blob = aes_encrypt("Educational Demo", key, iv)
+assert aes_decrypt(blob, key, iv) == "Educational Demo"
+digest = sha256("Provenance")
 ```
 
 ---
 
-## 📂 Repository Structure
+## 📚 Documentation & Governance
 
-```
-Cryptography/
-├── methods/                          # Pure Python Standard-Library Cryptography Engines
-│   ├── classical/                    # Caesar, Affine, Vigenère, Playfair, Substitution
-│   │   ├── affine.py
-│   │   ├── caesar.py
-│   │   ├── playfair.py
-│   │   ├── substitution.py
-│   │   ├── vigenere.py
-│   │   └── tests/                    # Classical unit test suites
-│   ├── historical/                   # Mechanical & Rotor Cipher Machines
-│   │   ├── enigma/                   # 3-Rotor Enigma engine, keyboard, plugboard, reflector
-│   │   ├── lorenz/                   # 12-Wheel Lorenz SZ42 teleprinter cipher & ITA2 converter
-│   │   ├── polybius.py               # 5x5 Polybius Square fractionating cipher
-│   │   ├── scytale.py                # Ancient Spartan transposition cylinder
-│   │   └── tests/                    # Historical unit test suites
-│   ├── modern/                       # Modern Symmetric & Asymmetric Cryptography
-│   │   ├── aes.py                    # AES-128 block cipher with GF(2^8) lookup tables
-│   │   ├── contemporary.py           # Schnorr Zero-Knowledge Proof & Post-Quantum ML-KEM (LWE)
-│   │   ├── cryptanalysis.py          # Classical, Historical & Modern cryptanalysis attack engines
-│   │   ├── digital_signatures.py     # HMAC and RSA digital signature schemes
-│   │   ├── ecc.py                    # Pure-Python secp256r1 ECDH key exchange & ECDSA sign/verify
-│   │   ├── hash_functions.py         # SHA-256, BLAKE2b/s, MD5 standard library implementations
-│   │   ├── helpers.py                # Shared modern cryptography helpers
-│   │   ├── keypair.py                # Asymmetric keypair generation & DoS-bounded primes
-│   │   ├── rsa.py                    # RSA encryption, decryption & Euler totient arithmetic
-│   │   ├── stream_ciphers.py         # One-Time Pad (OTP) & RFC 8439 ChaCha20 stream cipher
-│   │   ├── symmetric.py              # CBC / CTR symmetric modes and padding helpers
-│   │   └── tests/                    # Modern unit test suites
-│   └── tests/                        # Cross-cutting integration tests
-├── web/                              # Next.js 16 Web Application & FastAPI Backend
-│   ├── api/                          # FastAPI microservice
-│   │   ├── main.py                   # ASGI application entry point & security middleware
-│   │   ├── routers/                  # Classical, Historical, Modern & Cryptanalysis API routers
-│   │   └── test_main.py              # API endpoint unit tests
-│   ├── app/                          # Next.js App Router (pages, layout, API routes)
-│   │   ├── page.tsx                  # Main 3D museum viewport and overlays
-│   │   └── utils/ciphers.ts          # Client-side TypeScript cipher adapters
-│   ├── src/components/museum/        # Three.js 3D WebGL scene and museum UI
-│   │   ├── ThreeMuseumScene.tsx      # Main 3D canvas & scene orchestration
-│   │   ├── scene/                    # Wall art textures, wing architecture & modular 3D builders
-│   │   ├── MuseumCanvas.tsx          # Canvas container & fallback boundary
-│   │   ├── museumData.ts             # Exhibits (25), wings (3), statues (4) metadata & coordinates
-│   │   ├── AudioSystem.tsx           # Procedural Web Audio synthesis
-│   │   ├── hud/                      # HUD overlay, 2D floorplan map, status indicator
-│   │   └── workbench/                # Curatorial workbench, EccView, StreamCipherView, Attack Labs & Passport Challenge
-│   └── tests/                        # Frontend Jest unit & Playwright E2E suites
-│       ├── unit/                     # Component & accessibility unit tests
-│       └── e2e/                      # Playwright end-to-end user journey tests
-├── scripts/                          # Automated Developer & CI Tooling
-│   ├── diagnose.py                   # Health check diagnostic CLI
-│   └── run_e2e.sh                    # Consolidated E2E test runner
-├── CONTRIBUTING.md                   # Contribution workflow & guidelines
-├── STYLE_GUIDE.md                    # Python standards & zero-dependency policy
-├── handoff.md                        # Session continuity & architecture handoff notes
-├── pytest.ini                        # Pytest configuration
-└── LICENSE                           # MIT License
-```
-
----
-
-## 🤝 Contributing
-
-We welcome contributions from cryptographers, historians, software engineers, and 3D web enthusiasts!
-
-Before opening a pull request, please review our contribution documentation:
-- 📘 [`CONTRIBUTING.md`](CONTRIBUTING.md): Detailed guide on branch conventions, issue tracking, and PR review lifecycles.
-- 📐 [`STYLE_GUIDE.md`](STYLE_GUIDE.md): Code conventions, PEP 8 standards, and the **Zero External Cryptography Libraries** invariant.
-
-### Contribution Workflow
-
-1. **Fork** the repository & create a descriptive feature branch:
-   ```bash
-   git checkout -b feature/your-algorithm-or-improvement
-   ```
-2. **Follow Standards**:
-   - Implement both `encrypt()` and `decrypt()` functions.
-   - Include type annotations, full docstrings, and doctest / usage examples.
-   - Strictly avoid external crypto packages—use only the Python standard library.
-3. **Verify Everything Passes**:
-   ```bash
-   # Run full repository health diagnostic
-   python3 scripts/diagnose.py --check
-   ```
-4. **Commit & Open a Pull Request** with a detailed explanation of changes made.
-
----
-
-## 📜 License
-
-This project is open-source software licensed under the **[MIT License](LICENSE)**.
-
----
-
-<div align="center">
-  <sub>Crafted with precision for cryptology students, security researchers, and history enthusiasts worldwide.</sub>
-</div>
+- **[Technical Architecture Guide](docs/architecture.md)** — Next.js App Router + FastAPI serverless rewrite topology, canonical data contracts, 2D/3D bundle isolation, `methods/` layout, and security middleware.
+- **[Contributing Guide](CONTRIBUTING.md)** — Branching workflow, Python docstrings/type hints, and adding new cipher modules.
+- **[Security Policy](SECURITY.md)** — Vulnerability reporting, threat model, and ADR-002 non-production scope.
+- **[Python Style Guide](STYLE_GUIDE.md)** — Zero-external-crypto-dependency invariant and `pylint` rules.
+- **[License](LICENSE)** — MIT License.
