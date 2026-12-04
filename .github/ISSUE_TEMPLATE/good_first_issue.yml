@@ -1,0 +1,38 @@
+name: Good First Issue
+description: Template for scoping a beginner-friendly contributor starter task.
+title: "[Starter]: "
+labels: ["good first issue"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & Goal
+      description: Brief explanation of what needs to be done and why it helps the project.
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: File Pointers
+      description: Exact files or directories the contributor should inspect.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Change implemented cleanly
+        - [ ] Tests added/updated
+        - [ ] All verification gates pass
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification Commands
+      placeholder: |
+        python3 -m pytest -q
+        cd web && npm run lint && npx tsc --noEmit && npm test -- --watchAll=false
+    validations:
+      required: true

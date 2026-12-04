@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Good First Issues Backlog
+    url: https://github.com/Arjundevjha/Cryptography/blob/main/docs/good-first-issues.md
+    about: Browse curated starter issues with file pointers and acceptance criteria.
+  - name: Security Vulnerability Reporting
+    url: https://github.com/Arjundevjha/Cryptography/blob/main/SECURITY.md
+    about: Please do not report security vulnerabilities in public issues; follow SECURITY.md.

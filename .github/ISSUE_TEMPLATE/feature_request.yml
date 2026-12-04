@@ -1,0 +1,41 @@
+name: Feature Request
+description: Propose a new exhibit, learning path improvement, or educational tool.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - 2D Museum & Exhibit Catalogue
+        - Guided Learning Paths
+        - TLS 1.3 / Protocol Walkthroughs
+        - 3D WebGL Museum
+        - Python Cipher Engine (methods/)
+        - Developer Experience / Testing
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Educational Goal / Problem Statement
+      description: What concept or gap does this feature address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Note how this respects ADR-001 (2D-first, zero Three.js on 2D routes) and ADR-002 (educational stdlib-only crypto).
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Unit/E2E tests added
+        - [ ] Documentation updated
+    validations:
+      required: false

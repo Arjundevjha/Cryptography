@@ -38,3 +38,6 @@ __pycache__/
 *.pyo
 .pytest_cache/
 .coverage
+
+# Launch media artifacts (never commit binary screenshots/videos)
+artifacts/launch-media/
