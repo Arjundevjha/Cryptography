@@ -194,6 +194,7 @@ digest = sha256("Provenance")
 
 - **[Technical Architecture Guide](docs/architecture.md)** — Next.js App Router + FastAPI serverless rewrite topology, canonical data contracts, 2D/3D bundle isolation, `methods/` layout, and security middleware.
 - **[Launch Assets & Screenshot Guide](docs/launch-assets.md)** — Reproducible Playwright screenshot capture, accessible alt text, demo storyboard, and GitHub Release hosting instructions.
+- **[Staged Public Launch Plan](docs/launch-plan.md)** — Verified production smoke-test evidence, 3-wave rollout schedule, community-rule compliance checklist, tailored launch copy drafts, and feedback triage workflow.
 - **[Good First Issues](docs/good-first-issues.md)** — Curated contributor starter issues with file pointers, acceptance criteria, and verification commands.
 - **[Contributing Guide](CONTRIBUTING.md)** — Branching workflow, architectural invariants, CI verification gates, and PR review expectations.
 - **[Security Policy](SECURITY.md)** — Vulnerability reporting, threat model, and ADR-002 non-production scope.

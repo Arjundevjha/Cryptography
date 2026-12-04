@@ -144,3 +144,28 @@
   - `cd web && npm test -- --watchAll=false`: **30 suites / 228 tests passed**.
   - `cd web && npx --yes fallow dead-code`: **0 issues**.
   - `Snyk__snyk_code_scan` (`web/scripts/capture-launch-assets.mjs`): **0 High/Medium** (1 Low `javascript/PT` CLI `--out-dir` note, mitigated with `REPO_ROOT` containment check).
+
+## Sprint 4 (`M5 — Launch & Adoption`) — `ARJ-30` Staged Public Launch Plan
+- **Branch**: `feat/arj-30`
+- **Files Created / Updated**:
+  - `docs/launch-plan.md`: Created staged public launch plan containing:
+    - Live production smoke-test evidence against `https://cryptography-delta.vercel.app` (`2026-12-04`): `HTTP 200` on `/`, `/exhibits`, `/exhibits/caesar`, `/learn`, `/learn/history-of-secret-writing`, `/protocols/tls-1-3`, `/3d`, `/api/health` (`{"status":"ok"}`), `/sitemap.xml` (49 `<loc>` URLs), and `/robots.txt`, plus verified canonical links and security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Content-Security-Policy`).
+    - Human-in-the-loop pre-publishing checklist (CI deploy check, GitHub Release `launch-media-v1` media upload, starter issue seeding, rate-limit readiness, maintainer Q&A window).
+    - 3-wave rollout schedule (Wave 1 Soft Launch -> Wave 2 Developer & Education Communities -> Wave 3 Cryptography & History Communities).
+    - Community-rule compliance checklist (Show HN, `r/Python`, `r/webdev`, `r/crypto`/`r/cryptography`, Educator/OSS channels).
+    - Tailored non-spammy launch copy drafts with explicit ADR-002 educational-only disclaimers and known limitations (non-constant-time `methods/`, deterministic synthetic non-wire-compatible TLS 1.3 payloads, toy-parameter `q = 3329` ML-KEM).
+    - Post-launch feedback triage workflow (`P0`–`P3` SLA matrix) and follow-up issue template.
+  - `README.md`: Cross-linked `[Staged Public Launch Plan](docs/launch-plan.md)` under `Documentation & Governance`.
+- **Verification Gates**:
+  - `python3 -m pytest -q`: **963 passed**, 5 pre-existing warnings.
+  - `python3 -m pylint methods/`: **10.00/10**.
+  - `cd web && npm run lint`: **0 errors**, 13 pre-existing warnings.
+  - `cd web && npx tsc --noEmit`: **0 errors**.
+  - `cd web && npm test -- --watchAll=false`: **30 suites / 228 tests passed**.
+  - `cd web && npx --yes fallow dead-code`: **0 issues**.
+  - Relative markdown link check (`docs/launch-plan.md`, `README.md`): **All links verified OK**.
+  - `Snyk__snyk_code_scan`: **0 High/Medium** (11 pre-existing Low findings across `web/scripts/capture-launch-assets.mjs`, `methods/modern/tests/test_aead.py`, and `web/api/test_main.py`).
+- **Human-in-the-Loop Next Steps**:
+  1. Merge `feat/arj-30` PR after review and mark `ARJ-30` Done.
+  2. Complete the Pre-Publishing Checklist in `docs/launch-plan.md` (capture & upload `launch-media-v1` screenshots, seed `docs/good-first-issues.md`, re-run pre-wave `curl` check).
+  3. Manually publish Wave 1 -> Wave 2 -> Wave 3 posts and triage feedback using the `P0`–`P3` workflow.
