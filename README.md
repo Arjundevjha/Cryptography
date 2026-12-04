@@ -8,7 +8,7 @@
 
 **An interactive 2D & 3D cryptography museum, structured learning curriculum, RFC 8446 TLS 1.3 walkthrough, and zero-dependency Python cipher engine.**
 
-[Live Museum](https://cryptography-museum.vercel.app) • [Feature Tour](#-feature-tour) • [Exhibit Catalog](#-25-exhibits--python-modules) • [Quickstart](#-clean-checkout-local-setup) • [Architecture](docs/architecture.md) • [Contributing](CONTRIBUTING.md) • [Security](SECURITY.md)
+[Live Museum](https://cryptography-delta.vercel.app) • [Feature Tour](#-feature-tour) • [Exhibit Catalog](#-25-exhibits--python-modules) • [Quickstart](#-clean-checkout-local-setup) • [Architecture](docs/architecture.md) • [Contributing](CONTRIBUTING.md) • [Security](SECURITY.md)
 
 </div>
 
@@ -33,11 +33,11 @@ Visitors can explore over two millennia of secret writing without requiring WebG
 
 | Experience | Route | Highlights |
 | :--- | :--- | :--- |
-| **Museum Homepage** | [`/`](https://cryptography-museum.vercel.app) | Accessible 2D entry point introducing the three wings, guided learning paths, TLS 1.3 walkthrough, and optional 3D gallery. |
-| **Exhibit Catalogue & Detail Pages** | [`/exhibits`](https://cryptography-museum.vercel.app/exhibits) & `/exhibits/[slug]` | Filter and search all **25 sourced exhibits** across Classical, Historical, and Modern wings; view primary-source references, live workbenches, and synthetic cryptanalysis attack labs. |
-| **Guided Learning Paths** | [`/learn`](https://cryptography-museum.vercel.app/learn) | **3 structured curricula** (*History of Secret Writing*, *Mathematics Behind Cryptography*, *Modern Cryptographic Engineering*) spanning **16 ordered steps** with worked examples, objective-aligned knowledge checks, and local-only `localStorage` progress. |
-| **TLS 1.3 Protocol Walkthrough** | [`/protocols/tls-1-3`](https://cryptography-museum.vercel.app/protocols/tls-1-3) | **RFC 8446** 7-stage Full 1-RTT handshake explorer, 5-node HKDF key-schedule ladder (`Early Secret` → `Handshake Secret` → `Master Secret`), cryptographic role separation, 7-term glossary, TLS 1.2 / 0-RTT comparisons, and 5 normative references (*illustrative synthetic examples — not wire-compatible*). |
-| **Interactive 3D WebGL Museum** | [`/3d`](https://cryptography-museum.vercel.app/3d) | Dynamically loaded Three.js radial museum with 3 wings, 4 Hall of Fame memorial statues (Al-Kindi, Alan Turing, Claude Shannon, Diffie & Hellman with Ralph Merkle), WASD / OrbitControls traversal, 2D map HUD (`[M]`), procedural Web Audio, and the Museum Passport challenge. |
+| **Museum Homepage** | [`/`](https://cryptography-delta.vercel.app) | Accessible 2D entry point introducing the three wings, guided learning paths, TLS 1.3 walkthrough, and optional 3D gallery. |
+| **Exhibit Catalogue & Detail Pages** | [`/exhibits`](https://cryptography-delta.vercel.app/exhibits) & `/exhibits/[slug]` | Filter and search all **25 sourced exhibits** across Classical, Historical, and Modern wings; view primary-source references, live workbenches, and synthetic cryptanalysis attack labs. |
+| **Guided Learning Paths** | [`/learn`](https://cryptography-delta.vercel.app/learn) | **3 structured curricula** (*History of Secret Writing*, *Mathematics Behind Cryptography*, *Modern Cryptographic Engineering*) spanning **16 ordered steps** with worked examples, objective-aligned knowledge checks, and local-only `localStorage` progress. |
+| **TLS 1.3 Protocol Walkthrough** | [`/protocols/tls-1-3`](https://cryptography-delta.vercel.app/protocols/tls-1-3) | **RFC 8446** 7-stage Full 1-RTT handshake explorer, 5-node HKDF key-schedule ladder (`Early Secret` → `Handshake Secret` → `Master Secret`), cryptographic role separation, 7-term glossary, TLS 1.2 / 0-RTT comparisons, and 5 normative references (*illustrative synthetic examples — not wire-compatible*). |
+| **Interactive 3D WebGL Museum** | [`/3d`](https://cryptography-delta.vercel.app/3d) | Dynamically loaded Three.js radial museum with 3 wings, 4 Hall of Fame memorial statues (Al-Kindi, Alan Turing, Claude Shannon, Diffie & Hellman with Ralph Merkle), WASD / OrbitControls traversal, 2D map HUD (`[M]`), procedural Web Audio, and the Museum Passport challenge. |
 
 > [!NOTE]
 > Hosted screenshots and walkthrough demo media are tracked in `ARJ-29` (external hosting — binary media assets are intentionally excluded from git).
@@ -68,8 +68,8 @@ All 25 exhibits in [`web/src/data/exhibitCatalog.ts`](web/src/data/exhibitCatalo
 | **Modern** | **Shamir Secret Sharing** | 1979 AD | $(t, n)$ threshold polynomial interpolation over $GF(p)$ | Requires verifiable extensions for share integrity | [`methods/modern/secret_sharing.py`](methods/modern/secret_sharing.py) |
 | **Modern** | **Elliptic Curve Cryptography** | 1985 AD | `secp256r1` ECDH key agreement & ECDSA signatures | Nonce ($k$) reuse leaks private key; Shor's algorithm | [`methods/modern/ecc.py`](methods/modern/ecc.py) |
 | **Modern** | **Schnorr Zero-Knowledge Proof** | 1989 AD | 3-move $\Sigma$-protocol proving knowledge of $x$ | Nonce ($r$) reuse leaks secret $x$ | [`methods/modern/contemporary.py`](methods/modern/contemporary.py) |
-| **Modern** | **Multi-Hash & HMAC** | 1996–2015 | SHA-256, BLAKE2b/s, MD5, and keyed HMAC | MD5 collision broken; raw Merkle–Damgård length-extension | [`methods/modern/hash_functions.py`](methods/modern/hash_functions.py) |
-| **Modern** | **AES Vault** | 2001 AD | Rijndael SPN block cipher (CTR & CBC) | Unauthenticated CBC bit-flipping & padding oracle | [`methods/modern/aes.py`](methods/modern/aes.py) |
+| **Modern** | **Multi-Hash & HMAC** | 1996–2015 | SHA-256, BLAKE2b/s, MD5, and keyed HMAC | MD5 collision broken; raw Merkle–Damgård length-extension | [`methods/modern/hash_functions.py`](methods/modern/hash_functions.py), [`methods/modern/digital_signatures.py`](methods/modern/digital_signatures.py) |
+| **Modern** | **AES Vault** | 2001 AD | Rijndael SPN block cipher (CTR & CBC) | Unauthenticated CBC bit-flipping & padding oracle | [`methods/modern/aes.py`](methods/modern/aes.py), [`methods/modern/symmetric.py`](methods/modern/symmetric.py) |
 | **Modern** | **SHA-256 Vault** | 2001 AD | 64-round Merkle–Damgård compression function | Length-extension when used raw as a MAC | [`methods/modern/hash_functions.py`](methods/modern/hash_functions.py) |
 | **Modern** | **AES-GCM (AEAD)** | 2007 AD | AES-CTR confidentiality + GHASH integrity | Nonce reuse leaks GHASH key $H$ & XORs | [`methods/modern/aead.py`](methods/modern/aead.py) |
 | **Modern** | **HKDF (RFC 5869)** | 2010 AD | `HKDF-Extract` + `HKDF-Expand` key derivation | Weak input keying material (IKM) entropy | [`methods/modern/kdf.py`](methods/modern/kdf.py) |
@@ -116,7 +116,7 @@ npm run dev:all
 Or run each server in its own terminal:
 
 ```bash
-# Terminal 1: FastAPI backend (uses pytest.ini / repo root PYTHONPATH)
+# Terminal 1: FastAPI backend (run from repository root)
 PYTHONPATH=. python3 -m uvicorn web.api.main:app --port 8000 --reload
 
 # Terminal 2: Next.js frontend
@@ -163,7 +163,7 @@ All `methods/` modules can be imported directly using only the Python standard l
 
 ```python
 from methods.classical.caesar import encrypt as caesar_encrypt, decrypt as caesar_decrypt
-from methods.historical.enigma.enigma import Enigma
+from methods.historical.enigma import Enigma, Keyboard, Plugboard, Reflector, Rotor
 from methods.modern.hash_functions import sha256
 from methods.modern.symmetric import generate_key, generate_iv, encrypt as aes_encrypt, decrypt as aes_decrypt
 
@@ -172,10 +172,16 @@ ct = caesar_encrypt("DEFEND THE EAST WALL", shift=7)
 assert caesar_decrypt(ct, shift=7) == "DEFEND THE EAST WALL"
 
 # Historical (Enigma)
-enigma = Enigma(rotors=["I", "II", "III"], positions=["A", "B", "C"], rings=["A", "A", "A"], plugboard_pairs=["AB"])
-enc = enigma.encipher("OPERATION")
+rotors = [
+    Rotor("EKMFLGDQVZNTOWYHXUSPAIBRCJ", "Q"),
+    Rotor("AJDKSIRUXBLHWTMCQGZNPYFVOE", "W"),
+    Rotor("BDFHJLCPRTXVZNYEIWGAKMUSQO", "V"),
+]
+enigma = Enigma(Reflector("YRUHQSLDPXNGOKMIEBFZCWVJAT"), rotors, Plugboard(["AB"]), Keyboard())
+enigma.set_key("ABC")
+enc = enigma.process_message("OPERATION")
 
-# Modern (Educational AES-128 & SHA-256)
+# Modern (Educational AES-256-CBC & SHA-256)
 key, iv = generate_key(), generate_iv()
 blob = aes_encrypt("Educational Demo", key, iv)
 assert aes_decrypt(blob, key, iv) == "Educational Demo"

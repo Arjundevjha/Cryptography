@@ -26,7 +26,7 @@ flowchart TD
     end
 
     subgraph Backend["FastAPI Microservice (web/api/main.py)"]
-        Middleware["VercelPathMiddleware -> RateLimitMiddleware -> RequestSizeLimitMiddleware -> CORS + Security Headers"]
+        Middleware["Security Headers -> CORSMiddleware -> VercelPathMiddleware -> RateLimitMiddleware -> RequestSizeLimitMiddleware"]
         Routers["Routers: classical, historical, modern, cryptanalysis"]
     end
 
@@ -107,7 +107,7 @@ The 3D scene consumes [`web/src/components/museum/museumData.ts`](../web/src/com
 ### `tls13Walkthrough.ts`
 - Grounded in **RFC 8446** with 5 live-verified normative references (`RFC 8446`, `RFC 5869`, `NIST SP 800-56C Rev. 2`, `NIST SP 800-38D`, `IANA TLS Parameters`).
 - Exports:
-  - `TLS13_STAGES`: 7 ordered stages of a Full 1-RTT Handshake (`ClientHello` through `Application Data`).
+  - `TLS13_STAGES`: 7 ordered stages covering the Full 1-RTT Handshake (`ClientHello` through `Application Traffic`) plus an `End-to-End Summary` exhibit-mapping stage.
   - `TLS13_KEY_SCHEDULE`: 5 HKDF key-schedule nodes (`Early Secret`, `Handshake Secret`, `Handshake Traffic Secrets`, `Master Secret`, `Application Traffic Keys & Per-Record IV`).
   - `TLS13_GLOSSARY`: 7 core terms with RFC section citations and canonical exhibit links.
   - `TLS13_REFERENCES`: 5 normative references with `accessedAt` dates.
@@ -119,7 +119,7 @@ The 3D scene consumes [`web/src/components/museum/museumData.ts`](../web/src/com
 ## 4. Python Cryptography Engine (`methods/`)
 
 All algorithms under [`methods/`](../methods/) adhere to [`STYLE_GUIDE.md`](../STYLE_GUIDE.md):
-- **Zero External Cryptography Dependencies**: Only Python standard library modules (`hashlib`, `hmac`, `os`, `random`, `struct`, `math`, `secrets`) are permitted.
+- **Zero External Cryptography Dependencies**: Only Python standard library modules (e.g., `secrets`, `struct`, `math`, `hmac` for constant-time comparison) are permitted — no third-party cryptography packages.
 - **Static Quality Gate**: `python3 -m pylint methods/` is enforced at **10.00/10** in CI.
 - **Package Structure**:
   - [`methods/classical/`](../methods/classical/): `caesar.py`, `affine.py`, `vigenere.py`, `playfair.py`, `substitution.py`, `cryptanalysis.py`.
@@ -132,12 +132,12 @@ All algorithms under [`methods/`](../methods/) adhere to [`STYLE_GUIDE.md`](../S
 ## 5. Security Controls & Middleware
 
 ### FastAPI Backend (`web/api/main.py`)
-Requests traverse the ASGI middleware stack before reaching [`web/api/routers/`](../web/api/routers/):
-1. **`VercelPathMiddleware`**: Normalizes `/api/main` prefixes in Vercel deployments.
-2. **`RateLimitMiddleware`**: Sliding-window per-IP rate limiter (`API_RATE_LIMIT_MAX=120` requests per `API_RATE_LIMIT_WINDOW=60` seconds, returning HTTP `429`; bypassable in local parallel E2E runs via `DISABLE_RATE_LIMIT=1`).
-3. **`RequestSizeLimitMiddleware`**: Enforces a 64 KiB (`65536` bytes) request body limit via both `Content-Length` and streamed chunk accounting (returning HTTP `413`).
-4. **`CORSMiddleware`**: Validates `CORS_ALLOWED_ORIGINS` strictly (rejecting wildcards, invalid ports, and non-HTTP/HTTPS schemes).
-5. **Security Headers Middleware**: Sets `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Content-Security-Policy`, and `X-Permitted-Cross-Domain-Policies: none`.
+Requests traverse the ASGI middleware stack in outermost-to-innermost order before reaching [`web/api/routers/`](../web/api/routers/):
+1. **Security Headers Middleware**: Sets `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `Content-Security-Policy`, and `X-Permitted-Cross-Domain-Policies: none`.
+2. **`CORSMiddleware`**: Validates `CORS_ALLOWED_ORIGINS` strictly (rejecting wildcards, invalid ports, and non-HTTP/HTTPS schemes).
+3. **`VercelPathMiddleware`**: Normalizes `/api/main` prefixes in Vercel deployments.
+4. **`RateLimitMiddleware`**: Sliding-window per-IP rate limiter (`API_RATE_LIMIT_MAX=120` requests per `API_RATE_LIMIT_WINDOW=60` seconds, returning HTTP `429`; bypassable in local parallel E2E runs via `DISABLE_RATE_LIMIT=1`).
+5. **`RequestSizeLimitMiddleware`**: Enforces a 64 KiB (`65536` bytes) request body limit via both `Content-Length` and streamed chunk accounting (returning HTTP `413`).
 6. **Input Validation**: Pydantic schemas bound input text lengths (e.g., `max_length=500` on `CipherInput`) and return HTTP `400` on limit violations to prevent CPU exhaustion.
 
 ### Next.js Headers (`web/next.config.js`)
