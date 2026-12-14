@@ -385,7 +385,7 @@ describe('Accessibility (A11y) Unit Tests', () => {
     const alKindiMonumentBtn = screen.getByRole('button', { name: /al-kindi/i });
     expect(alKindiMonumentBtn).toBeInTheDocument();
     expect(alKindiMonumentBtn.className).toContain('focus-visible:ring-2');
-    expect(alKindiMonumentBtn.className).toContain('focus-visible:ring-amber-500');
+    expect(alKindiMonumentBtn.className).toContain('focus-visible:ring-archive-prussian');
   });
 
   it('renders Enigma rotor selectors with accessible group role, aria-labelledby, and assigned IDs', () => {

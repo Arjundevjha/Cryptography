@@ -85,13 +85,13 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
   };
 
   return (
-    <div className="mb-4 p-3.5 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2.5">
-      <div className="text-xs font-display font-semibold text-amber-300">Cipher Parameters</div>
+    <div className="mb-4 p-3.5 rounded-xl bg-archive-surface border border-archive-rule space-y-2.5">
+      <div className="text-xs font-display font-semibold text-archive-prussian">Cipher Parameters</div>
 
       {exhibitId === 'caesar' && (
         <div>
-          <label htmlFor={`param-shift-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">
-            Shift Value: <span className="font-mono text-amber-300">{props.shift}</span>
+          <label htmlFor={`param-shift-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">
+            Shift Value: <span className="font-mono text-archive-prussian">{props.shift}</span>
           </label>
           <input
             id={`param-shift-${exhibitId}`}
@@ -99,7 +99,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
             data-testid="param-shift-caesar"
             value={props.shift}
             onChange={(e) => props.setShift(parseInt(e.target.value, 10) || 0)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
       )}
@@ -107,25 +107,25 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
       {exhibitId === 'affine' && (
         <div className="grid grid-cols-2 gap-2 text-xs">
           <div>
-            <label htmlFor={`param-a-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">Key a:</label>
+            <label htmlFor={`param-a-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">Key a:</label>
             <input
               id={`param-a-${exhibitId}`}
               type="number"
               data-testid="param-a-affine"
               value={props.aKey}
               onChange={(e) => props.setAKey(parseInt(e.target.value, 10) || 1)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             />
           </div>
           <div>
-            <label htmlFor={`param-b-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">Key b:</label>
+            <label htmlFor={`param-b-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">Key b:</label>
             <input
               id={`param-b-${exhibitId}`}
               type="number"
               data-testid="param-b-affine"
               value={props.bKey}
               onChange={(e) => props.setBKey(parseInt(e.target.value, 10) || 0)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             />
           </div>
         </div>
@@ -133,14 +133,14 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
 
       {(exhibitId === 'vigenere' || exhibitId === 'playfair' || exhibitId === 'polybius') && (
         <div>
-          <label htmlFor={`param-key-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">Key Phrase:</label>
+          <label htmlFor={`param-key-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">Key Phrase:</label>
           <input
             id={`param-key-${exhibitId}`}
             type="text"
             data-testid={`param-key-${exhibitId}`}
             value={props.keyPhrase}
             onChange={(e) => props.setKeyPhrase(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
       )}
@@ -148,13 +148,13 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
       {exhibitId === 'substitution' && (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
-            <label htmlFor="param-key-substitution" className="block text-xs font-sans text-stone-300">
+            <label htmlFor="param-key-substitution" className="block text-xs font-sans text-archive-secondary">
               26-Letter Alphabet Key:
             </label>
             <button
               type="button"
               onClick={generateRandomSubstitutionKey}
-              className="text-[11px] font-sans text-amber-300 hover:text-amber-200 flex items-center gap-1 underline rounded px-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="text-[11px] font-sans text-archive-prussian hover:text-archive-prussian flex items-center gap-1 underline rounded px-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             >
               <Shuffle className="w-3 h-3" /> Shuffle
             </button>
@@ -166,15 +166,15 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
             data-testid="param-key-substitution"
             value={props.substitutionKey}
             onChange={(e) => props.setSubstitutionKey(e.target.value.toUpperCase().replace(/[^A-Z]/g, ''))}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono tracking-wider text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono tracking-wider text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
       )}
 
       {exhibitId === 'scytale' && (
         <div>
-          <label htmlFor={`param-width-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">
-            Cylinder Diameter Width: <span className="font-mono text-amber-300">{props.width}</span>
+          <label htmlFor={`param-width-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">
+            Cylinder Diameter Width: <span className="font-mono text-archive-prussian">{props.width}</span>
           </label>
           <input
             id={`param-width-${exhibitId}`}
@@ -182,7 +182,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
             data-testid="param-width-scytale"
             value={props.width}
             onChange={(e) => props.setWidth(parseInt(e.target.value, 10) || 2)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
       )}
@@ -190,7 +190,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
       {exhibitId === 'enigma' && (
         <div className="space-y-2.5 text-xs">
           <div>
-            <label id={`param-rotors-label-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">
+            <label id={`param-rotors-label-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">
               Rotors (Select I - VIII):
             </label>
             <div role="group" aria-labelledby={`param-rotors-label-${exhibitId}`} className="grid grid-cols-3 gap-1">
@@ -205,7 +205,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                     updated[idx] = e.target.value;
                     props.setEnigmaRotors(updated);
                   }}
-                  className="px-1.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-amber-300 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                  className="px-1.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-prussian font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 >
                   {['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'].map((r) => (
                     <option key={r} value={r}>
@@ -228,13 +228,13 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
           </div>
 
           <div>
-            <label htmlFor={`param-reflector-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">Reflector:</label>
+            <label htmlFor={`param-reflector-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">Reflector:</label>
             <select
               id={`param-reflector-${exhibitId}`}
               data-testid="param-reflector-enigma"
               value={props.enigmaReflector}
               onChange={(e) => props.setEnigmaReflector(e.target.value)}
-              className="w-full px-2 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-amber-300 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="w-full px-2 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-prussian font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
             >
               <option value="A">Reflector A (EJMZALYX...)</option>
               <option value="B">Reflector B (YRUHQSLD... Standard)</option>
@@ -246,7 +246,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
 
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label htmlFor={`param-positions-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">Positions:</label>
+              <label htmlFor={`param-positions-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">Positions:</label>
               <input
                 id={`param-positions-${exhibitId}`}
                 type="text"
@@ -257,12 +257,12 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                   props.setEnigmaPositions([raw[0] || 'A', raw[1] || 'A', raw[2] || 'A']);
                 }}
                 maxLength={3}
-                className="w-full px-2 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-stone-200 uppercase text-xs font-mono tracking-widest text-center focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="w-full px-2 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-ink uppercase text-xs font-mono tracking-widest text-center focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor={`param-rings-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-1">Rings:</label>
+              <label htmlFor={`param-rings-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-1">Rings:</label>
               <input
                 id={`param-rings-${exhibitId}`}
                 type="text"
@@ -273,17 +273,17 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                   props.setEnigmaRings([raw[0] || 'A', raw[1] || 'A', raw[2] || 'A']);
                 }}
                 maxLength={3}
-                className="w-full px-2 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-stone-200 uppercase text-xs font-mono tracking-widest text-center focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="w-full px-2 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-ink uppercase text-xs font-mono tracking-widest text-center focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               />
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label htmlFor={`param-plugboard-${exhibitId}`} className="block text-xs font-sans text-stone-300">
+              <label htmlFor={`param-plugboard-${exhibitId}`} className="block text-xs font-sans text-archive-secondary">
                 Plugboard (Steckerbrett Swaps):
               </label>
-              <span className="text-[11px] text-amber-300 font-mono">
+              <span className="text-[11px] text-archive-prussian font-mono">
                 {props.enigmaPlugboard.trim() ? props.enigmaPlugboard.trim().split(/\s+/).length : 0} active
               </span>
             </div>
@@ -294,7 +294,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
               value={props.enigmaPlugboard}
               onChange={(e) => props.setEnigmaPlugboard(e.target.value.toUpperCase())}
               placeholder="e.g. AB CD EF"
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-stone-200 placeholder:text-stone-400 text-xs font-mono uppercase focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-ink placeholder:text-archive-muted text-xs font-mono uppercase focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             />
           </div>
         </div>
@@ -311,7 +311,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
           />
 
           <div>
-            <label className="block text-xs font-sans text-amber-300 font-semibold mb-1">
+            <label className="block text-xs font-sans text-archive-prussian font-semibold mb-1">
               Chi Wheels (χ₁–χ₅ Positions):
             </label>
             <div className="grid grid-cols-5 gap-1">
@@ -327,14 +327,14 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                     updated[posIdx] = parseInt(e.target.value, 10) || 0;
                     props.setLorenzPositions(updated);
                   }}
-                  className="w-full px-1 py-1 rounded bg-[#090b10] border border-stone-800 text-center text-amber-300 font-mono text-xs focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                  className="w-full px-1 py-1 rounded bg-archive-paper border border-archive-rule text-center text-archive-prussian font-mono text-xs focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
                 />
               ))}
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-sans text-amber-300 font-semibold mb-1">
+            <label className="block text-xs font-sans text-archive-prussian font-semibold mb-1">
               Motor Wheels (μ₁–μ₂ Positions):
             </label>
             <div className="grid grid-cols-2 gap-1">
@@ -350,14 +350,14 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                     updated[posIdx] = parseInt(e.target.value, 10) || 0;
                     props.setLorenzPositions(updated);
                   }}
-                  className="w-full px-1 py-1 rounded bg-[#090b10] border border-stone-800 text-center text-amber-300 font-mono text-xs focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                  className="w-full px-1 py-1 rounded bg-archive-paper border border-archive-rule text-center text-archive-prussian font-mono text-xs focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
                 />
               ))}
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-sans text-amber-300 font-semibold mb-1">
+            <label className="block text-xs font-sans text-archive-prussian font-semibold mb-1">
               Psi Wheels (ψ₁–ψ₅ Positions):
             </label>
             <div className="grid grid-cols-5 gap-1">
@@ -373,7 +373,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                     updated[posIdx] = parseInt(e.target.value, 10) || 0;
                     props.setLorenzPositions(updated);
                   }}
-                  className="w-full px-1 py-1 rounded bg-[#090b10] border border-stone-800 text-center text-amber-300 font-mono text-xs focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                  className="w-full px-1 py-1 rounded bg-archive-paper border border-archive-rule text-center text-archive-prussian font-mono text-xs focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
                 />
               ))}
             </div>
@@ -382,7 +382,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
           <button
             onClick={() => props.setLorenzPositions(Array(12).fill(0))}
             aria-label="Reset all Lorenz wheel positions to zero"
-            className="w-full py-1.5 rounded-lg bg-[#090b10] hover:bg-stone-900 text-stone-300 text-xs font-sans flex items-center justify-center gap-1.5 border border-stone-800 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors"
+            className="w-full py-1.5 rounded-lg bg-archive-paper hover:bg-archive-paper text-archive-secondary text-xs font-sans flex items-center justify-center gap-1.5 border border-archive-rule focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none transition-colors"
           >
             <RefreshCw className="w-3 h-3" /> Reset Positions to 0
           </button>
@@ -393,7 +393,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
         <div className="space-y-2">
           <div className="grid grid-cols-3 gap-1.5 text-xs">
             <div>
-              <label htmlFor={`param-p-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-0.5">p:</label>
+              <label htmlFor={`param-p-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-0.5">p:</label>
               <input
                 id={`param-p-${exhibitId}`}
                 type="number"
@@ -401,11 +401,11 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                 data-testid="param-p-rsa"
                 value={props.pVal}
                 onChange={(e) => props.setPVal(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-2 py-1 rounded bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="w-full px-2 py-1 rounded bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               />
             </div>
             <div>
-              <label htmlFor={`param-q-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-0.5">q:</label>
+              <label htmlFor={`param-q-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-0.5">q:</label>
               <input
                 id={`param-q-${exhibitId}`}
                 type="number"
@@ -413,11 +413,11 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                 data-testid="param-q-rsa"
                 value={props.qVal}
                 onChange={(e) => props.setQVal(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-2 py-1 rounded bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="w-full px-2 py-1 rounded bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               />
             </div>
             <div>
-              <label htmlFor={`param-e-${exhibitId}`} className="block text-xs font-sans text-stone-300 mb-0.5">e:</label>
+              <label htmlFor={`param-e-${exhibitId}`} className="block text-xs font-sans text-archive-secondary mb-0.5">e:</label>
               <input
                 id={`param-e-${exhibitId}`}
                 type="number"
@@ -425,7 +425,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                 data-testid="param-e-rsa"
                 value={props.eVal}
                 onChange={(e) => props.setEVal(parseInt(e.target.value, 10) || 0)}
-                className="w-full px-2 py-1 rounded bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="w-full px-2 py-1 rounded bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               />
             </div>
           </div>
@@ -435,7 +435,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
             disabled={props.loading}
             aria-busy={props.loading}
             aria-label={props.loading ? 'Generating RSA keys...' : 'Generate RSA keypair'}
-            className="w-full py-1.5 text-xs rounded-lg bg-[#090b10] hover:bg-stone-900 border border-amber-500/30 text-amber-300 font-sans font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors"
+            className="w-full py-1.5 text-xs rounded-lg bg-archive-paper hover:bg-archive-paper border border-archive-prussian/35 text-archive-prussian font-sans font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none transition-colors"
           >
             <RefreshCw className={`w-3 h-3 ${props.loading ? 'animate-spin' : ''}`} />
             <span>{props.loading ? 'Generating Keys...' : 'Generate Keys'}</span>
@@ -459,14 +459,14 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
 
       {exhibitId === 'hmac-hash' && (
         <div className="space-y-2.5 text-xs">
-          <div className="grid grid-cols-3 gap-1 bg-[#090b10] p-1 rounded-lg border border-stone-800">
+          <div className="grid grid-cols-3 gap-1 bg-archive-paper p-1 rounded-lg border border-archive-rule">
             {(['hash', 'sign', 'verify'] as const).map((act) => (
               <button
                 key={act}
                 type="button"
                 onClick={() => props.setHmacAction(act)}
-                className={`py-1 rounded text-[11px] font-sans font-semibold capitalize transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                  props.hmacAction === act ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+                className={`py-1 rounded text-[11px] font-sans font-semibold capitalize transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                  props.hmacAction === act ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
                 }`}
               >
                 {act === 'hash' ? 'Digest' : act === 'sign' ? 'HMAC Sign' : 'HMAC Verify'}
@@ -476,7 +476,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
 
           {props.hmacAction === 'hash' ? (
             <div>
-              <label htmlFor="param-algo-hmac-hash" className="block text-xs font-sans text-stone-300 mb-1">
+              <label htmlFor="param-algo-hmac-hash" className="block text-xs font-sans text-archive-secondary mb-1">
                 Hash Algorithm:
               </label>
               <select
@@ -484,7 +484,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                 data-testid="param-algo-hmac-hash"
                 value={props.hashAlgorithm}
                 onChange={(e) => props.setHashAlgorithm(e.target.value as 'sha256' | 'sha3_256' | 'blake2s' | 'md5')}
-                className="w-full px-2 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-amber-300 font-mono text-xs focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="w-full px-2 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-prussian font-mono text-xs focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               >
                 <option value="sha256">SHA-256</option>
                 <option value="sha3_256">SHA3-256</option>
@@ -495,7 +495,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
           ) : (
             <div className="space-y-2">
               <div>
-                <label htmlFor="param-key-hmac-hash" className="block text-xs font-sans text-stone-300 mb-1">
+                <label htmlFor="param-key-hmac-hash" className="block text-xs font-sans text-archive-secondary mb-1">
                   Secret HMAC Key:
                 </label>
                 <input
@@ -504,12 +504,12 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                   data-testid="param-key-hmac-hash"
                   value={props.hmacKey}
                   onChange={(e) => props.setHmacKey(e.target.value)}
-                  className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                  className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
                 />
               </div>
               {props.hmacAction === 'verify' && (
                 <div>
-                  <label htmlFor="param-sig-hmac-hash" className="block text-xs font-sans text-stone-300 mb-1">
+                  <label htmlFor="param-sig-hmac-hash" className="block text-xs font-sans text-archive-secondary mb-1">
                     Signature Hex to Verify:
                   </label>
                   <input
@@ -519,7 +519,7 @@ export function CipherParameterControls(props: CipherParameterControlsProps) {
                     value={props.hmacSignature}
                     onChange={(e) => props.setHmacSignature(e.target.value)}
                     placeholder="Paste hex signature..."
-                    className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                    className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
                   />
                 </div>
               )}

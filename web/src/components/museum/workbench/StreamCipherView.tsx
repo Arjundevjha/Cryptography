@@ -108,7 +108,7 @@ export function StreamCipherView() {
       <div
         role="group"
         aria-label="Stream cipher algorithm"
-        className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#090b10] border border-stone-800"
+        className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-archive-paper border border-archive-rule"
       >
         <button
           type="button"
@@ -119,8 +119,8 @@ export function StreamCipherView() {
             setOutputText('');
             setErrorMsg(null);
           }}
-          className={`py-1.5 px-2 rounded-lg font-sans font-semibold transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            algorithm === 'chacha20' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`py-1.5 px-2 rounded-lg font-sans font-semibold transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            algorithm === 'chacha20' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" /> ChaCha20 (RFC 8439)
@@ -134,8 +134,8 @@ export function StreamCipherView() {
             setOutputText('');
             setErrorMsg(null);
           }}
-          className={`py-1.5 px-2 rounded-lg font-sans font-semibold transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            algorithm === 'otp' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`py-1.5 px-2 rounded-lg font-sans font-semibold transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            algorithm === 'otp' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <Shield className="w-3.5 h-3.5" /> One-Time Pad (OTP)
@@ -146,7 +146,7 @@ export function StreamCipherView() {
       <div
         role="group"
         aria-label="Stream cipher mode"
-        className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#221f1c] border border-stone-800"
+        className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-archive-surface border border-archive-rule"
       >
         <button
           type="button"
@@ -156,8 +156,8 @@ export function StreamCipherView() {
             setMode('encrypt');
             setErrorMsg(null);
           }}
-          className={`py-1.5 rounded-lg font-sans font-semibold flex items-center justify-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            mode === 'encrypt' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`py-1.5 rounded-lg font-sans font-semibold flex items-center justify-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            mode === 'encrypt' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <Lock className="w-3.5 h-3.5" /> Encrypt
@@ -170,8 +170,8 @@ export function StreamCipherView() {
             setMode('decrypt');
             setErrorMsg(null);
           }}
-          className={`py-1.5 rounded-lg font-sans font-semibold flex items-center justify-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            mode === 'decrypt' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`py-1.5 rounded-lg font-sans font-semibold flex items-center justify-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            mode === 'decrypt' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <Unlock className="w-3.5 h-3.5" /> Decrypt
@@ -180,7 +180,7 @@ export function StreamCipherView() {
 
       {/* Input Text */}
       <div>
-        <label htmlFor="stream-input-text" className="block text-[11px] font-semibold text-stone-200 mb-1">
+        <label htmlFor="stream-input-text" className="block text-[11px] font-semibold text-archive-ink mb-1">
           {mode === 'encrypt' ? 'Plaintext Input' : 'Ciphertext Hex Input'}
         </label>
         <textarea
@@ -190,14 +190,14 @@ export function StreamCipherView() {
           maxLength={500}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
-          className="w-full p-2.5 rounded-xl bg-[#090b10] border border-stone-800 font-mono text-stone-100 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+          className="w-full p-2.5 rounded-xl bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
         />
       </div>
 
       {/* Key & Format */}
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2">
         <div className="flex items-center justify-between">
-          <label htmlFor="stream-key-input" className="text-[11px] text-stone-300 font-semibold">
+          <label htmlFor="stream-key-input" className="text-[11px] text-archive-secondary font-semibold">
             Key ({algorithm === 'chacha20' ? '256-bit / 64 hex' : '≥ plaintext length'})
           </label>
           <div role="group" aria-label="Key format" className="flex gap-1">
@@ -208,8 +208,8 @@ export function StreamCipherView() {
                 data-testid={`stream-key-fmt-${fmt}`}
                 aria-pressed={keyFormat === fmt}
                 onClick={() => setKeyFormat(fmt)}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                  keyFormat === fmt ? 'bg-amber-500 text-stone-950 font-bold' : 'bg-stone-800 text-stone-300'
+                className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                  keyFormat === fmt ? 'bg-archive-prussian text-archive-raised font-bold' : 'bg-archive-surface text-archive-secondary'
                 }`}
               >
                 {fmt}
@@ -224,13 +224,13 @@ export function StreamCipherView() {
           value={key}
           onChange={(e) => setKey(e.target.value)}
           placeholder={mode === 'encrypt' ? 'Leave blank to auto-generate random key' : 'Enter key used for encryption'}
-          className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-[11px] text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+          className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-[11px] text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
         />
 
         {algorithm === 'chacha20' && (
           <div className="grid grid-cols-3 gap-2 pt-1">
             <div className="col-span-2">
-              <label htmlFor="stream-nonce-input" className="block text-[11px] text-stone-300 mb-1">
+              <label htmlFor="stream-nonce-input" className="block text-[11px] text-archive-secondary mb-1">
                 96-bit Nonce (24 hex):
               </label>
               <input
@@ -240,11 +240,11 @@ export function StreamCipherView() {
                 value={nonce}
                 onChange={(e) => setNonce(e.target.value)}
                 placeholder={mode === 'encrypt' ? 'Auto-generated if blank' : '24-char hex nonce'}
-                className="w-full px-2.5 py-1 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-[11px] text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="w-full px-2.5 py-1 rounded-lg bg-archive-paper border border-archive-rule font-mono text-[11px] text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="stream-counter-input" className="block text-[11px] text-stone-300 mb-1">
+              <label htmlFor="stream-counter-input" className="block text-[11px] text-archive-secondary mb-1">
                 Counter:
               </label>
               <input
@@ -255,7 +255,7 @@ export function StreamCipherView() {
                 max={4294967295}
                 value={counter}
                 onChange={(e) => setCounter(Math.max(0, parseInt(e.target.value, 10) || 0))}
-                className="w-full px-2.5 py-1 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-[11px] text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="w-full px-2.5 py-1 rounded-lg bg-archive-paper border border-archive-rule font-mono text-[11px] text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               />
             </div>
           </div>
@@ -267,7 +267,7 @@ export function StreamCipherView() {
         data-testid="stream-execute-btn"
         onClick={handleRun}
         disabled={loading || !inputText}
-        className="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-sans font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:outline-none"
+        className="w-full py-2.5 rounded-xl bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-sans font-bold flex items-center justify-center gap-2 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
       >
         {loading ? 'Processing Stream...' : mode === 'encrypt' ? 'Encrypt Stream' : 'Decrypt Stream'}
       </button>
@@ -275,19 +275,19 @@ export function StreamCipherView() {
       {outputText && (
         <div
           data-testid="stream-output-box"
-          className="p-3 rounded-xl bg-[#090b10] border border-stone-800 space-y-1.5 font-mono text-[11px]"
+          className="p-3 rounded-xl bg-archive-paper border border-archive-rule space-y-1.5 font-mono text-[11px]"
         >
-          <div className="text-amber-300 font-sans font-semibold">
+          <div className="text-archive-prussian font-sans font-semibold">
             {mode === 'encrypt' ? 'Ciphertext (Hex)' : 'Recovered Plaintext'}
           </div>
-          <div data-testid="stream-output-text" className="text-stone-100 break-all">
+          <div data-testid="stream-output-text" className="text-archive-ink break-all">
             {outputText}
           </div>
           {resolvedKeyHex && (
-            <div className="text-[10px] text-stone-400 break-all">Key Hex: {resolvedKeyHex}</div>
+            <div className="text-[10px] text-archive-muted break-all">Key Hex: {resolvedKeyHex}</div>
           )}
           {resolvedNonceHex && algorithm === 'chacha20' && (
-            <div className="text-[10px] text-stone-400 break-all">Nonce Hex: {resolvedNonceHex}</div>
+            <div className="text-[10px] text-archive-muted break-all">Nonce Hex: {resolvedNonceHex}</div>
           )}
           {keystreamPreview && algorithm === 'chacha20' && (
             <div className="text-[10px] text-teal-300 break-all">
@@ -300,9 +300,9 @@ export function StreamCipherView() {
       {errorMsg && (
         <div
           role="alert"
-          className="p-2.5 rounded-xl bg-red-950/40 border border-red-800/60 text-red-200 flex items-start gap-2"
+          className="p-2.5 rounded-xl bg-archive-vermilion-tint border border-red-800/60 text-archive-vermilion flex items-start gap-2"
         >
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-archive-vermilion" />
           <span>{errorMsg}</span>
         </div>
       )}

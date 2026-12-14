@@ -195,7 +195,7 @@ export function EccView() {
       <div
         role="group"
         aria-label="ECC protocol mode"
-        className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#090b10] border border-stone-800"
+        className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-archive-paper border border-archive-rule"
       >
         <button
           type="button"
@@ -205,8 +205,8 @@ export function EccView() {
             setSubMode('ecdh');
             setErrorMsg(null);
           }}
-          className={`py-1.5 px-2 rounded-lg font-sans font-semibold transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            subMode === 'ecdh' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`py-1.5 px-2 rounded-lg font-sans font-semibold transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            subMode === 'ecdh' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <ArrowLeftRight className="w-3.5 h-3.5" /> ECDH Exchange
@@ -219,8 +219,8 @@ export function EccView() {
             setSubMode('ecdsa');
             setErrorMsg(null);
           }}
-          className={`py-1.5 px-2 rounded-lg font-sans font-semibold transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            subMode === 'ecdsa' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`py-1.5 px-2 rounded-lg font-sans font-semibold transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            subMode === 'ecdsa' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <PenTool className="w-3.5 h-3.5" /> ECDSA Sign &amp; Verify
@@ -228,22 +228,22 @@ export function EccView() {
       </div>
 
       {subMode === 'ecdh' ? (
-        <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2.5">
-          <div className="font-display font-semibold text-amber-300 flex items-center justify-between">
+        <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2.5">
+          <div className="font-display font-semibold text-archive-prussian flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <KeyRound className="w-3.5 h-3.5" /> secp256r1 (P-256) ECDH Key Agreement
             </span>
           </div>
-          <p className="text-[11px] text-stone-300 leading-relaxed">
+          <p className="text-[11px] text-archive-secondary leading-relaxed">
             Alice and Bob each generate a 256-bit scalar keypair on NIST P-256 and derive the same shared curve point{' '}
-            <span className="font-mono text-amber-200">S = a·B = b·A</span>.
+            <span className="font-mono text-archive-prussian">S = a·B = b·A</span>.
           </p>
           <button
             type="button"
             data-testid="ecc-ecdh-run"
             onClick={handleRunEcdh}
             disabled={loading}
-            className="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:outline-none"
+            className="w-full py-2 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             {loading ? 'Computing Curve Points...' : 'Generate Keypairs & Run ECDH'}
@@ -251,15 +251,15 @@ export function EccView() {
 
           {aliceKeys && bobKeys && (
             <div className="grid grid-cols-1 gap-2 pt-1 font-mono text-[10px]">
-              <div className="p-2 rounded-lg bg-[#090b10] border border-stone-800 space-y-1">
-                <div className="text-sky-300 font-semibold">Alice Public Point (A = a·G)</div>
-                <div className="text-stone-300 break-all">x: {aliceKeys.public_key.x}</div>
-                <div className="text-stone-300 break-all">y: {aliceKeys.public_key.y}</div>
+              <div className="p-2 rounded-lg bg-archive-paper border border-archive-rule space-y-1">
+                <div className="text-archive-prussian font-semibold">Alice Public Point (A = a·G)</div>
+                <div className="text-archive-secondary break-all">x: {aliceKeys.public_key.x}</div>
+                <div className="text-archive-secondary break-all">y: {aliceKeys.public_key.y}</div>
               </div>
-              <div className="p-2 rounded-lg bg-[#090b10] border border-stone-800 space-y-1">
-                <div className="text-emerald-300 font-semibold">Bob Public Point (B = b·G)</div>
-                <div className="text-stone-300 break-all">x: {bobKeys.public_key.x}</div>
-                <div className="text-stone-300 break-all">y: {bobKeys.public_key.y}</div>
+              <div className="p-2 rounded-lg bg-archive-paper border border-archive-rule space-y-1">
+                <div className="text-archive-verdigris font-semibold">Bob Public Point (B = b·G)</div>
+                <div className="text-archive-secondary break-all">x: {bobKeys.public_key.x}</div>
+                <div className="text-archive-secondary break-all">y: {bobKeys.public_key.y}</div>
               </div>
             </div>
           )}
@@ -269,24 +269,24 @@ export function EccView() {
               data-testid="ecc-ecdh-result"
               className={`p-2.5 rounded-lg border font-mono text-[11px] space-y-1 ${
                 secretsMatch
-                  ? 'bg-emerald-950/30 border-emerald-700/60 text-emerald-200'
-                  : 'bg-red-950/30 border-red-700/60 text-red-200'
+                  ? 'bg-archive-verdigris-tint border-emerald-700/60 text-archive-verdigris'
+                  : 'bg-archive-vermilion-tint border-red-700/60 text-archive-vermilion'
               }`}
             >
               <div className="font-sans font-semibold flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 {secretsMatch ? 'Shared Secrets Match (a·B == b·A)' : 'Shared Secret Mismatch'}
               </div>
-              <div className="text-[10px] break-all text-stone-200">
+              <div className="text-[10px] break-all text-archive-ink">
                 Shared Secret: {aliceShared.shared_secret_hex}
               </div>
             </div>
           )}
         </div>
       ) : (
-        <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2.5">
+        <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="font-display font-semibold text-amber-300 flex items-center gap-1.5">
+            <span className="font-display font-semibold text-archive-prussian flex items-center gap-1.5">
               <PenTool className="w-3.5 h-3.5" /> ECDSA P-256 Sign &amp; Verify
             </span>
             <button
@@ -294,22 +294,22 @@ export function EccView() {
               data-testid="ecc-ecdsa-keygen"
               onClick={handleGenerateSigner}
               disabled={loading}
-              className="px-2 py-1 rounded bg-stone-800 hover:bg-stone-700 text-stone-200 text-[11px] font-medium flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="px-2 py-1 rounded bg-archive-surface hover:bg-archive-wash text-archive-ink text-[11px] font-medium flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             >
               <KeyRound className="w-3 h-3" /> New Keypair
             </button>
           </div>
 
           {signerKeys && (
-            <div className="p-2 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-[10px] text-stone-300 space-y-0.5">
-              <div className="text-amber-300">Public Key Q = d·G (secp256r1)</div>
+            <div className="p-2 rounded-lg bg-archive-paper border border-archive-rule font-mono text-[10px] text-archive-secondary space-y-0.5">
+              <div className="text-archive-prussian">Public Key Q = d·G (secp256r1)</div>
               <div className="truncate">Qx: {signerKeys.public_key.x}</div>
               <div className="truncate">Qy: {signerKeys.public_key.y}</div>
             </div>
           )}
 
           <div>
-            <label htmlFor="ecc-sign-message" className="block text-[11px] text-stone-300 mb-1">
+            <label htmlFor="ecc-sign-message" className="block text-[11px] text-archive-secondary mb-1">
               Message to Sign / Verify:
             </label>
             <textarea
@@ -319,7 +319,7 @@ export function EccView() {
               rows={2}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full p-2 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="w-full p-2 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             />
           </div>
 
@@ -329,7 +329,7 @@ export function EccView() {
               data-testid="ecc-sign-btn"
               onClick={handleSign}
               disabled={loading || !message}
-              className="py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:outline-none"
+              className="py-2 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             >
               <PenTool className="w-3.5 h-3.5" /> Sign (ECDSA)
             </button>
@@ -338,7 +338,7 @@ export function EccView() {
               data-testid="ecc-verify-btn"
               onClick={handleVerify}
               disabled={loading || !signerKeys || !sigR || !sigS}
-              className="py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
+              className="py-2 rounded-lg bg-archive-verdigris hover:opacity-90 text-white font-semibold flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:outline-none"
             >
               <ShieldCheck className="w-3.5 h-3.5" /> Verify Signature
             </button>
@@ -347,9 +347,9 @@ export function EccView() {
           {sigR && sigS && (
             <div
               data-testid="ecc-signature-output"
-              className="p-2.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-[10px] space-y-1 text-stone-200"
+              className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-[10px] space-y-1 text-archive-ink"
             >
-              <div className="text-amber-300">SHA-256 Digest: {signDigest}</div>
+              <div className="text-archive-prussian">SHA-256 Digest: {signDigest}</div>
               <div className="break-all">r: {sigR}</div>
               <div className="break-all">s: {sigS}</div>
             </div>
@@ -360,8 +360,8 @@ export function EccView() {
               data-testid="ecc-verify-result"
               className={`p-2.5 rounded-lg border text-xs font-semibold flex items-center gap-2 ${
                 verifyResult.valid
-                  ? 'bg-emerald-950/40 border-emerald-700/60 text-emerald-200'
-                  : 'bg-red-950/40 border-red-700/60 text-red-200'
+                  ? 'bg-archive-verdigris-tint border-emerald-700/60 text-archive-verdigris'
+                  : 'bg-archive-vermilion-tint border-red-700/60 text-archive-vermilion'
               }`}
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
@@ -378,9 +378,9 @@ export function EccView() {
       {errorMsg && (
         <div
           role="alert"
-          className="p-2.5 rounded-xl bg-red-950/40 border border-red-800/60 text-red-200 flex items-start gap-2"
+          className="p-2.5 rounded-xl bg-archive-vermilion-tint border border-red-800/60 text-archive-vermilion flex items-start gap-2"
         >
-          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-red-400" />
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-archive-vermilion" />
           <span>{errorMsg}</span>
         </div>
       )}

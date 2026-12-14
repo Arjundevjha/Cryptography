@@ -51,7 +51,7 @@ export function MobileNavPad({ onMoveChange, className }: MobileNavPadProps) {
         'fixed bottom-32 left-4 z-30 md:hidden pointer-events-auto touch-none select-none'
       }
     >
-      <div className="grid grid-cols-3 grid-rows-3 gap-1 p-1.5 rounded-2xl bg-[#161412]/90 backdrop-blur-xl border border-amber-500/30 shadow-2xl">
+      <div className="grid grid-cols-3 grid-rows-3 gap-1 p-1.5 bg-archive-raised/95 backdrop-blur-sm border border-archive-ink shadow-md">
         {DIRECTION_CONFIG.map(({ direction, label, gridClass, Icon }) => {
           const isActive = activeDirs[direction];
           return (
@@ -81,10 +81,10 @@ export function MobileNavPad({ onMoveChange, className }: MobileNavPadProps) {
                   setDirectionActive(direction, false);
                 }
               }}
-              className={`${gridClass} w-10 h-10 rounded-xl flex items-center justify-center transition-colors touch-none select-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
+              className={`${gridClass} w-10 h-10 flex items-center justify-center transition-colors touch-none select-none focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
                 isActive
-                  ? 'bg-amber-500 text-stone-950 shadow-inner'
-                  : 'bg-[#24201c] hover:bg-[#322d27] text-amber-300 border border-amber-500/20'
+                  ? 'bg-archive-prussian text-archive-raised'
+                  : 'bg-archive-paper hover:bg-archive-wash text-archive-ink border border-archive-rule'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -94,7 +94,7 @@ export function MobileNavPad({ onMoveChange, className }: MobileNavPadProps) {
 
         <div
           aria-hidden="true"
-          className="col-start-2 row-start-2 w-10 h-10 rounded-xl flex items-center justify-center bg-[#1c1916] border border-stone-800/80 text-amber-400/70"
+          className="col-start-2 row-start-2 w-10 h-10 flex items-center justify-center bg-archive-surface border border-archive-rule-subtle text-archive-muted"
         >
           <Compass className="w-4 h-4" />
         </div>

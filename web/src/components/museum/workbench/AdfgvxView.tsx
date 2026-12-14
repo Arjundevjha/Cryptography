@@ -41,13 +41,13 @@ export function AdfgvxView() {
 
   return (
     <div className="space-y-3 text-xs" data-testid="adfgvx-view">
-      <div className="flex rounded-lg p-1 bg-[#221f1c] border border-stone-800 gap-1">
+      <div className="flex rounded-lg p-1 bg-archive-surface border border-archive-rule gap-1">
         <button
           type="button"
           data-testid="adfgvx-mode-encrypt"
           onClick={() => setMode('encrypt')}
           className={`flex-1 py-1.5 rounded-md font-semibold flex items-center justify-center gap-1 ${
-            mode === 'encrypt' ? 'bg-amber-500 text-stone-950' : 'text-stone-300'
+            mode === 'encrypt' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary'
           }`}
         >
           <Lock className="w-3 h-3" /> Encrypt
@@ -57,16 +57,16 @@ export function AdfgvxView() {
           data-testid="adfgvx-mode-decrypt"
           onClick={() => setMode('decrypt')}
           className={`flex-1 py-1.5 rounded-md font-semibold flex items-center justify-center gap-1 ${
-            mode === 'decrypt' ? 'bg-amber-500 text-stone-950' : 'text-stone-300'
+            mode === 'decrypt' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary'
           }`}
         >
           <Unlock className="w-3 h-3" /> Decrypt
         </button>
       </div>
 
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2">
         <div>
-          <label htmlFor="adfgvx-text" className="block text-[11px] text-stone-200 mb-1">
+          <label htmlFor="adfgvx-text" className="block text-[11px] text-archive-ink mb-1">
             {mode === 'encrypt' ? 'Alphanumeric Plaintext' : 'ADFGVX Ciphertext'}
           </label>
           <input
@@ -75,11 +75,11 @@ export function AdfgvxView() {
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-amber-300"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-prussian"
           />
         </div>
         <div>
-          <label htmlFor="adfgvx-key" className="block text-[11px] text-stone-300 mb-1">
+          <label htmlFor="adfgvx-key" className="block text-[11px] text-archive-secondary mb-1">
             Transposition Key
           </label>
           <input
@@ -88,7 +88,7 @@ export function AdfgvxView() {
             type="text"
             value={transKey}
             onChange={(e) => setTransKey(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink"
           />
         </div>
         <button
@@ -96,26 +96,26 @@ export function AdfgvxView() {
           data-testid="adfgvx-run-btn"
           onClick={handleRun}
           disabled={loading}
-          className="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold"
+          className="w-full py-2 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold"
         >
           {mode === 'encrypt' ? 'Fractionate & Transpose' : 'Untranspose & Decode'}
         </button>
       </div>
 
       {result && (
-        <div className="p-3 rounded-xl bg-[#111520] border border-stone-800 space-y-1.5 font-mono" data-testid="adfgvx-result">
+        <div className="p-3 rounded-xl bg-archive-paper border border-archive-rule space-y-1.5 font-mono" data-testid="adfgvx-result">
           {fractionated && (
             <div className="text-[11px] text-lime-300 break-all">
               6×6 Fractionated: {fractionated}
             </div>
           )}
-          <div className="text-sm text-amber-300 break-all">{result}</div>
+          <div className="text-sm text-archive-prussian break-all">{result}</div>
         </div>
       )}
 
       {errorMsg && (
-        <div role="alert" className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200 flex items-center gap-2">
-          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+        <div role="alert" className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion flex items-center gap-2">
+          <AlertTriangle className="w-3.5 h-3.5 text-archive-vermilion shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}

@@ -47,27 +47,27 @@ export function LamportMerkleView() {
 
   return (
     <div className="space-y-3 text-xs" data-testid="lamport-merkle-view">
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2">
         <div>
-          <label htmlFor="lamport-msg" className="block text-[11px] text-stone-200 mb-1">Message to Sign</label>
+          <label htmlFor="lamport-msg" className="block text-[11px] text-archive-ink mb-1">Message to Sign</label>
           <input
             id="lamport-msg"
             data-testid="lamport-message-input"
             type="text"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-amber-300"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-prussian"
           />
         </div>
         <div>
-          <label htmlFor="lamport-leaf" className="block text-[11px] text-stone-300 mb-1">
+          <label htmlFor="lamport-leaf" className="block text-[11px] text-archive-secondary mb-1">
             Merkle Leaf Keypair Index (0–3)
           </label>
           <select
             id="lamport-leaf"
             value={leafIndex}
             onChange={(e) => setLeafIndex(Number(e.target.value))}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink"
           >
             {[0, 1, 2, 3].map((idx) => (
               <option key={idx} value={idx}>Leaf #{idx}</option>
@@ -79,25 +79,25 @@ export function LamportMerkleView() {
           data-testid="lamport-run-btn"
           onClick={handleRun}
           disabled={loading}
-          className="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center justify-center gap-1.5"
+          className="w-full py-2 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold flex items-center justify-center gap-1.5"
         >
           <GitBranch className="w-3.5 h-3.5" /> Sign &amp; Build Merkle Auth Path
         </button>
       </div>
 
       {res && (
-        <div className="p-3 rounded-xl bg-[#111520] border border-stone-800 space-y-2 font-mono text-[11px]" data-testid="lamport-result">
-          <div className="flex items-center justify-between text-emerald-300 font-sans font-semibold">
+        <div className="p-3 rounded-xl bg-archive-paper border border-archive-rule space-y-2 font-mono text-[11px]" data-testid="lamport-result">
+          <div className="flex items-center justify-between text-archive-verdigris font-sans font-semibold">
             <span className="flex items-center gap-1"><ShieldCheck className="w-3.5 h-3.5" /> Valid: {String(res.valid)}</span>
-            <span className="text-rose-300">Tampered: {String(res.tampered_valid)}</span>
+            <span className="text-archive-vermilion">Tampered: {String(res.tampered_valid)}</span>
           </div>
           <div className="text-purple-300 break-all">
             Merkle Root: {res.merkle_root_hex.slice(0, 32)}…
           </div>
-          <div className="text-stone-400">
+          <div className="text-archive-muted">
             Signature Elements: {res.signature_elements} (256 × 32B preimages)
           </div>
-          <div className="space-y-1 pt-1 border-t border-stone-800 text-[10px] text-stone-300">
+          <div className="space-y-1 pt-1 border-t border-archive-rule text-[10px] text-archive-secondary">
             {res.auth_path.map((node, idx) => (
               <div key={idx}>Sibling #{idx + 1} ({node.position}): {node.hash_hex.slice(0, 24)}…</div>
             ))}
@@ -106,8 +106,8 @@ export function LamportMerkleView() {
       )}
 
       {errorMsg && (
-        <div role="alert" className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200 flex items-center gap-2">
-          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+        <div role="alert" className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion flex items-center gap-2">
+          <AlertTriangle className="w-3.5 h-3.5 text-archive-vermilion shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}

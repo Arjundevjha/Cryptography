@@ -41,12 +41,12 @@ export function JeffersonDiskView() {
 
   return (
     <div className="space-y-3 text-xs" data-testid="jefferson-disk-view">
-      <div className="flex rounded-lg p-1 bg-[#221f1c] border border-stone-800 gap-1">
+      <div className="flex rounded-lg p-1 bg-archive-surface border border-archive-rule gap-1">
         <button
           type="button"
           onClick={() => setMode('encrypt')}
           className={`flex-1 py-1.5 rounded-md font-semibold flex items-center justify-center gap-1 ${
-            mode === 'encrypt' ? 'bg-amber-500 text-stone-950' : 'text-stone-300'
+            mode === 'encrypt' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary'
           }`}
         >
           <Lock className="w-3 h-3" /> Encrypt
@@ -55,16 +55,16 @@ export function JeffersonDiskView() {
           type="button"
           onClick={() => setMode('decrypt')}
           className={`flex-1 py-1.5 rounded-md font-semibold flex items-center justify-center gap-1 ${
-            mode === 'decrypt' ? 'bg-amber-500 text-stone-950' : 'text-stone-300'
+            mode === 'decrypt' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary'
           }`}
         >
           <Unlock className="w-3 h-3" /> Decrypt
         </button>
       </div>
 
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2">
         <div>
-          <label htmlFor="jefferson-text" className="block text-[11px] text-stone-200 mb-1">
+          <label htmlFor="jefferson-text" className="block text-[11px] text-archive-ink mb-1">
             {mode === 'encrypt' ? 'Plaintext (A–Z)' : 'Ciphertext (A–Z)'}
           </label>
           <input
@@ -73,11 +73,11 @@ export function JeffersonDiskView() {
             type="text"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-amber-300"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-prussian"
           />
         </div>
         <div>
-          <label htmlFor="jefferson-offset" className="block text-[11px] text-stone-300 mb-1">
+          <label htmlFor="jefferson-offset" className="block text-[11px] text-archive-secondary mb-1">
             Cylinder Row Offset (1–25): {offset}
           </label>
           <input
@@ -88,7 +88,7 @@ export function JeffersonDiskView() {
             max={25}
             value={offset}
             onChange={(e) => setOffset(Number(e.target.value))}
-            className="w-full accent-amber-500"
+            className="w-full accent-archive-prussian"
           />
         </div>
         <button
@@ -96,17 +96,17 @@ export function JeffersonDiskView() {
           data-testid="jefferson-run-btn"
           onClick={handleRun}
           disabled={loading}
-          className="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center justify-center gap-1.5"
+          className="w-full py-2 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold flex items-center justify-center gap-1.5"
         >
           <Disc className="w-3.5 h-3.5" /> Rotate Cylinder
         </button>
       </div>
 
       {result && (
-        <div className="p-3 rounded-xl bg-[#111520] border border-stone-800 space-y-2 font-mono" data-testid="jefferson-result">
-          <div className="text-sm text-amber-300 break-all">{result}</div>
+        <div className="p-3 rounded-xl bg-archive-paper border border-archive-rule space-y-2 font-mono" data-testid="jefferson-result">
+          <div className="text-sm text-archive-prussian break-all">{result}</div>
           {sampleRows.length > 0 && (
-            <div className="text-[10px] text-stone-400 space-y-0.5 pt-1 border-t border-stone-800">
+            <div className="text-[10px] text-archive-muted space-y-0.5 pt-1 border-t border-archive-rule">
               {sampleRows.map((r) => (
                 <div key={r.offset}>
                   Row {r.offset}: {r.text}
@@ -118,8 +118,8 @@ export function JeffersonDiskView() {
       )}
 
       {errorMsg && (
-        <div role="alert" className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200 flex items-center gap-2">
-          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+        <div role="alert" className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion flex items-center gap-2">
+          <AlertTriangle className="w-3.5 h-3.5 text-archive-vermilion shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}

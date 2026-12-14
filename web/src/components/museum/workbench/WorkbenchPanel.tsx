@@ -344,27 +344,27 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
   return (
     <div
       data-testid={`exhibit-${exhibit.id}`}
-      className="museum-scroller max-h-[calc(100vh-140px)] overflow-y-auto w-[calc(100vw-2.5rem)] sm:w-80 md:w-96 p-5 rounded-2xl bg-[#161412]/95 backdrop-blur-2xl border border-amber-500/30 shadow-2xl text-stone-100 font-sans"
+      className="museum-scroller max-h-[calc(100vh-140px)] overflow-y-auto w-[calc(100vw-2.5rem)] sm:w-80 md:w-96 p-5 bg-archive-raised/98 backdrop-blur-sm border border-archive-ink shadow-xl text-archive-ink font-sans"
     >
       {/* Header */}
-      <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-amber-500/20">
+      <div className="flex items-center justify-between gap-2 mb-3 pb-3 border-b border-archive-ink">
         <div>
-          <h3 className="font-display text-sm font-semibold tracking-wide text-amber-300">{exhibit.name}</h3>
-          <p className="text-[11px] text-stone-400 font-sans">Interactive Cipher Workbench</p>
+          <h3 className="font-display text-base font-medium text-archive-ink">{exhibit.name}</h3>
+          <p className="text-[11px] text-archive-muted font-sans">Interactive Cipher Workbench</p>
         </div>
 
         {/* Encrypt / Decrypt Toggle */}
         {!isProtocolExhibit && (
           <div
-            className="select-none flex rounded-lg p-1 bg-[#221f1c] border border-stone-800 shrink-0"
+            className="select-none flex bg-archive-paper border border-archive-rule shrink-0"
             data-testid={`mode-select-${exhibit.id}`}
           >
             <button
               data-testid={`encrypt-btn-${exhibit.id}`}
               onClick={() => setMode('encrypt')}
               aria-pressed={mode === 'encrypt'}
-              className={`px-2.5 py-1 rounded-md text-xs font-sans font-semibold flex items-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                mode === 'encrypt' ? 'bg-amber-500 text-stone-950 shadow-sm active' : 'text-stone-300 hover:text-stone-100'
+              className={`px-2.5 py-1 text-xs font-sans font-medium flex items-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                mode === 'encrypt' ? 'bg-archive-ink text-archive-raised active' : 'text-archive-secondary hover:text-archive-ink'
               }`}
             >
               <Lock className="w-3 h-3" /> Encrypt
@@ -373,8 +373,8 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
               data-testid={`decrypt-btn-${exhibit.id}`}
               onClick={() => setMode('decrypt')}
               aria-pressed={mode === 'decrypt'}
-              className={`px-2.5 py-1 rounded-md text-xs font-sans font-semibold flex items-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                mode === 'decrypt' ? 'bg-amber-500 text-stone-950 shadow-sm active' : 'text-stone-300 hover:text-stone-100'
+              className={`px-2.5 py-1 text-xs font-sans font-medium flex items-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                mode === 'decrypt' ? 'bg-archive-ink text-archive-raised active' : 'text-archive-secondary hover:text-archive-ink'
               }`}
             >
               <Unlock className="w-3 h-3" /> Decrypt
@@ -387,9 +387,9 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
       <div
         data-testid="educational-disclaimer"
         role="note"
-        className="mb-3 px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-200/90 leading-snug"
+        className="mb-3 px-3 py-2 bg-archive-surface border border-archive-rule text-[11px] text-archive-secondary leading-snug"
       >
-        <span className="font-semibold text-amber-300">Educational Demonstration Only:</span>{' '}
+        <span className="font-semibold text-archive-vermilion">Educational Demonstration Only:</span>{' '}
         Interactive implementations are for learning and must not be used for production security.
       </div>
 
@@ -398,7 +398,7 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
         role="tablist"
         aria-label="Workbench tools"
         onKeyDown={handleTabListKeyDown}
-        className="flex flex-wrap gap-1 p-1 mb-4 rounded-xl bg-[#221f1c] border border-stone-800 text-[11px] font-sans"
+        className="flex flex-wrap gap-0.5 p-0.5 mb-4 bg-archive-paper border border-archive-rule text-[11px] font-sans"
       >
         <button
           ref={(el) => { tabRefs.current.workbench = el; }}
@@ -408,8 +408,8 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
           aria-controls={`wb-tabpanel-workbench-${exhibit.id}`}
           tabIndex={activeTab === 'workbench' ? 0 : -1}
           onClick={() => setActiveTab('workbench')}
-          className={`flex-1 py-1.5 rounded-lg font-semibold flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            activeTab === 'workbench' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`flex-1 py-1.5 font-medium flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            activeTab === 'workbench' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <Wrench className="w-3 h-3" /> Cipher
@@ -423,8 +423,8 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
             aria-controls={`wb-tabpanel-cryptanalysis-${exhibit.id}`}
             tabIndex={activeTab === 'cryptanalysis' ? 0 : -1}
             onClick={() => setActiveTab('cryptanalysis')}
-            className={`flex-1 py-1.5 rounded-lg font-semibold flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-              activeTab === 'cryptanalysis' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+            className={`flex-1 py-1.5 font-medium flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
+              activeTab === 'cryptanalysis' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
             }`}
           >
             <BarChart3 className="w-3 h-3" /> Crack
@@ -438,8 +438,8 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
           aria-controls={`wb-tabpanel-inspector-${exhibit.id}`}
           tabIndex={activeTab === 'inspector' ? 0 : -1}
           onClick={() => setActiveTab('inspector')}
-          className={`flex-1 py-1.5 rounded-lg font-semibold flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            activeTab === 'inspector' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`flex-1 py-1.5 font-medium flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            activeTab === 'inspector' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <Layers className="w-3 h-3" /> Steps
@@ -453,8 +453,8 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
             aria-controls={`wb-tabpanel-attack-lab-${exhibit.id}`}
             tabIndex={activeTab === 'attack-lab' ? 0 : -1}
             onClick={() => setActiveTab('attack-lab')}
-            className={`flex-1 py-1.5 px-1.5 whitespace-nowrap rounded-lg font-semibold flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-              activeTab === 'attack-lab' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+            className={`flex-1 py-1.5 px-1.5 whitespace-nowrap font-medium flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
+              activeTab === 'attack-lab' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
             }`}
           >
             <Swords className="w-3 h-3" /> Attack Lab
@@ -468,8 +468,8 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
           aria-controls={`wb-tabpanel-challenge-${exhibit.id}`}
           tabIndex={activeTab === 'challenge' ? 0 : -1}
           onClick={() => setActiveTab('challenge')}
-          className={`flex-1 py-1.5 rounded-lg font-semibold flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-            activeTab === 'challenge' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+          className={`flex-1 py-1.5 font-medium flex items-center justify-center gap-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
+            activeTab === 'challenge' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           <Award className="w-3 h-3" /> Stamp
@@ -509,17 +509,17 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
           {/* Input Field */}
           <div className="mb-4">
             <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor={`input-text-${exhibit.id}`} className="block text-xs font-sans font-semibold text-stone-200">
+              <label htmlFor={`input-text-${exhibit.id}`} className="block text-xs font-sans font-medium text-archive-ink">
                 {mode === 'encrypt' ? 'Plaintext Input' : 'Ciphertext Input'}
               </label>
-              <div className="flex items-center gap-2 text-[11px] text-stone-300">
-                <span className="font-mono">{inputText.length} chars</span>
+              <div className="flex items-center gap-2 text-[11px] text-archive-muted">
+                <span className="font-mono tabular-nums">{inputText.length} chars</span>
                 {inputText.length > 0 && (
                   <button
                     type="button"
                     onClick={() => setInputText('')}
                     aria-label="Clear input text"
-                    className="font-sans text-amber-300 hover:text-amber-200 underline focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded px-1"
+                    className="font-sans text-archive-prussian hover:underline focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none px-1"
                   >
                     Clear
                   </button>
@@ -538,7 +538,7 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
                   if (!loading) handleExecute();
                 }
               }}
-              className="w-full px-3 py-2 rounded-lg bg-[#1a1714] border border-stone-800 text-stone-100 text-xs font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 transition-colors"
+              className="w-full px-3 py-2 bg-archive-paper border border-archive-rule text-archive-ink text-xs font-mono focus:outline-none focus:border-archive-prussian focus-visible:ring-1 focus-visible:ring-archive-prussian transition-colors"
             />
           </div>
 
@@ -615,27 +615,27 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
             aria-busy={loading}
             title={`Execute ${mode} (Ctrl+Enter)`}
             aria-label={`Execute ${mode} (Press Ctrl+Enter or Cmd+Enter to execute)`}
-            className="select-none w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-sans font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="select-none w-full py-2.5 bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-sans font-medium text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           >
-            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-stone-950" />}
+            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4 fill-archive-raised" />}
             <span>Execute {mode === 'encrypt' ? 'Encrypt' : 'Decrypt'}</span>
-            <span className="text-[10px] font-mono opacity-70 font-normal ml-0.5 tracking-normal">[Ctrl+↵]</span>
+            <span className="text-[10px] font-mono opacity-80 font-normal ml-0.5 tracking-normal">[Ctrl+↵]</span>
           </button>
 
           {errorMsg && (
             <div
               role="alert"
               aria-live="assertive"
-              className="mt-3 p-3 rounded-lg bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs font-sans flex items-start gap-2"
+              className="mt-3 p-3 bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion text-xs font-sans flex items-start gap-2"
             >
-              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+              <AlertTriangle className="w-4 h-4 text-archive-vermilion shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           <div className="mt-4">
             <div className="flex items-center justify-between mb-1.5">
-              <label id={`output-label-${exhibit.id}`} className="block text-xs font-sans font-semibold text-stone-200">
+              <label id={`output-label-${exhibit.id}`} className="block text-xs font-sans font-medium text-archive-ink">
                 {mode === 'encrypt' ? 'Ciphertext Result' : 'Decrypted Plaintext'}
               </label>
               {outputText && (
@@ -644,7 +644,7 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
                     onClick={handleSwap}
                     title="Swap output text into input and toggle mode"
                     aria-label="Swap output text into input and toggle mode"
-                    className="flex items-center gap-1 text-xs font-sans text-amber-300 hover:text-amber-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded px-2 py-0.5 bg-[#111520] border border-stone-800 transition-colors"
+                    className="flex items-center gap-1 text-xs font-sans text-archive-prussian hover:underline focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none px-2 py-0.5 bg-archive-paper border border-archive-rule transition-colors"
                   >
                     <ArrowUpDown className="w-3 h-3" />
                     <span>Swap</span>
@@ -665,12 +665,12 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
                         ? 'Copy ciphertext result to clipboard'
                         : 'Copy decrypted plaintext to clipboard'
                     }
-                    className="flex items-center gap-1 text-xs font-sans text-amber-300 hover:text-amber-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded px-2 py-0.5 bg-[#111520] border border-stone-800 transition-colors"
+                    className="flex items-center gap-1 text-xs font-sans text-archive-prussian hover:underline focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none px-2 py-0.5 bg-archive-paper border border-archive-rule transition-colors"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3 h-3 text-emerald-400" />
-                        <span className="text-emerald-400">Copied!</span>
+                        <Check className="w-3 h-3 text-archive-verdigris" />
+                        <span className="text-archive-verdigris">Copied!</span>
                       </>
                     ) : (
                       <>
@@ -691,9 +691,9 @@ export function WorkbenchPanel({ exhibit }: WorkbenchPanelProps) {
               aria-labelledby={`output-label-${exhibit.id}`}
               aria-live="polite"
               aria-atomic="true"
-              className="w-full min-h-[50px] p-3 rounded-lg bg-[#090b10] border border-stone-800 text-amber-300 font-mono text-xs break-all select-all"
+              className="w-full min-h-[50px] p-3 bg-archive-paper border border-archive-rule text-archive-vermilion font-mono text-xs break-all select-all"
             >
-              {outputText || <span className="text-stone-400 italic font-sans">Result will appear here...</span>}
+              {outputText || <span className="text-archive-muted italic font-sans">Result will appear here...</span>}
             </div>
           </div>
             </>

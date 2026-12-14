@@ -203,15 +203,12 @@ export function MuseumHUD({
       <header className="select-none fixed top-4 inset-x-4 sm:inset-x-5 z-40 flex items-center justify-between gap-2 pointer-events-none">
         {/* Left Zone: Branding & Return to Lobby */}
         <div className="pointer-events-auto flex items-center gap-2 min-w-0 sm:shrink-0">
-          <div className="px-3.5 py-2 rounded-2xl bg-[#161412]/95 backdrop-blur-xl border border-amber-500/30 text-stone-100 shadow-2xl flex items-center gap-2.5 min-w-0">
-            <span className="text-amber-400 text-sm leading-none shrink-0" aria-hidden="true">
-              ◈
-            </span>
+          <div className="px-3.5 py-2 bg-archive-raised/95 backdrop-blur-sm border border-archive-ink text-archive-ink shadow-md flex items-center gap-2.5 min-w-0">
             <div className="min-w-0">
-              <h1 className="font-display text-xs sm:text-sm font-semibold tracking-wider text-amber-300 truncate">
-                CRYPTOGRAPHY MUSEUM
+              <h1 className="font-display text-xs sm:text-sm font-semibold tracking-tight text-archive-ink truncate">
+                Cryptography Museum
               </h1>
-              <p className="text-[11px] text-stone-300 font-sans truncate max-w-[200px] xl:max-w-[260px]">
+              <p className="text-[11px] text-archive-secondary font-sans truncate max-w-[200px] xl:max-w-[260px]">
                 {getSubtext()}
               </p>
             </div>
@@ -223,7 +220,7 @@ export function MuseumHUD({
               onClick={onReturnToFoyer}
               aria-label="Lobby Entrance"
               title="Return to Lobby Entrance"
-              className="px-3 py-2 rounded-2xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-sans text-xs font-semibold flex items-center gap-1.5 shadow-lg transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="px-3 py-2 bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-sans text-xs font-medium flex items-center gap-1.5 shadow-md transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             >
               <Home className="w-4 h-4 shrink-0" />
               <span className="hidden 2xl:inline">Lobby Entrance</span>
@@ -235,13 +232,15 @@ export function MuseumHUD({
         {/* Center Zone: Wing & Navigation Bar */}
         <nav
           aria-label="Museum wings and tools"
-          className="pointer-events-auto hidden lg:flex items-center gap-1 p-1.5 rounded-2xl bg-[#161412]/95 backdrop-blur-xl border border-amber-500/25 shadow-2xl shrink-0"
+          className="pointer-events-auto hidden lg:flex items-center gap-1 p-1 bg-archive-raised/95 backdrop-blur-sm border border-archive-ink shadow-md shrink-0"
         >
           <button
             onClick={onReturnToFoyer}
             aria-current={currentView === 'atrium' ? 'page' : undefined}
-            className={`px-3 py-1.5 rounded-xl text-xs font-sans font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-              currentView === 'atrium' ? 'bg-amber-500 text-stone-950 shadow-sm font-bold' : 'text-stone-300 hover:text-stone-100'
+            className={`px-3 py-1.5 text-xs font-sans font-medium transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+              currentView === 'atrium'
+                ? 'bg-archive-ink text-archive-raised font-semibold'
+                : 'text-archive-secondary hover:text-archive-ink hover:bg-archive-surface'
             }`}
           >
             Lobby
@@ -252,25 +251,27 @@ export function MuseumHUD({
               key={wing.id}
               onClick={() => onSelectRoom(wing.id)}
               aria-current={currentView === wing.id ? 'page' : undefined}
-              className={`px-3 py-1.5 rounded-xl text-xs font-sans font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                currentView === wing.id ? 'bg-amber-500 text-stone-950 shadow-sm font-bold' : 'text-stone-300 hover:text-stone-100'
+              className={`px-3 py-1.5 text-xs font-sans font-medium transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                currentView === wing.id
+                  ? 'bg-archive-ink text-archive-raised font-semibold'
+                  : 'text-archive-secondary hover:text-archive-ink hover:bg-archive-surface'
               }`}
             >
               {wing.category} Wing
             </button>
           ))}
 
-          <div className="w-px h-4 bg-stone-800 mx-1" />
+          <div className="w-px h-4 bg-archive-rule mx-1" />
 
           {onToggleTour && (
             <button
               onClick={onToggleTour}
               aria-pressed={isTourActive}
               aria-label="Toggle guided historical tour"
-              className={`px-3 py-1.5 rounded-xl text-xs font-sans font-semibold flex items-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
+              className={`px-3 py-1.5 text-xs font-sans font-medium flex items-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
                 isTourActive
-                  ? 'bg-amber-400 text-stone-950 font-bold'
-                  : 'bg-[#24201c] hover:bg-[#322d27] text-amber-300 border border-amber-500/25'
+                  ? 'bg-archive-prussian text-archive-raised font-semibold'
+                  : 'bg-archive-paper hover:bg-archive-wash text-archive-ink border border-archive-rule'
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5" /> Guided Tour
@@ -282,8 +283,10 @@ export function MuseumHUD({
             onClick={() => setShowMap(!showMap)}
             aria-expanded={showMap}
             aria-label="Toggle 2D museum floorplan map"
-            className={`px-3 py-1.5 rounded-xl text-xs font-sans font-semibold flex items-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-              showMap ? 'bg-amber-400 text-stone-950 font-bold' : 'bg-[#24201c] hover:bg-[#322d27] text-amber-300 border border-amber-500/25'
+            className={`px-3 py-1.5 text-xs font-sans font-medium flex items-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+              showMap
+                ? 'bg-archive-prussian text-archive-raised font-semibold'
+                : 'bg-archive-paper hover:bg-archive-wash text-archive-ink border border-archive-rule'
             }`}
           >
             <Map className="w-3.5 h-3.5" /> 2D Map <span className="text-[10px] font-mono opacity-80">[M]</span>
@@ -297,10 +300,10 @@ export function MuseumHUD({
               onClick={onToggleTour}
               aria-pressed={isTourActive}
               aria-label="Start or stop guided tour"
-              className={`lg:hidden px-3 py-2 rounded-2xl text-xs font-sans font-semibold flex items-center gap-1.5 backdrop-blur-xl border shadow-xl transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
+              className={`lg:hidden px-3 py-2 text-xs font-sans font-medium flex items-center gap-1.5 backdrop-blur-sm border shadow-md transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
                 isTourActive
-                  ? 'bg-amber-400 text-stone-950 border-amber-300'
-                  : 'bg-[#161412]/95 text-amber-300 border-amber-500/30'
+                  ? 'bg-archive-prussian text-archive-raised border-archive-prussian'
+                  : 'bg-archive-raised/95 text-archive-ink border-archive-ink'
               }`}
             >
               <GraduationCap className="w-4 h-4" />
@@ -313,15 +316,15 @@ export function MuseumHUD({
             role="status"
             aria-label={`Museum Passport: ${stampedCount} of ${totalExhibits} exhibits stamped`}
             title={`Museum Passport: ${stampedCount} of ${totalExhibits} exhibit challenges completed`}
-            className={`px-3 py-2 rounded-2xl backdrop-blur-xl border text-xs font-sans font-semibold flex items-center gap-1.5 shadow-xl transition-colors ${
+            className={`px-3 py-2 backdrop-blur-sm border text-xs font-sans font-medium flex items-center gap-1.5 shadow-md transition-colors ${
               allStamped
-                ? 'bg-emerald-950/90 border-emerald-400/50 text-emerald-200'
-                : 'bg-[#161412]/95 border-amber-500/25 text-stone-200'
+                ? 'bg-archive-verdigris-tint border-archive-verdigris text-archive-verdigris'
+                : 'bg-archive-raised/95 border-archive-ink text-archive-ink'
             }`}
           >
-            <Award className={`w-4 h-4 shrink-0 ${allStamped ? 'text-emerald-400' : 'text-amber-400'}`} />
+            <Award className={`w-4 h-4 shrink-0 ${allStamped ? 'text-archive-verdigris' : 'text-archive-prussian'}`} />
             <span className="hidden xl:inline">Passport</span>
-            <span className="font-mono text-amber-300">
+            <span className="font-mono text-archive-prussian tabular-nums">
               {stampedCount}/{totalExhibits}
             </span>
           </div>
@@ -333,16 +336,16 @@ export function MuseumHUD({
             aria-pressed={!isMuted}
             title={isMuted ? 'Unmute Museum Audio' : 'Mute Museum Audio'}
             data-testid="hud-audio-toggle"
-            className={`px-3 py-2 rounded-2xl backdrop-blur-xl border text-xs font-sans font-semibold flex items-center gap-1.5 shadow-xl transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
+            className={`px-3 py-2 backdrop-blur-sm border text-xs font-sans font-medium flex items-center gap-1.5 shadow-md transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
               !isMuted
-                ? 'bg-amber-500/20 border-amber-400/50 text-amber-200 hover:bg-amber-500/30'
-                : 'bg-[#161412]/95 border-amber-500/25 text-stone-300 hover:text-stone-100'
+                ? 'bg-archive-prussian-tint border-archive-prussian text-archive-prussian'
+                : 'bg-archive-raised/95 border-archive-ink text-archive-secondary hover:text-archive-ink'
             }`}
           >
             {isMuted ? (
-              <VolumeX className="w-4 h-4 text-stone-400 shrink-0" />
+              <VolumeX className="w-4 h-4 text-archive-muted shrink-0" />
             ) : (
-              <Volume2 className="w-4 h-4 text-amber-400 shrink-0" />
+              <Volume2 className="w-4 h-4 text-archive-prussian shrink-0" />
             )}
             <span className="hidden 2xl:inline">{isMuted ? 'Muted' : 'Audio'}</span>
           </button>
@@ -354,9 +357,9 @@ export function MuseumHUD({
             target="_blank"
             rel="noopener noreferrer"
             aria-label="View repository on GitHub"
-            className="px-3 py-2 rounded-2xl bg-[#161412]/95 hover:bg-stone-900 backdrop-blur-xl border border-stone-800 text-stone-200 text-xs font-sans font-medium flex items-center gap-2 shadow-2xl transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="px-3 py-2 bg-archive-raised/95 hover:bg-archive-surface backdrop-blur-sm border border-archive-ink text-archive-ink text-xs font-sans font-medium flex items-center gap-2 shadow-md transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           >
-            <Github className="w-4 h-4 text-stone-300" />
+            <Github className="w-4 h-4 text-archive-ink" />
             <span className="hidden xl:inline">View Repository</span>
           </a>
         </div>
@@ -371,18 +374,18 @@ export function MuseumHUD({
           onClick={(e) => {
             if (e.target === e.currentTarget) setShowMap(false);
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-archive-ink/60 backdrop-blur-sm"
         >
-          <div className="relative w-full max-w-4xl bg-[#161412] border border-amber-500/35 rounded-3xl p-6 shadow-2xl text-stone-100 space-y-4">
+          <div className="relative w-full max-w-4xl bg-archive-raised border border-archive-ink p-6 shadow-2xl text-archive-ink space-y-4">
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-amber-500/20 pb-3">
+            <div className="flex items-center justify-between border-b border-archive-ink pb-3">
               <div className="flex items-center gap-2.5">
-                <Navigation className="w-5 h-5 text-amber-400" />
+                <Navigation className="w-5 h-5 text-archive-prussian" />
                 <div>
-                  <h2 className="font-display text-base font-semibold text-amber-300 tracking-wide">
+                  <h2 className="font-display text-lg font-medium text-archive-ink">
                     Architectural Floorplan Blueprint
                   </h2>
-                  <p className="text-xs text-stone-400 font-sans">
+                  <p className="text-xs text-archive-secondary font-sans">
                     Select any gallery chamber or rotunda monument to travel directly inside
                   </p>
                 </div>
@@ -390,47 +393,47 @@ export function MuseumHUD({
               <button
                 onClick={() => setShowMap(false)}
                 aria-label="Close museum floorplan map"
-                className="p-2 rounded-xl bg-[#24201c] hover:bg-[#322d27] border border-stone-700/60 text-stone-300 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors"
+                className="p-2 bg-archive-paper hover:bg-archive-wash border border-archive-rule text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* SVG Architectural Floorplan Graphic */}
-            <div className="relative w-full h-80 bg-[#1c1916] rounded-2xl border border-amber-500/20 p-4 flex items-center justify-center overflow-hidden select-none">
+            <div className="relative w-full h-80 bg-archive-paper border border-archive-rule p-4 flex items-center justify-center overflow-hidden select-none">
               <svg viewBox="0 0 800 400" className="w-full h-full">
                 {/* Architectural Blueprint Grid */}
                 <pattern id="blueprint-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#332c25" strokeWidth="0.6" />
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E3DFD3" strokeWidth="0.8" />
                 </pattern>
                 <rect width="800" height="400" fill="url(#blueprint-grid)" />
 
                 {/* Grand Entrance Rotunda Box */}
-                <rect x="275" y="294" width="250" height="88" rx="12" fill="#221e1a" stroke="#d4af37" strokeWidth="1.8" />
-                <text x="400" y="312" fill="#d4af37" fontSize="11" fontFamily="Georgia, serif" fontWeight="bold" textAnchor="middle">
+                <rect x="275" y="294" width="250" height="88" rx="2" fill="#FAF9F5" stroke="#14161A" strokeWidth="1.6" />
+                <text x="400" y="312" fill="#14161A" fontSize="10.5" fontFamily="Georgia, serif" fontWeight="600" textAnchor="middle">
                   GRAND ENTRANCE ROTUNDA
                 </text>
 
                 {/* Classical Corridor (Left) */}
-                <rect x="45" y="45" width="205" height="225" rx="10" fill="#0d1320" stroke="#e2c792" strokeWidth="1.4" />
-                <text x="147" y="70" fill="#f3e5ab" fontSize="11" fontFamily="Georgia, serif" fontWeight="bold" textAnchor="middle">
+                <rect x="45" y="45" width="205" height="225" rx="2" fill="#FAF9F5" stroke="#1B3B6F" strokeWidth="1.4" />
+                <text x="147" y="70" fill="#1B3B6F" fontSize="10.5" fontFamily="Georgia, serif" fontWeight="600" textAnchor="middle">
                   CLASSICAL CIPHERS WING
                 </text>
-                <path d="M 250 160 L 330 294" stroke="#e2c792" strokeWidth="1.5" strokeDasharray="4 4" />
+                <path d="M 250 160 L 330 294" stroke="#1B3B6F" strokeWidth="1.2" strokeDasharray="4 4" />
 
                 {/* Historical Corridor (Center) */}
-                <rect x="305" y="45" width="190" height="205" rx="10" fill="#0d1320" stroke="#d4af37" strokeWidth="1.4" />
-                <text x="400" y="70" fill="#fcd34d" fontSize="11" fontFamily="Georgia, serif" fontWeight="bold" textAnchor="middle">
+                <rect x="305" y="45" width="190" height="205" rx="2" fill="#FAF9F5" stroke="#A82E24" strokeWidth="1.4" />
+                <text x="400" y="70" fill="#A82E24" fontSize="10.5" fontFamily="Georgia, serif" fontWeight="600" textAnchor="middle">
                   HISTORICAL SYSTEMS WING
                 </text>
-                <path d="M 400 250 L 400 294" stroke="#d4af37" strokeWidth="1.5" strokeDasharray="4 4" />
+                <path d="M 400 250 L 400 294" stroke="#A82E24" strokeWidth="1.2" strokeDasharray="4 4" />
 
                 {/* Modern Corridor (Right) */}
-                <rect x="550" y="45" width="205" height="225" rx="10" fill="#0d1320" stroke="#34d399" strokeWidth="1.4" />
-                <text x="652" y="70" fill="#6ee7b7" fontSize="11" fontFamily="Georgia, serif" fontWeight="bold" textAnchor="middle">
+                <rect x="550" y="45" width="205" height="225" rx="2" fill="#FAF9F5" stroke="#1F5E4B" strokeWidth="1.4" />
+                <text x="652" y="70" fill="#1F5E4B" fontSize="10.5" fontFamily="Georgia, serif" fontWeight="600" textAnchor="middle">
                   MODERN CRYPTOGRAPHY WING
                 </text>
-                <path d="M 550 160 L 470 294" stroke="#34d399" strokeWidth="1.5" strokeDasharray="4 4" />
+                <path d="M 550 160 L 470 294" stroke="#1F5E4B" strokeWidth="1.2" strokeDasharray="4 4" />
 
                 {/* Interactive Clickable Room Dots */}
                 {MUSEUM_EXHIBITS.map((ex) => {
@@ -456,23 +459,23 @@ export function MuseumHUD({
                           setShowMap(false);
                         }
                       }}
-                      className="cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                      className="cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                     >
                       <circle
                         cx={cx}
                         cy={cy}
-                        r={isActive ? '9' : '7'}
-                        fill={isActive ? '#d4af37' : isStamped ? '#065f46' : '#1e293b'}
-                        stroke={isActive ? '#fef3c7' : isStamped ? '#34d399' : '#94a3b8'}
-                        strokeWidth="1.8"
+                        r={isActive ? '8.5' : '6.5'}
+                        fill={isActive ? '#1B3B6F' : isStamped ? '#1F5E4B' : '#ECE9E0'}
+                        stroke={isActive ? '#14161A' : isStamped ? '#1F5E4B' : '#434952'}
+                        strokeWidth="1.5"
                       />
                       {isActive && (
-                        <circle cx={cx} cy={cy} r="14" fill="none" stroke="#d4af37" strokeWidth="1.2" />
+                        <circle cx={cx} cy={cy} r="13" fill="none" stroke="#1B3B6F" strokeWidth="1.2" />
                       )}
                       <text
                         x={cx}
-                        y={cy + 19}
-                        fill={isActive ? '#fcd34d' : '#cbd5e1'}
+                        y={cy + 18}
+                        fill={isActive ? '#1B3B6F' : '#14161A'}
                         fontSize="9.5"
                         fontFamily="sans-serif"
                         fontWeight="600"
@@ -521,7 +524,7 @@ export function MuseumHUD({
                           setShowMap(false);
                         }
                       }}
-                      className="cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                      className="cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                     >
                       <rect
                         x={sx - (isActive ? 6.5 : 5)}
@@ -529,17 +532,17 @@ export function MuseumHUD({
                         width={isActive ? 13 : 10}
                         height={isActive ? 13 : 10}
                         transform={`rotate(45 ${sx} ${sy})`}
-                        fill={isActive ? '#fcd34d' : '#b45309'}
-                        stroke="#fef3c7"
-                        strokeWidth="1.3"
+                        fill={isActive ? '#A82E24' : '#FAF9F5'}
+                        stroke="#A82E24"
+                        strokeWidth="1.5"
                       />
                       {isActive && (
-                        <circle cx={sx} cy={sy} r="12" fill="none" stroke="#fcd34d" strokeWidth="1.2" />
+                        <circle cx={sx} cy={sy} r="12" fill="none" stroke="#A82E24" strokeWidth="1.2" />
                       )}
                       <text
                         x={sx}
                         y={sy + 15}
-                        fill={isActive ? '#fcd34d' : '#fde68a'}
+                        fill={isActive ? '#A82E24' : '#14161A'}
                         fontSize="8.5"
                         fontFamily="sans-serif"
                         fontWeight="600"
@@ -567,20 +570,20 @@ export function MuseumHUD({
                       setShowMap(false);
                     }
                   }}
-                  className="cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
+                  className="cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 >
                   <circle
                     cx="400"
                     cy="364"
                     r={currentView === 'atrium' ? '7' : '5.5'}
-                    fill={currentView === 'atrium' ? '#d4af37' : '#334155'}
-                    stroke="#fef3c7"
+                    fill={currentView === 'atrium' ? '#1B3B6F' : '#ECE9E0'}
+                    stroke="#14161A"
                     strokeWidth="1.4"
                   />
                   <text
                     x="400"
                     y="377"
-                    fill={currentView === 'atrium' ? '#fcd34d' : '#cbd5e1'}
+                    fill={currentView === 'atrium' ? '#1B3B6F' : '#434952'}
                     fontSize="7.5"
                     fontFamily="sans-serif"
                     fontWeight="600"
@@ -593,11 +596,11 @@ export function MuseumHUD({
             </div>
 
             {/* Quick Navigation Action Footer */}
-            <div className="flex items-center justify-between text-xs font-sans text-stone-300">
+            <div className="flex items-center justify-between text-xs font-sans text-archive-secondary">
               <span>Diamonds mark Pioneer Monuments in the Rotunda; circles mark Exhibit Chambers.</span>
               <button
                 onClick={() => setShowMap(false)}
-                className="px-4 py-2 rounded-xl bg-amber-500 text-stone-950 font-semibold hover:bg-amber-400 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="px-4 py-2 bg-archive-prussian text-archive-raised font-medium hover:bg-archive-prussian-hover transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               >
                 Close Map
               </button>
@@ -613,14 +616,14 @@ export function MuseumHUD({
           aria-label="Guided historical tour"
           className="fixed bottom-5 left-1/2 -translate-x-1/2 z-30 w-full max-w-3xl px-4 pointer-events-none"
         >
-          <div className="pointer-events-auto p-4 rounded-2xl bg-[#161412]/95 backdrop-blur-2xl border border-amber-500/40 text-stone-100 shadow-2xl space-y-2.5">
+          <div className="pointer-events-auto p-4 bg-archive-raised/98 backdrop-blur-sm border border-archive-ink text-archive-ink shadow-xl space-y-2.5">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="font-display text-sm sm:text-base font-semibold text-amber-300 truncate">
+                <h3 className="font-display text-sm sm:text-base font-medium text-archive-ink truncate">
                   {currentTourStop.title}
                 </h3>
-                <p className="text-xs font-sans text-stone-300 mt-0.5">
-                  Stop <span className="font-mono text-amber-300">{tourStepIdx + 1}</span> of{' '}
+                <p className="text-xs font-sans text-archive-secondary mt-0.5 tabular-nums">
+                  Stop <span className="font-mono text-archive-prussian font-medium">{tourStepIdx + 1}</span> of{' '}
                   <span className="font-mono">{tourStops.length}</span> · {currentTourStop.era}
                 </p>
               </div>
@@ -629,16 +632,16 @@ export function MuseumHUD({
                   <div
                     role="group"
                     aria-label="Tour itinerary mode"
-                    className="hidden sm:flex items-center p-0.5 rounded-lg bg-[#24201c] border border-stone-700/60 text-[11px] font-sans"
+                    className="hidden sm:flex items-center bg-archive-paper border border-archive-rule text-[11px] font-sans"
                   >
                     <button
                       type="button"
                       onClick={() => onSelectTourMode('chronological')}
                       aria-pressed={tourMode === 'chronological'}
-                      className={`px-2 py-1 rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
+                      className={`px-2.5 py-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
                         tourMode === 'chronological'
-                          ? 'bg-amber-500 text-stone-950 font-semibold'
-                          : 'text-stone-300 hover:text-stone-100'
+                          ? 'bg-archive-ink text-archive-raised font-medium'
+                          : 'text-archive-secondary hover:text-archive-ink'
                       }`}
                     >
                       Chronological
@@ -647,10 +650,10 @@ export function MuseumHUD({
                       type="button"
                       onClick={() => onSelectTourMode('wings')}
                       aria-pressed={tourMode === 'wings'}
-                      className={`px-2 py-1 rounded-md transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
+                      className={`px-2.5 py-1 transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none ${
                         tourMode === 'wings'
-                          ? 'bg-amber-500 text-stone-950 font-semibold'
-                          : 'text-stone-300 hover:text-stone-100'
+                          ? 'bg-archive-ink text-archive-raised font-medium'
+                          : 'text-archive-secondary hover:text-archive-ink'
                       }`}
                     >
                       All Wings
@@ -661,20 +664,20 @@ export function MuseumHUD({
                   onClick={onExitTour ?? onToggleTour}
                   aria-label="End guided historical tour (Escape)"
                   title="End guided tour [Esc]"
-                  className="select-none p-1.5 rounded-lg bg-[#24201c] hover:bg-[#322d27] border border-stone-700/60 text-stone-300 hover:text-stone-100 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors"
+                  className="select-none p-1.5 bg-archive-paper hover:bg-archive-wash border border-archive-rule text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-stone-200 font-sans leading-relaxed">{currentTourStop.note}</p>
+            <p className="text-xs sm:text-sm text-archive-secondary font-sans leading-relaxed">{currentTourStop.note}</p>
 
-            <div className="select-none flex items-center justify-between pt-2 border-t border-stone-800/80">
+            <div className="select-none flex items-center justify-between pt-2.5 border-t border-archive-rule">
               <button
                 onClick={() => onStepTour?.(tourStepIdx - 1)}
                 aria-label="Previous tour stop"
-                className="px-3 py-1.5 rounded-xl bg-[#24201c] hover:bg-[#322d27] border border-stone-700/60 text-xs font-sans font-medium text-stone-200 flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors"
+                className="px-3 py-1.5 bg-archive-paper hover:bg-archive-wash border border-archive-rule text-xs font-sans font-medium text-archive-ink flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" /> Previous Era
               </button>
@@ -688,10 +691,10 @@ export function MuseumHUD({
                     aria-label={`Jump to stop ${idx + 1}: ${st.title}`}
                     aria-current={idx === tourStepIdx ? 'step' : undefined}
                     title={`Stop ${idx + 1}: ${st.title}`}
-                    className={`h-2 rounded-full transition-all focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
+                    className={`h-1.5 transition-all focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
                       idx === tourStepIdx
-                        ? 'w-6 bg-amber-400'
-                        : 'w-2 bg-stone-700 hover:bg-stone-500'
+                        ? 'w-6 bg-archive-prussian'
+                        : 'w-2 bg-archive-rule hover:bg-archive-muted'
                     }`}
                   />
                 ))}
@@ -700,7 +703,7 @@ export function MuseumHUD({
               <button
                 onClick={() => onStepTour?.(tourStepIdx + 1)}
                 aria-label="Next tour stop"
-                className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-sans font-semibold flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors"
+                className="px-3.5 py-1.5 bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised text-xs font-sans font-medium flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none transition-colors"
               >
                 Next Era <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -711,8 +714,8 @@ export function MuseumHUD({
 
       {/* Subtle Gallery Exploration Hint (only inside exhibit chambers when not in guided tour) */}
       {!isTourActive && activeExhibit && (
-        <div className="select-none fixed bottom-6 left-1/2 -translate-x-1/2 z-30 hidden xl:flex pointer-events-none px-4 py-1.5 rounded-full bg-[#161412]/90 backdrop-blur-md border border-amber-500/20 text-stone-300 text-xs font-sans items-center gap-2 shadow-lg">
-          <Compass className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+        <div className="select-none fixed bottom-6 left-1/2 -translate-x-1/2 z-30 hidden xl:flex pointer-events-none px-4 py-1.5 bg-archive-raised/95 backdrop-blur-sm border border-archive-ink text-archive-secondary text-xs font-sans items-center gap-2 shadow-md">
+          <Compass className="w-3.5 h-3.5 text-archive-prussian shrink-0" />
           <span>WASD / Arrows to Walk · Drag to Orbit</span>
         </div>
       )}
