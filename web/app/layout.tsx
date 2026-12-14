@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
-import { Cinzel, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Source_Serif_4, Archivo, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { getSiteUrl } from "@/src/lib/siteUrl";
 import "./globals.css";
 
-const cinzel = Cinzel({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const archivo = Archivo({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
+  weight: ["400", "500", "600", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -38,12 +41,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${cinzel.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}>
-      <body className="bg-[#090b10] text-stone-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-100">
+    <html lang="en" className={`${sourceSerif.variable} ${archivo.variable} ${jetbrainsMono.variable}`}>
+      <body className="bg-archive-paper text-archive-ink font-sans antialiased selection:bg-archive-prussian selection:text-archive-raised">
         {children}
         <Analytics />
       </body>
     </html>
   );
 }
-
