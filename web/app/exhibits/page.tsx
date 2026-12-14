@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function ExhibitsCataloguePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#090b10] text-stone-100">
+    <div className="min-h-screen flex flex-col bg-archive-paper text-archive-ink">
       <SiteHeader activeRoute="exhibits" />
 
       <main
@@ -24,24 +24,21 @@ export default function ExhibitsCataloguePage() {
         tabIndex={-1}
         className="flex-1 mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 space-y-8 focus:outline-none"
       >
-        <div className="space-y-3 max-w-3xl">
-          <p className="text-xs font-mono uppercase tracking-[0.22em] text-amber-400">
-            2D Archival Catalogue
-          </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-wide text-stone-100">
+        <header className="border-b border-archive-ink pb-6 space-y-3 max-w-3xl">
+          <h1 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-archive-ink">
             Cryptographic Exhibits
           </h1>
-          <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
-            Explore all {EXHIBIT_CATALOG.length} exhibits across Classical Ciphers, Historical
-            Rotor Systems, and Modern Cryptography. Each entry links to its 2D briefing and
-            interactive 3D museum gallery.
+          <p className="text-sm sm:text-base text-archive-secondary leading-relaxed max-w-[65ch]">
+            All {EXHIBIT_CATALOG.length} exhibits across Classical Ciphers, Historical Rotor
+            Systems, and Modern Cryptography. Each entry opens a complete 2D briefing and links
+            directly to its interactive 3D gallery room.
           </p>
-        </div>
+        </header>
 
         <Suspense
           fallback={
-            <div className="rounded-2xl border border-stone-800 bg-[#11141d] p-8 text-sm text-stone-400">
-              Loading exhibit catalogue...
+            <div className="border border-archive-rule bg-archive-raised p-8 text-sm text-archive-muted">
+              Loading exhibit catalogue…
             </div>
           }
         >

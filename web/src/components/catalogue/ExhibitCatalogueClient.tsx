@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { Search, RotateCcw, ArrowRight, Box, Tag } from 'lucide-react';
+import { Search, RotateCcw, ArrowRight } from 'lucide-react';
 import type { ExhibitCatalogEntry } from '@/src/data/exhibitCatalog';
 import {
   DEFAULT_CATALOG_FILTERS,
@@ -119,6 +119,14 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
     syncUrl(DEFAULT_CATALOG_FILTERS);
   };
 
+  const accessionMap = useMemo(() => {
+    const map = new Map<string, string>();
+    exhibits.forEach((ex, i) => {
+      map.set(ex.id, `EX-${String(i + 1).padStart(2, '0')}`);
+    });
+    return map;
+  }, [exhibits]);
+
   const filtered = useMemo(
     () => filterExhibits(exhibits, { query, category, difficulty }),
     [exhibits, query, category, difficulty]
@@ -131,7 +139,7 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
       {/* Search & Filter Controls */}
       <section
         aria-label="Search and filter exhibits"
-        className="rounded-2xl border border-amber-500/20 bg-[#12151f]/90 p-4 sm:p-6 space-y-4"
+        className="border border-archive-rule bg-archive-raised p-4 sm:p-5 space-y-4"
       >
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
@@ -139,7 +147,7 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
               Search exhibits
             </label>
             <Search
-              className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-archive-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -147,8 +155,8 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
               type="search"
               value={query}
               onChange={(e) => handleQueryChange(e.target.value)}
-              placeholder="Search by cipher, tag, era, or concept (e.g. Enigma, AEAD, WWII)..."
-              className="w-full rounded-xl border border-stone-700/80 bg-[#090b10] pl-10 pr-4 py-2.5 text-sm text-stone-100 placeholder:text-stone-500 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
+              placeholder="Search by cipher, tag, era, or concept (e.g. Enigma, AEAD, WWII)…"
+              className="w-full border border-archive-rule bg-archive-paper pl-10 pr-4 py-2 text-sm text-archive-ink placeholder:text-archive-muted focus:border-archive-prussian focus:outline-none focus:ring-1 focus:ring-archive-prussian"
             />
           </div>
 
@@ -156,7 +164,7 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-stone-700 bg-stone-900 px-4 py-2.5 text-xs font-semibold text-stone-200 hover:border-amber-400/60 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 border border-archive-rule bg-archive-paper px-4 py-2 text-xs font-medium text-archive-ink hover:border-archive-ink hover:bg-archive-wash transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset filters</span>
@@ -164,10 +172,14 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
           )}
         </div>
 
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-1">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by wing category">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 mr-1">
-              Wing:
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2 border-t border-archive-rule-subtle">
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Filter by wing category"
+          >
+            <span className="text-[11px] font-medium uppercase tracking-wider text-archive-muted mr-1.5">
+              Wing
             </span>
             {CATEGORIES.map((cat) => {
               const active = category === cat;
@@ -177,10 +189,10 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleCategoryChange(cat)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                  className={`px-3 py-1 text-xs font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian ${
                     active
-                      ? 'bg-amber-500 text-stone-950 font-semibold'
-                      : 'bg-[#090b10] text-stone-300 border border-stone-800 hover:border-amber-500/40 hover:text-amber-200'
+                      ? 'bg-archive-ink text-archive-raised border-archive-ink'
+                      : 'bg-archive-paper text-archive-secondary border-archive-rule hover:border-archive-ink hover:text-archive-ink'
                   }`}
                 >
                   {cat}
@@ -189,9 +201,13 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by difficulty">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-stone-400 mr-1">
-              Level:
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Filter by difficulty"
+          >
+            <span className="text-[11px] font-medium uppercase tracking-wider text-archive-muted mr-1.5">
+              Level
             </span>
             {DIFFICULTIES.map((diff) => {
               const active = difficulty === diff;
@@ -202,10 +218,10 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleDifficultyChange(diff)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+                  className={`px-3 py-1 text-xs font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian ${
                     active
-                      ? 'bg-amber-500/20 text-amber-300 border border-amber-400/60 font-semibold'
-                      : 'bg-[#090b10] text-stone-300 border border-stone-800 hover:border-amber-500/40 hover:text-amber-200'
+                      ? 'bg-archive-prussian text-archive-raised border-archive-prussian'
+                      : 'bg-archive-paper text-archive-secondary border-archive-rule hover:border-archive-ink hover:text-archive-ink'
                   }`}
                 >
                   {label}
@@ -217,80 +233,77 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
       </section>
 
       {/* Accessible Live Result Count */}
-      <div className="flex items-center justify-between gap-4">
-        <p role="status" aria-live="polite" className="text-xs font-mono text-stone-400">
-          Showing <span className="text-amber-300 font-semibold">{filtered.length}</span> of{' '}
+      <div className="flex items-center justify-between gap-4 border-b border-archive-rule pb-2.5">
+        <p role="status" aria-live="polite" className="text-xs font-mono text-archive-muted tabular-nums">
+          Showing <span className="text-archive-ink font-semibold">{filtered.length}</span> of{' '}
           {exhibits.length} exhibits
         </p>
       </div>
 
-      {/* Empty State or Exhibit Grid */}
+      {/* Empty State or Exhibit Ledger */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-stone-800 bg-[#11141d] px-6 py-12 text-center space-y-4">
-          <p className="text-base font-medium text-stone-200">
+        <div className="border border-archive-rule bg-archive-raised px-6 py-12 text-center space-y-4">
+          <p className="font-display text-lg font-medium text-archive-ink">
             No exhibits match your current search or filters.
           </p>
-          <p className="text-xs text-stone-400 max-w-md mx-auto">
+          <p className="text-xs text-archive-secondary max-w-md mx-auto">
             Try clearing your search terms or resetting the wing and difficulty filters to view all{' '}
             {exhibits.length} archival exhibits.
           </p>
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-semibold text-stone-950 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            className="inline-flex items-center gap-2 bg-archive-prussian px-4 py-2 text-xs font-medium text-archive-raised hover:bg-archive-prussian-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Clear search &amp; filters</span>
           </button>
         </div>
       ) : (
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <ul className="divide-y divide-archive-rule border-b border-archive-rule">
           {filtered.map((exhibit) => (
             <li
               key={exhibit.id}
-              className="flex flex-col justify-between rounded-2xl border border-amber-500/15 bg-[#11141d]/90 p-5 hover:border-amber-500/40 transition-colors"
+              className="py-5 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 items-start hover:bg-archive-surface/50 px-2 -mx-2 transition-colors"
             >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-                  <span className="rounded-md bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-amber-300">
+              <div className="lg:col-span-3 space-y-1">
+                <div className="flex items-center gap-2 text-[11px] font-mono text-archive-muted tabular-nums">
+                  <span>{accessionMap.get(exhibit.id)}</span>
+                  <span aria-hidden="true">/</span>
+                  <span className="text-archive-prussian font-sans font-medium">
                     {exhibit.category}
                   </span>
-                  <span className="text-stone-400 capitalize">{exhibit.difficulty}</span>
+                  <span aria-hidden="true">/</span>
+                  <span className="capitalize font-sans">{exhibit.difficulty}</span>
                 </div>
+                <h2 className="font-display text-xl font-medium text-archive-ink leading-snug">
+                  <Link
+                    href={`/exhibits/${exhibit.slug}`}
+                    className="hover:text-archive-prussian hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
+                  >
+                    {exhibit.name}
+                  </Link>
+                </h2>
+                <p className="text-xs text-archive-muted">{exhibit.timeline}</p>
+              </div>
 
-                <div>
-                  <h2 className="font-display text-lg font-semibold text-stone-100 tracking-wide">
-                    <Link
-                      href={`/exhibits/${exhibit.slug}`}
-                      className="hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
-                    >
-                      {exhibit.name}
-                    </Link>
-                  </h2>
-                  <p className="text-xs text-amber-200/75 mt-0.5">{exhibit.timeline}</p>
-                </div>
-
-                <p className="text-sm text-stone-300 leading-relaxed">{exhibit.summary}</p>
-
+              <div className="lg:col-span-6 space-y-2.5">
+                <p className="text-sm text-archive-secondary leading-relaxed max-w-[65ch]">
+                  {exhibit.summary}
+                </p>
                 {exhibit.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {exhibit.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center gap-1 rounded-md bg-stone-900 border border-stone-800 px-2 py-0.5 text-[11px] text-stone-400"
-                      >
-                        <Tag className="w-2.5 h-2.5" aria-hidden="true" />
-                        {tag}
-                      </span>
+                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-mono text-archive-muted">
+                    {exhibit.tags.slice(0, 4).map((tag) => (
+                      <span key={tag}>#{tag}</span>
                     ))}
                   </div>
                 )}
               </div>
 
-              <div className="mt-5 pt-4 border-t border-stone-800/80 flex items-center justify-between gap-3">
+              <div className="lg:col-span-3 flex lg:flex-col lg:items-end justify-between gap-2 pt-1">
                 <Link
                   href={`/exhibits/${exhibit.slug}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1 py-0.5"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-archive-prussian hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 >
                   <span>Read Exhibit</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -298,10 +311,9 @@ export function ExhibitCatalogueClient({ exhibits }: ExhibitCatalogueClientProps
                 <Link
                   href={`/3d?exhibit=${encodeURIComponent(exhibit.slug)}`}
                   prefetch={false}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-stone-400 hover:text-stone-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded px-1.5 py-0.5"
+                  className="text-xs text-archive-muted hover:text-archive-ink hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 >
-                  <Box className="w-3 h-3" aria-hidden="true" />
-                  <span>Open in 3D</span>
+                  Open in 3D
                 </Link>
               </div>
             </li>
