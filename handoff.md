@@ -1,6 +1,26 @@
 # Session Handoff — Cryptography Museum
 
-## Executive Summary
+## Latest Session — Archival Exhibition Catalogue Redesign (`feat/archival-redesign-unslop`)
+- Replaced the dark-slate + amber-gold + Cinzel/Plus Jakarta Sans template across the entire 2D site and 3D HUD/Workbench overlays with the **Archival Exhibition Catalogue** design system:
+  - **Palette & Tokens (`web/tailwind.config.ts`, `web/app/globals.css`, `web/app/layout.tsx`)**: Light cotton-paper ground (`#F6F4EE`), recessed folio surfaces (`#ECE9E0`), raised specimen sheets (`#FAF9F5`), deep carbon ink (`#14161A`), hairline rules (`#D4CFC2`), Prussian blue (`#1B3B6F`) primary accent, vermilion (`#A82E24`) alerts/ciphertext highlights, and verdigris (`#1F5E4B`) verified states. Replaced `Cinzel` + `Plus Jakarta Sans` with `Source Serif 4` + `Archivo` + `JetBrains Mono`.
+  - **Shared Chrome (`SiteHeader.tsx`, `SiteFooter.tsx`, `ApiStatusDot.tsx`)**: Removed `◈` unicode diamonds, nav icon-spam, and dark amber alert banners; replaced with a hairline-ruled editorial masthead and colophon.
+  - **Homepage (`web/app/page.tsx`, `web/src/components/home/HomeCipherSpecimen.tsx`)**: Replaced the 4-button hero, card grids, and "Works Without WebGL" disclaimer cards with an exhibition opening spread featuring a live interactive Caesar/Atbash/Vigenère cipher specimen, ruled 3-wing curatorial index, accession-numbered (`EX-01`..`EX-25`) featured exhibit ledger, and study/TLS 1.3 monograph pathways.
+  - **Exhibits, Learn & TLS 1.3**: Overhauled `/exhibits`, `/exhibits/[slug]`, `/learn`, `/learn/[pathSlug]`, `/learn/[pathSlug]/[stepSlug]`, and `/protocols/tls-1-3` into ruled monograph dossiers, syllabus tables, and technical specification plates (zero heading eyebrows/kickers, zero card-soup).
+  - **3D Museum HUD & Workbench (`web/app/3d/page.tsx`, `MuseumHUD.tsx`, `MuseumCanvas.tsx`, `MobileNavPad.tsx`, `ArtifactMetadataDrawer.tsx`, `StatueCuratorialDrawer.tsx`, `WorkbenchPanel.tsx`, and 24 workbench child views)**: Harmonized all floating HUD bars, the SVG 2D blueprint floorplan, drawers, and interactive cipher/statue labs with the archival palette while preserving WebGL canvas isolation and OrbitControls invariants.
+- **Verified**:
+  - `cd web && npx tsc --noEmit`: **0 errors**
+  - `cd web && npm run lint`: **0 errors** (13 pre-existing warnings)
+  - `cd web && npm test -- --watchAll=false`: **30/30 suites, 228/228 tests passed**
+  - Playwright E2E (`museum-2d-smoke`, `museum-2d-a11y`, `museum-learn`, `museum-tls13` against `127.0.0.1:3099`): **52/52 passed**
+  - Visual screenshot review completed at desktop (`1280x800`) and mobile (`390x844`) viewports.
+  - `graphify update .`: synced (`2932 nodes, 5120 edges, 149 communities`).
+  - Note: `Snyk__snyk_code_scan` requires `snyk_auth` in this session; `next build` requires outbound access to `fonts.googleapis.com` (blocked in local offline sandbox; `next dev` verified cleanly).
+- **Immediate Next Steps**:
+  - Push `feat/archival-redesign-unslop` and open a Pull Request (`gh pr create`) once reviewed.
+
+---
+
+## Previous Sprint Summary
 - Completed **Sprint 0 (`M1 — Baseline & Quality Gate`)** (`ARJ-5`–`ARJ-9`, `ARJ-31`, `ARJ-32`, merged via PR #439).
 - Implemented **Sprint 1 (`M2 — 2D Museum & Exhibit Catalogue`)** across **5 stacked feature branches** (`ARJ-33`, `ARJ-11`, `ARJ-10`, `ARJ-12`, `ARJ-13`, `ARJ-14`, `ARJ-15`, `ARJ-16` -> `In Review`).
 - Implemented **Sprint 2 (`M3 — Guided Learning Paths`)** across **5 stacked feature branches** (`ARJ-17`, `ARJ-18`, `ARJ-19`, `ARJ-20`, `ARJ-34`, `ARJ-21` -> `In Review`):
