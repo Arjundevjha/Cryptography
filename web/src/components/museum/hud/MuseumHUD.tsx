@@ -470,7 +470,15 @@ export function MuseumHUD({
                         strokeWidth="1.5"
                       />
                       {isActive && (
-                        <circle cx={cx} cy={cy} r="13" fill="none" stroke="#1B3B6F" strokeWidth="1.2" />
+                        <circle
+                          cx={cx}
+                          cy={cy}
+                          r="13"
+                          fill="none"
+                          stroke="#1B3B6F"
+                          strokeWidth="1.2"
+                          pointerEvents="none"
+                        />
                       )}
                       <text
                         x={cx}
@@ -480,6 +488,7 @@ export function MuseumHUD({
                         fontFamily="sans-serif"
                         fontWeight="600"
                         textAnchor="middle"
+                        pointerEvents="none"
                       >
                         {ex.name.split(' ')[0]}
                       </text>
@@ -537,7 +546,15 @@ export function MuseumHUD({
                         strokeWidth="1.5"
                       />
                       {isActive && (
-                        <circle cx={sx} cy={sy} r="12" fill="none" stroke="#A82E24" strokeWidth="1.2" />
+                        <circle
+                          cx={sx}
+                          cy={sy}
+                          r="12"
+                          fill="none"
+                          stroke="#A82E24"
+                          strokeWidth="1.2"
+                          pointerEvents="none"
+                        />
                       )}
                       <text
                         x={sx}
@@ -547,6 +564,7 @@ export function MuseumHUD({
                         fontFamily="sans-serif"
                         fontWeight="600"
                         textAnchor="middle"
+                        pointerEvents="none"
                       >
                         {statue.name.split(' ')[0]}
                       </text>
