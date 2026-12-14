@@ -39,14 +39,14 @@ export function PathCardProgress({ pathSlug, pathTitle, stepSlugs }: PathCardPro
       : 'Start Path';
 
   return (
-    <div className="space-y-3 pt-2 border-t border-stone-800/80">
+    <div className="space-y-3 pt-4 border-t border-archive-rule-subtle">
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-[11px] font-mono text-stone-400">
+        <div className="flex items-center justify-between text-[11px] font-mono text-archive-muted tabular-nums">
           <span>
             {completedCount} of {totalCount} steps complete
           </span>
           {isComplete && (
-            <span className="inline-flex items-center gap-1 text-emerald-300">
+            <span className="inline-flex items-center gap-1 text-archive-verdigris font-medium">
               <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Completed</span>
             </span>
@@ -59,10 +59,10 @@ export function PathCardProgress({ pathSlug, pathTitle, stepSlugs }: PathCardPro
           aria-valuemax={totalCount}
           aria-label={`Progress for ${pathTitle}`}
           aria-valuetext={`${completedCount} of ${totalCount} steps complete`}
-          className="h-1.5 w-full rounded-full bg-stone-800 overflow-hidden"
+          className="h-1.5 w-full bg-archive-surface overflow-hidden"
         >
           <div
-            className="h-full rounded-full bg-amber-400 transition-all duration-300"
+            className="h-full bg-archive-prussian transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -70,7 +70,7 @@ export function PathCardProgress({ pathSlug, pathTitle, stepSlugs }: PathCardPro
 
       <Link
         href={ctaHref}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+        className="w-full inline-flex items-center justify-center gap-2 bg-archive-prussian px-4 py-2.5 text-xs sm:text-sm font-medium text-archive-raised hover:bg-archive-prussian-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:ring-offset-2 focus-visible:ring-offset-archive-raised"
       >
         <span>{ctaLabel}</span>
         <ArrowRight className="w-4 h-4" aria-hidden="true" />

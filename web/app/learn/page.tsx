@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Clock, GraduationCap, CheckCircle2, BookOpen } from 'lucide-react';
 import { LEARNING_PATHS } from '@/src/data/learningPaths';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
@@ -16,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function LearnCataloguePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#090b10] text-stone-100">
+    <div className="min-h-screen flex flex-col bg-archive-paper text-archive-ink">
       <SiteHeader activeRoute="learn" />
 
       <main
@@ -24,73 +23,62 @@ export default function LearnCataloguePage() {
         tabIndex={-1}
         className="flex-1 mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 space-y-10 focus:outline-none"
       >
-        <header className="space-y-4 max-w-3xl">
-          <p className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.22em] text-amber-400">
-            <GraduationCap className="w-4 h-4" aria-hidden="true" />
-            <span>Guided Curriculum • {LEARNING_PATHS.length} Curated Paths</span>
-          </p>
-          <h1 className="font-display text-3xl sm:text-4xl font-semibold tracking-wide text-stone-100">
+        <header className="border-b border-archive-ink pb-6 space-y-3 max-w-3xl">
+          <h1 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-archive-ink">
             Guided Learning Paths
           </h1>
-          <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
-            Step through curated sequences of exhibits with measurable learning objectives, worked
-            examples, and formative checks—no WebGL or user account required.
+          <p className="text-sm sm:text-base text-archive-secondary leading-relaxed max-w-[65ch]">
+            {LEARNING_PATHS.length} structured curricula pairing archival exhibits with worked
+            mathematical examples and formative checks. Progress is stored locally in your browser.
           </p>
         </header>
 
-        <section aria-label="Learning Paths" className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <section
+          aria-label="Learning Paths"
+          className="grid grid-cols-1 lg:grid-cols-3 border border-archive-rule bg-archive-raised divide-y lg:divide-y-0 lg:divide-x divide-archive-rule"
+        >
           {LEARNING_PATHS.map((path, index) => (
-            <article
-              key={path.slug}
-              className="flex flex-col justify-between rounded-2xl border border-amber-500/15 bg-[#11141d] p-6 space-y-6"
-            >
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                  <span className="rounded-md bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-amber-300 capitalize">
+            <article key={path.slug} className="flex flex-col justify-between p-6 space-y-6">
+              <div className="space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-archive-rule-subtle pb-3 text-xs font-mono text-archive-muted tabular-nums">
+                  <span className="text-archive-prussian font-sans font-medium capitalize">
                     {path.difficulty}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-stone-400">
-                    <Clock className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-                    <span>~{path.estimatedMinutes} min</span>
+                  <span>
+                    Path {index + 1} · {path.steps.length} steps · ~{path.estimatedMinutes} min
                   </span>
                 </div>
 
                 <div className="space-y-1.5">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-stone-400">
-                    Path {index + 1} • {path.steps.length} steps
-                  </p>
-                  <h2 className="font-display text-xl font-semibold text-stone-100">
+                  <h2 className="font-display text-2xl font-medium text-archive-ink leading-snug">
                     {path.title}
                   </h2>
-                  <p className="text-xs text-amber-200/80">{path.subtitle}</p>
+                  <p className="font-display italic text-sm text-archive-secondary">
+                    {path.subtitle}
+                  </p>
                 </div>
 
-                <p className="text-sm text-stone-300 leading-relaxed">{path.description}</p>
+                <p className="text-sm text-archive-secondary leading-relaxed">{path.description}</p>
 
-                <div className="space-y-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-400 flex items-center gap-1.5">
-                    <BookOpen className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-                    <span>Prerequisites</span>
+                <div className="space-y-2 border-t border-archive-rule-subtle pt-4">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-archive-muted">
+                    Prerequisites
                   </h3>
-                  <ul className="space-y-1 text-xs text-stone-300 list-disc list-inside">
+                  <ul className="space-y-1 text-xs text-archive-secondary list-disc pl-4">
                     {path.prerequisites.map((req) => (
                       <li key={req}>{req}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="space-y-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-400 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-                    <span>What you will learn</span>
+                <div className="space-y-2 border-t border-archive-rule-subtle pt-4">
+                  <h3 className="text-[11px] font-semibold uppercase tracking-wider text-archive-muted">
+                    What you will learn
                   </h3>
-                  <ul className="space-y-1.5 text-xs text-stone-300">
+                  <ul className="space-y-1.5 text-xs text-archive-secondary list-disc pl-4">
                     {path.learningOutcomes.map((outcome) => (
-                      <li key={outcome} className="flex items-start gap-2">
-                        <span className="text-amber-400 mt-0.5" aria-hidden="true">
-                          •
-                        </span>
-                        <span>{outcome}</span>
+                      <li key={outcome} className="leading-relaxed">
+                        {outcome}
                       </li>
                     ))}
                   </ul>
