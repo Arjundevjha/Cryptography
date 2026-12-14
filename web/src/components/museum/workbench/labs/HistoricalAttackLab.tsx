@@ -108,7 +108,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
   return (
     <div className="space-y-3 text-xs" data-testid={`attack-lab-${exhibitId}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-display font-semibold text-amber-300 flex items-center gap-1.5">
+        <span className="font-display font-semibold text-archive-prussian flex items-center gap-1.5">
           {exhibitId === 'enigma' ? (
             <>
               <Cpu className="w-3.5 h-3.5" /> Turing-Welchman Bombe Mini-Lab
@@ -122,7 +122,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
         <button
           type="button"
           onClick={handleLoadSample}
-          className="text-[11px] text-amber-300 hover:text-amber-200 underline rounded px-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+          className="text-[11px] text-archive-prussian hover:text-archive-prussian underline rounded px-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
         >
           Load Sample
         </button>
@@ -133,7 +133,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
           <div>
             <label
               htmlFor="enigma-bombe-ct"
-              className="block text-[11px] font-semibold text-stone-300 mb-1"
+              className="block text-[11px] font-semibold text-archive-secondary mb-1"
             >
               Intercepted Ciphertext
             </label>
@@ -143,7 +143,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
               type="text"
               value={enigmaCiphertext}
               onChange={(e) => setEnigmaCiphertext(e.target.value.toUpperCase())}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
             />
           </div>
 
@@ -151,7 +151,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
             <div>
               <label
                 htmlFor="enigma-bombe-crib"
-                className="block text-[11px] text-stone-300 mb-1"
+                className="block text-[11px] text-archive-secondary mb-1"
               >
                 Known Crib
               </label>
@@ -161,13 +161,13 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
                 type="text"
                 value={enigmaCrib}
                 onChange={(e) => setEnigmaCrib(e.target.value.toUpperCase())}
-                className="w-full px-2 py-1.5 rounded bg-[#1a1714] border border-stone-800 text-amber-300 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="w-full px-2 py-1.5 rounded bg-archive-paper border border-archive-rule text-archive-prussian font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               />
             </div>
             <div>
               <label
                 htmlFor="enigma-bombe-left"
-                className="block text-[11px] text-stone-300 mb-1"
+                className="block text-[11px] text-archive-secondary mb-1"
               >
                 Left Rotor (Fixed)
               </label>
@@ -177,7 +177,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
                 maxLength={1}
                 value={fixedLeftRotor}
                 onChange={(e) => setFixedLeftRotor(e.target.value.toUpperCase())}
-                className="w-full px-2 py-1.5 rounded bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="w-full px-2 py-1.5 rounded bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               />
             </div>
           </div>
@@ -186,7 +186,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
             <div>
               <label
                 htmlFor="enigma-bombe-reflector"
-                className="block text-[11px] text-stone-300 mb-1"
+                className="block text-[11px] text-archive-secondary mb-1"
               >
                 Reflector
               </label>
@@ -194,7 +194,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
                 id="enigma-bombe-reflector"
                 value={reflector}
                 onChange={(e) => setReflector(e.target.value)}
-                className="w-full px-2 py-1.5 rounded bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="w-full px-2 py-1.5 rounded bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 <option value="B">UKW-B</option>
                 <option value="C">UKW-C</option>
@@ -203,7 +203,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
             <div>
               <label
                 htmlFor="enigma-bombe-plugboard"
-                className="block text-[11px] text-stone-300 mb-1"
+                className="block text-[11px] text-archive-secondary mb-1"
               >
                 Plugboard Pairs
               </label>
@@ -212,7 +212,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
                 type="text"
                 value={plugboard}
                 onChange={(e) => setPlugboard(e.target.value.toUpperCase())}
-                className="w-full px-2 py-1.5 rounded bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="w-full px-2 py-1.5 rounded bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               />
             </div>
           </div>
@@ -222,7 +222,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
           <div>
             <label
               htmlFor="lorenz-c1"
-              className="block text-[11px] font-semibold text-stone-300 mb-1"
+              className="block text-[11px] font-semibold text-archive-secondary mb-1"
             >
               Ciphertext 1 (Same Keystream Depth)
             </label>
@@ -232,13 +232,13 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
               type="text"
               value={lorenzC1}
               onChange={(e) => setLorenzC1(e.target.value.toUpperCase())}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
             />
           </div>
           <div>
             <label
               htmlFor="lorenz-c2"
-              className="block text-[11px] font-semibold text-stone-300 mb-1"
+              className="block text-[11px] font-semibold text-archive-secondary mb-1"
             >
               Ciphertext 2 (Same Keystream Depth)
             </label>
@@ -248,13 +248,13 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
               type="text"
               value={lorenzC2}
               onChange={(e) => setLorenzC2(e.target.value.toUpperCase())}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
             />
           </div>
           <div>
             <label
               htmlFor="lorenz-crib"
-              className="block text-[11px] font-semibold text-stone-300 mb-1"
+              className="block text-[11px] font-semibold text-archive-secondary mb-1"
             >
               Crib-Drag Guess
             </label>
@@ -264,7 +264,7 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
               type="text"
               value={lorenzCrib}
               onChange={(e) => setLorenzCrib(e.target.value.toUpperCase())}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#1a1714] border border-stone-800 text-amber-300 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-prussian font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
             />
           </div>
         </div>
@@ -276,9 +276,9 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
         onClick={handleRun}
         disabled={loading}
         aria-busy={loading}
-        className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+        className="w-full py-2 rounded-xl bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold text-xs flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
       >
-        {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-stone-950" />}
+        {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-archive-raised" />}
         <span>{exhibitId === 'enigma' ? 'Run Bombe Rotor Sweep' : 'XOR & Crib-Drag Depth'}</span>
       </button>
 
@@ -286,9 +286,9 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
         <div
           role="alert"
           aria-live="assertive"
-          className="p-2.5 rounded-lg bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs flex items-start gap-2"
+          className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion text-xs flex items-start gap-2"
         >
-          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-4 h-4 text-archive-vermilion shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -296,35 +296,35 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
       {exhibitId === 'enigma' && enigmaRes && (
         <div className="space-y-2" data-testid="enigma-bombe-results">
           <div className="grid grid-cols-2 gap-2 text-[11px]">
-            <div className="p-2 rounded-lg bg-[#090b10] border border-stone-800">
-              <span className="text-stone-400 block">Positions Tested</span>
-              <span className="font-mono font-bold text-amber-300">
+            <div className="p-2 rounded-lg bg-archive-paper border border-archive-rule">
+              <span className="text-archive-muted block">Positions Tested</span>
+              <span className="font-mono font-bold text-archive-prussian">
                 {enigmaRes.positions_tested}
               </span>
             </div>
-            <div className="p-2 rounded-lg bg-[#090b10] border border-stone-800">
-              <span className="text-stone-400 block">Elapsed</span>
-              <span className="font-mono font-bold text-stone-100">
+            <div className="p-2 rounded-lg bg-archive-paper border border-archive-rule">
+              <span className="text-archive-muted block">Elapsed</span>
+              <span className="font-mono font-bold text-archive-ink">
                 {enigmaRes.elapsed_ms.toFixed(1)} ms
               </span>
             </div>
           </div>
 
           {enigmaRes.matches.length === 0 ? (
-            <p className="p-2.5 rounded-lg bg-[#090b10] border border-stone-800 text-stone-400 italic">
+            <p className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule text-archive-muted italic">
               No rotor positions matched crib &ldquo;{enigmaCrib}&rdquo;.
             </p>
           ) : (
-            <div className="max-h-48 overflow-y-auto rounded-lg border border-stone-800 bg-[#090b10] divide-y divide-stone-800/70">
+            <div className="max-h-48 overflow-y-auto rounded-lg border border-archive-rule bg-archive-paper divide-y divide-stone-800/70">
               {enigmaRes.matches.map((m, idx) => (
                 <div key={`${m.position_str}-${m.offset}-${idx}`} className="p-2.5 space-y-1">
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="font-mono font-bold text-emerald-300">
+                    <span className="font-mono font-bold text-archive-verdigris">
                       Rotors: {m.position_str}
                     </span>
-                    <span className="font-mono text-stone-400">offset {m.offset}</span>
+                    <span className="font-mono text-archive-muted">offset {m.offset}</span>
                   </div>
-                  <p className="font-mono text-xs text-stone-100 break-all">{m.plaintext}</p>
+                  <p className="font-mono text-xs text-archive-ink break-all">{m.plaintext}</p>
                 </div>
               ))}
             </div>
@@ -334,31 +334,31 @@ export function HistoricalAttackLab({ exhibitId }: HistoricalAttackLabProps) {
 
       {exhibitId === 'lorenz' && lorenzRes && (
         <div className="space-y-2" data-testid="lorenz-depth-results">
-          <div className="p-2.5 rounded-lg bg-[#090b10] border border-stone-800 space-y-1">
+          <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1">
             <div className="flex items-center justify-between text-[11px]">
-              <span className="text-stone-400">C1 ⊕ C2 = P1 ⊕ P2</span>
-              <span className="font-mono text-amber-300">{lorenzRes.length} chars</span>
+              <span className="text-archive-muted">C1 ⊕ C2 = P1 ⊕ P2</span>
+              <span className="font-mono text-archive-prussian">{lorenzRes.length} chars</span>
             </div>
-            <p className="font-mono text-xs text-stone-100 break-all">{lorenzRes.xor_text}</p>
+            <p className="font-mono text-xs text-archive-ink break-all">{lorenzRes.xor_text}</p>
             {lorenzRes.xor_bits.length > 0 && (
-              <p className="font-mono text-[10px] text-stone-400 break-all">
+              <p className="font-mono text-[10px] text-archive-muted break-all">
                 Baudot bits: {lorenzRes.xor_bits.slice(0, 6).join(' ')}
                 {lorenzRes.xor_bits.length > 6 ? ' …' : ''}
               </p>
             )}
           </div>
 
-          <div className="max-h-44 overflow-y-auto rounded-lg border border-stone-800 bg-[#090b10] divide-y divide-stone-800/70">
+          <div className="max-h-44 overflow-y-auto rounded-lg border border-archive-rule bg-archive-paper divide-y divide-stone-800/70">
             {lorenzRes.crib_results.map((cr, idx) => (
               <div
                 key={`${cr.offset}-${idx}`}
                 className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]"
               >
-                <span className="font-mono text-stone-400 shrink-0">@{cr.offset}</span>
-                <span className="font-mono text-emerald-300 truncate flex-1">
+                <span className="font-mono text-archive-muted shrink-0">@{cr.offset}</span>
+                <span className="font-mono text-archive-verdigris truncate flex-1">
                   {cr.recovered_fragment}
                 </span>
-                <span className="font-mono text-amber-300 shrink-0">
+                <span className="font-mono text-archive-prussian shrink-0">
                   {Math.round(cr.alphabetic_ratio * 100)}%
                 </span>
               </div>

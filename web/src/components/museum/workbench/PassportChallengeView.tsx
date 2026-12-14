@@ -84,48 +84,48 @@ export function PassportChallengeView({ exhibit }: PassportChallengeViewProps) {
 
   return (
     <div className="space-y-3" data-testid={`passport-challenge-${exhibit.id}`}>
-      <div className="flex items-center justify-between p-3 rounded-xl bg-[#221f1c] border border-stone-800">
+      <div className="flex items-center justify-between p-3 rounded-xl bg-archive-surface border border-archive-rule">
         <div className="flex items-center gap-2">
-          <Award className={`w-4 h-4 ${isUnlocked ? 'text-emerald-400' : 'text-amber-400'}`} />
-          <span className="text-xs font-display font-semibold text-stone-100">
+          <Award className={`w-4 h-4 ${isUnlocked ? 'text-archive-verdigris' : 'text-archive-prussian'}`} />
+          <span className="text-xs font-display font-semibold text-archive-ink">
             Museum Passport Stamp
           </span>
         </div>
         <span
           className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold ${
             isUnlocked
-              ? 'bg-emerald-950/70 border border-emerald-500/40 text-emerald-300'
-              : 'bg-stone-900 border border-stone-700 text-stone-400'
+              ? 'bg-archive-verdigris-tint border border-archive-verdigris/40 text-archive-verdigris'
+              : 'bg-archive-paper border border-archive-rule text-archive-muted'
           }`}
         >
           {isUnlocked ? 'STAMP UNLOCKED' : `${stamps.length} COLLECTED`}
         </span>
       </div>
 
-      <div className="p-3.5 rounded-xl bg-[#111520] border border-amber-500/25 space-y-2.5">
-        <p className="text-xs text-stone-200 font-sans leading-relaxed">{challenge.prompt}</p>
-        <div className="p-2.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-xs text-amber-300 break-all select-all">
+      <div className="p-3.5 rounded-xl bg-archive-paper border border-archive-prussian/35 space-y-2.5">
+        <p className="text-xs text-archive-ink font-sans leading-relaxed">{challenge.prompt}</p>
+        <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-xs text-archive-prussian break-all select-all">
           {challenge.ciphertext}
         </div>
 
         <button
           type="button"
           onClick={() => setShowHint((prev) => !prev)}
-          className="flex items-center gap-1 text-[11px] font-sans text-amber-300 hover:text-amber-200 underline focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded"
+          className="flex items-center gap-1 text-[11px] font-sans text-archive-prussian hover:text-archive-prussian underline focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none rounded"
         >
           <HelpCircle className="w-3 h-3" />
           {showHint ? 'Hide Curatorial Hint' : 'Show Curatorial Hint'}
         </button>
 
         {showHint && (
-          <p className="p-2.5 rounded-lg bg-[#090b10] border border-stone-800 text-[11px] text-stone-300 font-sans">
+          <p className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule text-[11px] text-archive-secondary font-sans">
             {challenge.hint}
           </p>
         )}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-2">
-        <label htmlFor={`challenge-answer-${exhibit.id}`} className="block text-xs font-sans font-semibold text-stone-200">
+        <label htmlFor={`challenge-answer-${exhibit.id}`} className="block text-xs font-sans font-semibold text-archive-ink">
           Your Solution
         </label>
         <div className="flex gap-2">
@@ -139,12 +139,12 @@ export function PassportChallengeView({ exhibit }: PassportChallengeViewProps) {
               if (status !== 'idle') setStatus('idle');
             }}
             placeholder="Enter decoded answer..."
-            className="flex-1 px-3 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono text-stone-100 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="flex-1 px-3 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
           <button
             type="submit"
             data-testid={`challenge-submit-${exhibit.id}`}
-            className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-sans font-bold text-xs flex items-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="px-3 py-1.5 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-sans font-bold text-xs flex items-center gap-1.5 transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           >
             <Send className="w-3 h-3" /> Verify
           </button>
@@ -155,9 +155,9 @@ export function PassportChallengeView({ exhibit }: PassportChallengeViewProps) {
         <div
           role="status"
           aria-live="polite"
-          className="p-3 rounded-lg bg-emerald-950/60 border border-emerald-500/40 text-emerald-200 text-xs font-sans flex items-center gap-2"
+          className="p-3 rounded-lg bg-archive-verdigris-tint border border-archive-verdigris/40 text-archive-verdigris text-xs font-sans flex items-center gap-2"
         >
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <CheckCircle2 className="w-4 h-4 text-archive-verdigris shrink-0" />
           <span>Challenge solved! Passport stamp recorded for {exhibit.name}.</span>
         </div>
       )}
@@ -166,9 +166,9 @@ export function PassportChallengeView({ exhibit }: PassportChallengeViewProps) {
         <div
           role="alert"
           aria-live="assertive"
-          className="p-3 rounded-lg bg-rose-950/60 border border-rose-500/40 text-rose-200 text-xs font-sans flex items-center gap-2"
+          className="p-3 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion text-xs font-sans flex items-center gap-2"
         >
-          <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+          <AlertCircle className="w-4 h-4 text-archive-vermilion shrink-0" />
           <span>Not quite right — use the Workbench or Hint to verify your answer.</span>
         </div>
       )}

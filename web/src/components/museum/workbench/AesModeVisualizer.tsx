@@ -91,13 +91,13 @@ export function AesModeVisualizer({
     <div className="space-y-3 text-xs" data-testid="aes-mode-controls">
       {/* Block Mode Selector */}
       <div>
-        <span id="aes-block-mode-label" className="block text-xs font-sans text-stone-300 mb-1">
+        <span id="aes-block-mode-label" className="block text-xs font-sans text-archive-secondary mb-1">
           Block Cipher Mode:
         </span>
         <div
           role="group"
           aria-labelledby="aes-block-mode-label"
-          className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#090b10] border border-stone-800"
+          className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-archive-paper border border-archive-rule"
         >
           <button
             type="button"
@@ -105,8 +105,8 @@ export function AesModeVisualizer({
             aria-pressed={blockMode === 'ctr'}
             aria-label="Select AES-256-CTR mode"
             onClick={() => setBlockMode('ctr')}
-            className={`py-1.5 rounded-md text-xs font-sans font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-              blockMode === 'ctr' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+            className={`py-1.5 rounded-md text-xs font-sans font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+              blockMode === 'ctr' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
             }`}
           >
             AES-256-CTR
@@ -117,8 +117,8 @@ export function AesModeVisualizer({
             aria-pressed={blockMode === 'cbc'}
             aria-label="Select AES-256-CBC mode"
             onClick={() => setBlockMode('cbc')}
-            className={`py-1.5 rounded-md text-xs font-sans font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-              blockMode === 'cbc' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+            className={`py-1.5 rounded-md text-xs font-sans font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+              blockMode === 'cbc' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
             }`}
           >
             AES-256-CBC
@@ -128,7 +128,7 @@ export function AesModeVisualizer({
 
       {/* Key Input */}
       <div>
-        <label htmlFor="param-key-aes" className="block text-xs font-sans text-stone-300 mb-1">
+        <label htmlFor="param-key-aes" className="block text-xs font-sans text-archive-secondary mb-1">
           AES Key (16-32 bytes / text):
         </label>
         <input
@@ -137,7 +137,7 @@ export function AesModeVisualizer({
           data-testid="param-key-aes"
           value={aesKey}
           onChange={(e) => setAesKey(e.target.value)}
-          className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+          className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
         />
       </div>
 
@@ -145,7 +145,7 @@ export function AesModeVisualizer({
       {blockMode === 'cbc' && (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <label htmlFor="param-iv-aes" className="block text-xs font-sans text-stone-300">
+            <label htmlFor="param-iv-aes" className="block text-xs font-sans text-archive-secondary">
               CBC IV (32 hex chars):
             </label>
             <div className="flex items-center gap-1.5">
@@ -154,7 +154,7 @@ export function AesModeVisualizer({
                 data-testid="aes-reuse-iv-btn"
                 onClick={() => setAesIv(FIXED_REUSE_IV)}
                 aria-label="Use fixed zero IV to demonstrate IV reuse"
-                className="text-[11px] font-sans text-amber-300 hover:text-amber-200 underline rounded px-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="text-[11px] font-sans text-archive-prussian hover:text-archive-prussian underline rounded px-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               >
                 Fixed IV
               </button>
@@ -163,7 +163,7 @@ export function AesModeVisualizer({
                 data-testid="aes-random-iv-btn"
                 onClick={generateRandomIv}
                 aria-label="Generate random 16-byte IV"
-                className="text-[11px] font-sans text-emerald-300 hover:text-emerald-200 flex items-center gap-0.5 underline rounded px-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                className="text-[11px] font-sans text-archive-verdigris hover:text-archive-verdigris flex items-center gap-0.5 underline rounded px-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
               >
                 <RefreshCw className="w-2.5 h-2.5" /> Random
               </button>
@@ -176,7 +176,7 @@ export function AesModeVisualizer({
             value={aesIv}
             onChange={(e) => setAesIv(e.target.value.replace(/[^0-9a-fA-F]/g, '').slice(0, 32))}
             placeholder="Leave blank for random IV or 32 hex chars"
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 text-xs font-mono text-stone-200 placeholder:text-stone-500 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule text-xs font-mono text-archive-ink placeholder:text-archive-muted focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
       )}
@@ -184,10 +184,10 @@ export function AesModeVisualizer({
       {/* Interactive IV-Reuse & PKCS7 Padding Visualizer */}
       <div
         data-testid="aes-padding-iv-visualizer"
-        className="p-2.5 rounded-lg bg-[#090b10] border border-stone-800 space-y-2"
+        className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-2"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="font-display text-[11px] font-semibold text-amber-300 flex items-center gap-1">
+          <span className="font-display text-[11px] font-semibold text-archive-prussian flex items-center gap-1">
             <Layers className="w-3 h-3" /> PKCS#7 Blocks &amp; IV-Reuse Lab
           </span>
           <button
@@ -195,7 +195,7 @@ export function AesModeVisualizer({
             data-testid="aes-load-identical-blocks-btn"
             onClick={onLoadIdenticalBlocks}
             aria-label="Load identical 16-byte plaintext blocks to test pattern leakage"
-            className="text-[10px] font-sans px-2 py-0.5 rounded bg-[#1a1714] border border-amber-500/30 text-amber-300 hover:text-amber-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="text-[10px] font-sans px-2 py-0.5 rounded bg-archive-paper border border-archive-prussian/35 text-archive-prussian hover:text-archive-prussian focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           >
             Load Identical Blocks
           </button>
@@ -205,32 +205,32 @@ export function AesModeVisualizer({
           {localBlocks.slice(0, 4).map((blk, idx) => (
             <div
               key={idx}
-              className="flex items-center justify-between gap-2 px-2 py-1 rounded bg-[#161412] border border-stone-800/80 font-mono text-[10px]"
+              className="flex items-center justify-between gap-2 px-2 py-1 rounded bg-archive-paper border border-archive-rule font-mono text-[10px]"
             >
-              <span className="text-stone-400 shrink-0">B{idx + 1}</span>
-              <span className="text-stone-200 truncate">{blk.hex}</span>
+              <span className="text-archive-muted shrink-0">B{idx + 1}</span>
+              <span className="text-archive-ink truncate">{blk.hex}</span>
               {blk.padLen > 0 ? (
-                <span className="text-amber-300 shrink-0">+{blk.padLen}B pad</span>
+                <span className="text-archive-prussian shrink-0">+{blk.padLen}B pad</span>
               ) : (
-                <span className="text-stone-500 shrink-0">16B</span>
+                <span className="text-archive-muted shrink-0">16B</span>
               )}
             </div>
           ))}
         </div>
 
-        <div className="p-2 rounded bg-[#161412] border border-stone-800/80 text-[11px] font-sans text-stone-300 flex items-start gap-1.5">
-          <ShieldAlert className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+        <div className="p-2 rounded bg-archive-paper border border-archive-rule text-[11px] font-sans text-archive-secondary flex items-start gap-1.5">
+          <ShieldAlert className="w-3.5 h-3.5 text-archive-prussian shrink-0 mt-0.5" />
           <div>
             {blockMode === 'cbc' ? (
               <span>
                 <strong>CBC Mode:</strong> Chains each block via{' '}
-                <code className="font-mono text-amber-300">Cᵢ = E(Pᵢ ⊕ Cᵢ₋₁)</code>. Reusing an IV with identical
+                <code className="font-mono text-archive-prussian">Cᵢ = E(Pᵢ ⊕ Cᵢ₋₁)</code>. Reusing an IV with identical
                 prefixes leaks identical first ciphertext blocks{hasIdenticalPlaintextBlocks ? ' (identical blocks detected in input!)' : '.'}
               </span>
             ) : (
               <span>
                 <strong>CTR Mode:</strong> Encrypts incrementing counters{' '}
-                <code className="font-mono text-amber-300">Pᵢ ⊕ E(Nonce‖i)</code>. No PKCS#7 padding needed, and
+                <code className="font-mono text-archive-prussian">Pᵢ ⊕ E(Nonce‖i)</code>. No PKCS#7 padding needed, and
                 identical plaintext blocks produce distinct ciphertext blocks unless the nonce itself is reused.
               </span>
             )}
@@ -238,17 +238,17 @@ export function AesModeVisualizer({
         </div>
 
         {blockMode === 'cbc' && cbcResult && (
-          <div className="space-y-1 pt-1 border-t border-stone-800" data-testid="aes-cbc-blocks-output">
-            <div className="text-[10px] font-sans text-stone-400 flex items-center justify-between">
+          <div className="space-y-1 pt-1 border-t border-archive-rule" data-testid="aes-cbc-blocks-output">
+            <div className="text-[10px] font-sans text-archive-muted flex items-center justify-between">
               <span>CBC Ciphertext Blocks (IV: {cbcResult.iv_hex.slice(0, 12)}…)</span>
               {hasRepeatedCipherBlocks && (
-                <span className="text-rose-300 font-semibold">Pattern Leak Detected</span>
+                <span className="text-archive-vermilion font-semibold">Pattern Leak Detected</span>
               )}
             </div>
             {cbcResult.ciphertext_blocks_hex.slice(0, 4).map((cHex, i) => (
               <div
                 key={i}
-                className="px-2 py-1 rounded bg-[#111520] border border-stone-800 font-mono text-[10px] text-emerald-300 truncate"
+                className="px-2 py-1 rounded bg-archive-paper border border-archive-rule font-mono text-[10px] text-archive-verdigris truncate"
               >
                 C{i + 1}: {cHex}
               </div>

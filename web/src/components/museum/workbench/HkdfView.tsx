@@ -38,42 +38,42 @@ export function HkdfView() {
 
   return (
     <div className="space-y-3 text-xs" data-testid="hkdf-view">
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2">
         <div>
-          <label htmlFor="hkdf-ikm" className="block text-[11px] text-stone-200 mb-1">Input Keying Material (IKM)</label>
+          <label htmlFor="hkdf-ikm" className="block text-[11px] text-archive-ink mb-1">Input Keying Material (IKM)</label>
           <input
             id="hkdf-ikm"
             data-testid="hkdf-ikm-input"
             type="text"
             value={ikm}
             onChange={(e) => setIkm(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-amber-300"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-prussian"
           />
         </div>
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label htmlFor="hkdf-salt" className="block text-[11px] text-stone-300 mb-1">Salt</label>
+            <label htmlFor="hkdf-salt" className="block text-[11px] text-archive-secondary mb-1">Salt</label>
             <input
               id="hkdf-salt"
               type="text"
               value={salt}
               onChange={(e) => setSalt(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink"
             />
           </div>
           <div>
-            <label htmlFor="hkdf-info" className="block text-[11px] text-stone-300 mb-1">Context Info</label>
+            <label htmlFor="hkdf-info" className="block text-[11px] text-archive-secondary mb-1">Context Info</label>
             <input
               id="hkdf-info"
               type="text"
               value={info}
               onChange={(e) => setInfo(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-pink-300"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-pink-300"
             />
           </div>
         </div>
         <div>
-          <label htmlFor="hkdf-len" className="block text-[11px] text-stone-300 mb-1">Output Bytes: {length}</label>
+          <label htmlFor="hkdf-len" className="block text-[11px] text-archive-secondary mb-1">Output Bytes: {length}</label>
           <input
             id="hkdf-len"
             type="range"
@@ -82,7 +82,7 @@ export function HkdfView() {
             step={16}
             value={length}
             onChange={(e) => setLength(Number(e.target.value))}
-            className="w-full accent-amber-500"
+            className="w-full accent-archive-prussian"
           />
         </div>
         <button
@@ -90,23 +90,23 @@ export function HkdfView() {
           data-testid="hkdf-derive-btn"
           onClick={handleDerive}
           disabled={loading}
-          className="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center justify-center gap-1.5"
+          className="w-full py-2 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold flex items-center justify-center gap-1.5"
         >
           <Key className="w-3.5 h-3.5" /> Extract &amp; Expand Key
         </button>
       </div>
 
       {res && (
-        <div className="p-3 rounded-xl bg-[#111520] border border-stone-800 space-y-2 font-mono text-[11px]" data-testid="hkdf-result">
+        <div className="p-3 rounded-xl bg-archive-paper border border-archive-rule space-y-2 font-mono text-[11px]" data-testid="hkdf-result">
           <div className="text-pink-300 break-all">PRK: {res.prk_hex}</div>
-          <div className="text-emerald-300 break-all">OKM: {res.okm_hex}</div>
-          <div className="text-stone-400">Expand Blocks: {res.blocks.length}</div>
+          <div className="text-archive-verdigris break-all">OKM: {res.okm_hex}</div>
+          <div className="text-archive-muted">Expand Blocks: {res.blocks.length}</div>
         </div>
       )}
 
       {errorMsg && (
-        <div role="alert" className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200 flex items-center gap-2">
-          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+        <div role="alert" className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion flex items-center gap-2">
+          <AlertTriangle className="w-3.5 h-3.5 text-archive-vermilion shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}

@@ -136,13 +136,13 @@ export function ShamirView() {
   return (
     <div className="space-y-3 text-xs" data-testid="shamir-view">
       {/* Mode selector */}
-      <div className="flex rounded-lg p-1 bg-[#221f1c] border border-stone-800 gap-1">
+      <div className="flex rounded-lg p-1 bg-archive-surface border border-archive-rule gap-1">
         <button
           type="button"
           data-testid="shamir-mode-integer"
           onClick={() => handleModeChange('integer')}
           className={`flex-1 py-1.5 rounded-md font-semibold transition-colors ${
-            mode === 'integer' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+            mode === 'integer' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           Integer GF(p)
@@ -152,7 +152,7 @@ export function ShamirView() {
           data-testid="shamir-mode-text"
           onClick={() => handleModeChange('text')}
           className={`flex-1 py-1.5 rounded-md font-semibold transition-colors ${
-            mode === 'text' ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+            mode === 'text' ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
           }`}
         >
           Text Secret
@@ -160,9 +160,9 @@ export function ShamirView() {
       </div>
 
       {/* Parameters & Secret Input */}
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2.5">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2.5">
         <div>
-          <label htmlFor="shamir-secret-input" className="block text-[11px] font-semibold text-stone-200 mb-1">
+          <label htmlFor="shamir-secret-input" className="block text-[11px] font-semibold text-archive-ink mb-1">
             {mode === 'integer' ? 'Secret Integer S (0 ≤ S < p)' : 'Secret Text (up to 64 UTF-8 bytes)'}
           </label>
           <input
@@ -171,13 +171,13 @@ export function ShamirView() {
             type="text"
             value={secretInput}
             onChange={(e) => setSecretInput(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-amber-300 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-prussian focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <label htmlFor="shamir-threshold-input" className="block text-[11px] text-stone-300 mb-1">
+            <label htmlFor="shamir-threshold-input" className="block text-[11px] text-archive-secondary mb-1">
               Threshold k
             </label>
             <input
@@ -188,11 +188,11 @@ export function ShamirView() {
               max={10}
               value={threshold}
               onChange={(e) => setThreshold(Math.max(2, Math.min(10, parseInt(e.target.value, 10) || 2)))}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink"
             />
           </div>
           <div>
-            <label htmlFor="shamir-shares-input" className="block text-[11px] text-stone-300 mb-1">
+            <label htmlFor="shamir-shares-input" className="block text-[11px] text-archive-secondary mb-1">
               Total Shares n
             </label>
             <input
@@ -203,14 +203,14 @@ export function ShamirView() {
               max={10}
               value={numShares}
               onChange={(e) => setNumShares(Math.max(2, Math.min(10, parseInt(e.target.value, 10) || 2)))}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink"
             />
           </div>
         </div>
 
         {mode === 'integer' && (
           <div>
-            <label htmlFor="shamir-prime-input" className="block text-[11px] text-stone-300 mb-1">
+            <label htmlFor="shamir-prime-input" className="block text-[11px] text-archive-secondary mb-1">
               Prime Modulus p (optional)
             </label>
             <input
@@ -219,7 +219,7 @@ export function ShamirView() {
               type="text"
               value={primeInput}
               onChange={(e) => setPrimeInput(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink"
             />
           </div>
         )}
@@ -229,7 +229,7 @@ export function ShamirView() {
           data-testid="shamir-split-btn"
           onClick={handleSplit}
           disabled={loading}
-          className="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center justify-center gap-1.5 disabled:opacity-50"
+          className="w-full py-2 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold flex items-center justify-center gap-1.5 disabled:opacity-50"
         >
           <KeyRound className="w-3.5 h-3.5" /> Split Secret into Shares
         </button>
@@ -237,14 +237,14 @@ export function ShamirView() {
 
       {/* Generated Polynomial & Share Selection */}
       {shares.length > 0 && (
-        <div className="p-3 rounded-xl bg-[#111520] border border-stone-800 space-y-2.5">
+        <div className="p-3 rounded-xl bg-archive-paper border border-archive-rule space-y-2.5">
           {coefficients.length > 0 && (
             <div className="text-[11px] font-mono text-violet-300 break-all">
               f(x) = {coefficients.map((c, idx) => (idx === 0 ? c : `${c}x^${idx}`)).join(' + ')} (mod {activePrime})
             </div>
           )}
 
-          <div className="flex items-center justify-between text-[11px] text-stone-300">
+          <div className="flex items-center justify-between text-[11px] text-archive-secondary">
             <span>Select shares ({selectedX.length}/{threshold} needed):</span>
           </div>
 
@@ -257,7 +257,7 @@ export function ShamirView() {
                   className={`flex items-center justify-between gap-2 p-2 rounded-lg border cursor-pointer font-mono text-[11px] ${
                     checked
                       ? 'bg-violet-950/40 border-violet-500/50 text-violet-100'
-                      : 'bg-[#090b10] border-stone-800 text-stone-400'
+                      : 'bg-archive-paper border-archive-rule text-archive-muted'
                   }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
@@ -266,12 +266,12 @@ export function ShamirView() {
                       checked={checked}
                       onChange={() => toggleShare(share.x)}
                       data-testid={`shamir-share-check-${share.x}`}
-                      className="accent-amber-500"
+                      className="accent-archive-prussian"
                     />
-                    <span className="text-amber-300 shrink-0">({share.x},</span>
+                    <span className="text-archive-prussian shrink-0">({share.x},</span>
                     <span className="truncate">{share.y})</span>
                   </span>
-                  {checked && <Check className="w-3 h-3 text-emerald-400 shrink-0" />}
+                  {checked && <Check className="w-3 h-3 text-archive-verdigris shrink-0" />}
                 </label>
               );
             })}
@@ -282,7 +282,7 @@ export function ShamirView() {
             data-testid="shamir-reconstruct-btn"
             onClick={handleReconstruct}
             disabled={loading || selectedX.length < 2}
-            className="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center justify-center gap-1.5 disabled:opacity-50"
+            className="w-full py-2 rounded-lg bg-archive-verdigris hover:opacity-90 text-white font-bold flex items-center justify-center gap-1.5 disabled:opacity-50"
           >
             <ShieldCheck className="w-3.5 h-3.5" /> Reconstruct f(0) ({selectedX.length} shares)
           </button>
@@ -295,8 +295,8 @@ export function ShamirView() {
           data-testid="shamir-reconstruct-result"
           className={`p-3 rounded-xl border space-y-2 ${
             belowThreshold
-              ? 'bg-amber-950/30 border-amber-500/40 text-amber-200'
-              : 'bg-emerald-950/30 border-emerald-500/40 text-emerald-200'
+              ? 'bg-archive-prussian-tint border-archive-prussian/35 text-archive-prussian'
+              : 'bg-archive-verdigris-tint border-archive-verdigris/40 text-archive-verdigris'
           }`}
         >
           <div className="flex items-center justify-between font-semibold">
@@ -306,10 +306,10 @@ export function ShamirView() {
                 : `Secret Reconstructed (${sharesUsed} ≥ ${threshold})`}
             </span>
           </div>
-          <div className="font-mono text-sm text-stone-100 break-all">{reconstructed}</div>
+          <div className="font-mono text-sm text-archive-ink break-all">{reconstructed}</div>
           {lagrangeBasis.length > 0 && (
-            <div className="pt-1 border-t border-stone-800/80 space-y-1 text-[10px] font-mono text-stone-300">
-              <div className="flex items-center gap-1 text-amber-300 font-sans font-semibold">
+            <div className="pt-1 border-t border-archive-rule space-y-1 text-[10px] font-mono text-archive-secondary">
+              <div className="flex items-center gap-1 text-archive-prussian font-sans font-semibold">
                 <Layers className="w-3 h-3" /> Lagrange Basis Terms
               </div>
               {lagrangeBasis.map((b) => (
@@ -325,9 +325,9 @@ export function ShamirView() {
       {errorMsg && (
         <div
           role="alert"
-          className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200 flex items-center gap-2"
+          className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion flex items-center gap-2"
         >
-          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+          <AlertTriangle className="w-3.5 h-3.5 text-archive-vermilion shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}

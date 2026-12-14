@@ -38,12 +38,12 @@ export function AlKindiFrequencyLab() {
 
   return (
     <div className="space-y-4">
-      <p className="p-3.5 rounded-xl bg-[#111520] border border-amber-500/25 text-xs text-stone-200 font-sans leading-relaxed">
+      <p className="p-3.5 rounded-xl bg-archive-paper border border-archive-prussian/35 text-xs text-archive-ink font-sans leading-relaxed">
         Al-Kindi proved that monoalphabetic substitution preserves underlying language letter distributions. Inspect the dominant character peaks below and test shift offsets.
       </p>
 
       <div>
-        <label htmlFor="kindi-ciphertext-input" className="text-xs font-sans font-semibold text-stone-300 block mb-1.5">
+        <label htmlFor="kindi-ciphertext-input" className="text-xs font-sans font-semibold text-archive-secondary block mb-1.5">
           Ciphertext Sample
         </label>
         <textarea
@@ -51,33 +51,33 @@ export function AlKindiFrequencyLab() {
           value={kindiCiphertext}
           onChange={(e) => setKindiCiphertext(e.target.value)}
           rows={2}
-          className="w-full px-3 py-2 rounded-xl bg-[#111520] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 transition-colors"
+          className="w-full px-3 py-2 rounded-xl bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian transition-colors"
           placeholder="Enter ciphertext to analyze..."
         />
       </div>
 
       {/* Frequency Bars of Top Letters */}
-      <div className="space-y-2.5 p-3.5 rounded-xl bg-[#111520] border border-stone-800">
+      <div className="space-y-2.5 p-3.5 rounded-xl bg-archive-paper border border-archive-rule">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-sans font-semibold text-amber-300 flex items-center gap-1.5">
+          <span className="font-sans font-semibold text-archive-prussian flex items-center gap-1.5">
             <BarChart3 className="w-3.5 h-3.5" /> Letter Frequency Histogram
           </span>
-          <span className="font-mono text-stone-300">{totalLetters} characters</span>
+          <span className="font-mono text-archive-secondary">{totalLetters} characters</span>
         </div>
 
         <div className="grid grid-cols-6 gap-2 pt-1">
           {topCipherLetters.slice(0, 6).map(([char, count]) => {
             const pct = totalLetters > 0 ? (count / totalLetters) * 100 : 0;
             return (
-              <div key={char} className="flex flex-col items-center bg-[#090b10] p-2 rounded-lg border border-stone-800">
-                <span className="text-sm font-bold text-amber-300 font-mono">{char}</span>
-                <div className="w-full bg-stone-800 h-12 rounded flex items-end my-1 overflow-hidden">
+              <div key={char} className="flex flex-col items-center bg-archive-paper p-2 rounded-lg border border-archive-rule">
+                <span className="text-sm font-bold text-archive-prussian font-mono">{char}</span>
+                <div className="w-full bg-archive-surface h-12 rounded flex items-end my-1 overflow-hidden">
                   <div
-                    className="w-full bg-amber-500 rounded-b transition-all duration-300"
+                    className="w-full bg-archive-prussian rounded-b transition-all duration-300"
                     style={{ height: `${Math.min(pct * 3.5, 100)}%` }}
                   />
                 </div>
-                <span className="text-[11px] font-mono text-stone-300">{pct.toFixed(0)}%</span>
+                <span className="text-[11px] font-mono text-archive-secondary">{pct.toFixed(0)}%</span>
               </div>
             );
           })}
@@ -85,15 +85,15 @@ export function AlKindiFrequencyLab() {
       </div>
 
       {/* Decipher Shift Tester */}
-      <div className="p-3.5 rounded-xl bg-[#111520] border border-stone-800 space-y-3">
+      <div className="p-3.5 rounded-xl bg-archive-paper border border-archive-rule space-y-3">
         <div className="flex items-center justify-between">
-          <label htmlFor="kindi-shift-input" className="text-xs font-sans font-semibold text-stone-200">
-            Test Caesar Shift Key: <span className="font-mono text-amber-300">{kindiShiftGuess}</span>
+          <label htmlFor="kindi-shift-input" className="text-xs font-sans font-semibold text-archive-ink">
+            Test Caesar Shift Key: <span className="font-mono text-archive-prussian">{kindiShiftGuess}</span>
           </label>
           <button
             onClick={() => setKindiShiftGuess(3)}
             aria-label="Set Caesar shift key to default value of 3"
-            className="text-xs font-sans text-amber-300 hover:text-amber-200 underline rounded px-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors"
+            className="text-xs font-sans text-archive-prussian hover:text-archive-prussian underline rounded px-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none transition-colors"
           >
             Set Shift = 3 (Caesar)
           </button>
@@ -106,14 +106,14 @@ export function AlKindiFrequencyLab() {
           aria-label="Test Caesar shift key"
           value={kindiShiftGuess}
           onChange={(e) => setKindiShiftGuess(Number(e.target.value))}
-          className="w-full accent-amber-500 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded"
+          className="w-full accent-archive-prussian focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none rounded"
         />
 
-        <div className="p-3 rounded-lg bg-[#090b10] border border-stone-800">
-          <span className="text-[11px] font-sans font-semibold text-amber-300 block mb-1">
+        <div className="p-3 rounded-lg bg-archive-paper border border-archive-rule">
+          <span className="text-[11px] font-sans font-semibold text-archive-prussian block mb-1">
             Statistical Decrypt Preview:
           </span>
-          <p className="text-xs font-mono text-stone-200 break-words">{kindiDecryptedPreview}</p>
+          <p className="text-xs font-mono text-archive-ink break-words">{kindiDecryptedPreview}</p>
         </div>
       </div>
     </div>

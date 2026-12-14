@@ -76,36 +76,36 @@ export function AesGcmView() {
 
   return (
     <div className="space-y-3 text-xs" data-testid="aes-gcm-view">
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2">
         <div>
-          <label htmlFor="gcm-pt" className="block text-[11px] text-stone-200 mb-1">Plaintext</label>
+          <label htmlFor="gcm-pt" className="block text-[11px] text-archive-ink mb-1">Plaintext</label>
           <input
             id="gcm-pt"
             data-testid="aes-gcm-plaintext"
             type="text"
             value={plaintext}
             onChange={(e) => setPlaintext(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-amber-300"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-prussian"
           />
         </div>
         <div>
-          <label htmlFor="gcm-key" className="block text-[11px] text-stone-300 mb-1">256-bit Key (32 chars)</label>
+          <label htmlFor="gcm-key" className="block text-[11px] text-archive-secondary mb-1">256-bit Key (32 chars)</label>
           <input
             id="gcm-key"
             type="text"
             value={key}
             onChange={(e) => setKey(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink"
           />
         </div>
         <div>
-          <label htmlFor="gcm-aad" className="block text-[11px] text-stone-300 mb-1">Associated Data (AAD)</label>
+          <label htmlFor="gcm-aad" className="block text-[11px] text-archive-secondary mb-1">Associated Data (AAD)</label>
           <input
             id="gcm-aad"
             type="text"
             value={aad}
             onChange={(e) => setAad(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-cyan-300"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-prussian"
           />
         </div>
         <button
@@ -113,20 +113,20 @@ export function AesGcmView() {
           data-testid="aes-gcm-encrypt-btn"
           onClick={handleEncrypt}
           disabled={loading}
-          className="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold"
+          className="w-full py-2 rounded-lg bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold"
         >
           Encrypt &amp; Generate GHASH Tag
         </button>
       </div>
 
       {ciphertextHex && (
-        <div className="p-3 rounded-xl bg-[#111520] border border-stone-800 space-y-2">
-          <div className="font-mono text-[10px] text-stone-300 break-all">
-            <div>Ciphertext: <span className="text-amber-300">{ciphertextHex}</span></div>
-            <div>Tag: <span className="text-cyan-300">{tagHex}</span></div>
+        <div className="p-3 rounded-xl bg-archive-paper border border-archive-rule space-y-2">
+          <div className="font-mono text-[10px] text-archive-secondary break-all">
+            <div>Ciphertext: <span className="text-archive-prussian">{ciphertextHex}</span></div>
+            <div>Tag: <span className="text-archive-prussian">{tagHex}</span></div>
           </div>
           <div>
-            <label htmlFor="gcm-verify-aad" className="block text-[11px] text-stone-300 mb-1">
+            <label htmlFor="gcm-verify-aad" className="block text-[11px] text-archive-secondary mb-1">
               Verify with AAD (edit to test tamper detection):
             </label>
             <input
@@ -135,7 +135,7 @@ export function AesGcmView() {
               type="text"
               value={verifyAad}
               onChange={(e) => setVerifyAad(e.target.value)}
-              className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-100"
+              className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink"
             />
           </div>
           <button
@@ -155,8 +155,8 @@ export function AesGcmView() {
           data-testid="aes-gcm-result"
           className={`p-3 rounded-xl border space-y-1 ${
             verifyResult.valid
-              ? 'bg-emerald-950/30 border-emerald-500/40 text-emerald-200'
-              : 'bg-rose-950/40 border-rose-500/40 text-rose-200'
+              ? 'bg-archive-verdigris-tint border-archive-verdigris/40 text-archive-verdigris'
+              : 'bg-archive-vermilion-tint border-archive-vermilion/40 text-archive-vermilion'
           }`}
         >
           <div className="flex items-center gap-1.5 font-semibold">
@@ -170,8 +170,8 @@ export function AesGcmView() {
       )}
 
       {errorMsg && (
-        <div role="alert" className="p-2.5 rounded-lg bg-rose-950/40 border border-rose-500/30 text-rose-200 flex items-center gap-2">
-          <AlertTriangle className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+        <div role="alert" className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion flex items-center gap-2">
+          <AlertTriangle className="w-3.5 h-3.5 text-archive-vermilion shrink-0" />
           <span>{errorMsg}</span>
         </div>
       )}

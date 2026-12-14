@@ -113,23 +113,23 @@ export function ZkpSchnorrView() {
   return (
     <div className="space-y-3 text-xs" data-testid="zkp-schnorr-view">
       {/* Prover Secret Setup */}
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2">
         <div className="flex items-center justify-between">
-          <span className="font-display font-semibold text-amber-300">
+          <span className="font-display font-semibold text-archive-prussian">
             Prover Secret (p={p}, q={q}, g={g})
           </span>
           <button
             type="button"
             onClick={() => setHideSecret(!hideSecret)}
             aria-label={hideSecret ? 'Reveal Prover secret x' : 'Hide Prover secret x'}
-            className="text-[11px] text-stone-300 hover:text-amber-300 flex items-center gap-1 rounded px-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="text-[11px] text-archive-secondary hover:text-archive-prussian flex items-center gap-1 rounded px-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           >
             {hideSecret ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
             {hideSecret ? 'Show x' : 'Hide x'}
           </button>
         </div>
         <div>
-          <label htmlFor="zkp-secret-x" className="block text-[11px] text-stone-300 mb-1">
+          <label htmlFor="zkp-secret-x" className="block text-[11px] text-archive-secondary mb-1">
             Secret Witness x (never sent to Verifier):
           </label>
           <input
@@ -140,7 +140,7 @@ export function ZkpSchnorrView() {
             data-testid="zkp-secret-x"
             value={secretX}
             onChange={(e) => setSecretX(Math.max(1, Math.min(q - 1, parseInt(e.target.value, 10) || 1)))}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-amber-300 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-prussian focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
       </div>
@@ -148,22 +148,22 @@ export function ZkpSchnorrView() {
       {/* Interactive 3-Move Protocol */}
       <div className="space-y-2">
         {/* Step 1: Commit */}
-        <div className="p-2.5 rounded-lg bg-[#111520] border border-stone-800 space-y-1.5">
+        <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-stone-200">1. Prover Commits (t = gʳ mod p)</span>
+            <span className="font-semibold text-archive-ink">1. Prover Commits (t = gʳ mod p)</span>
             <button
               type="button"
               data-testid="zkp-commit-btn"
               onClick={handleCommit}
               disabled={loading}
               aria-label="Prover generate commitment t"
-              className="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-[11px] disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="px-2.5 py-1 rounded bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold text-[11px] disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             >
               Commit
             </button>
           </div>
           {tVal !== null && (
-            <div className="font-mono text-[11px] text-amber-300 flex gap-3" data-testid="zkp-commit-output">
+            <div className="font-mono text-[11px] text-archive-prussian flex gap-3" data-testid="zkp-commit-output">
               <span>y = {yVal}</span>
               <span>t = {tVal}</span>
             </div>
@@ -171,8 +171,8 @@ export function ZkpSchnorrView() {
         </div>
 
         {/* Step 2: Verifier Challenge */}
-        <div className="p-2.5 rounded-lg bg-[#111520] border border-stone-800 space-y-1.5">
-          <label htmlFor="zkp-challenge-c" className="block font-semibold text-stone-200">
+        <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1.5">
+          <label htmlFor="zkp-challenge-c" className="block font-semibold text-archive-ink">
             2. Verifier Challenge (c)
           </label>
           <div className="flex items-center gap-1.5">
@@ -181,8 +181,8 @@ export function ZkpSchnorrView() {
               data-testid="zkp-challenge-0"
               onClick={() => setChallengeC(0)}
               aria-label="Set challenge c to 0"
-              className={`px-2.5 py-1 rounded border text-[11px] font-mono focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                challengeC === 0 ? 'bg-amber-500 text-stone-950 border-amber-400 font-bold' : 'bg-[#090b10] border-stone-800 text-stone-300'
+              className={`px-2.5 py-1 rounded border text-[11px] font-mono focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                challengeC === 0 ? 'bg-archive-prussian text-archive-raised border-archive-prussian/35 font-bold' : 'bg-archive-paper border-archive-rule text-archive-secondary'
               }`}
             >
               c=0
@@ -192,8 +192,8 @@ export function ZkpSchnorrView() {
               data-testid="zkp-challenge-1"
               onClick={() => setChallengeC(1)}
               aria-label="Set challenge c to 1"
-              className={`px-2.5 py-1 rounded border text-[11px] font-mono focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                challengeC === 1 ? 'bg-amber-500 text-stone-950 border-amber-400 font-bold' : 'bg-[#090b10] border-stone-800 text-stone-300'
+              className={`px-2.5 py-1 rounded border text-[11px] font-mono focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                challengeC === 1 ? 'bg-archive-prussian text-archive-raised border-archive-prussian/35 font-bold' : 'bg-archive-paper border-archive-rule text-archive-secondary'
               }`}
             >
               c=1
@@ -203,7 +203,7 @@ export function ZkpSchnorrView() {
               data-testid="zkp-challenge-random"
               onClick={() => setChallengeC(Math.floor(Math.random() * q))}
               aria-label="Pick random challenge c"
-              className="px-2 py-1 rounded bg-[#090b10] border border-stone-800 text-emerald-300 hover:text-emerald-200 text-[11px] flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="px-2 py-1 rounded bg-archive-paper border border-archive-rule text-archive-verdigris hover:text-archive-verdigris text-[11px] flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             >
               <Dice5 className="w-3 h-3" /> Random
             </button>
@@ -215,28 +215,28 @@ export function ZkpSchnorrView() {
               data-testid="zkp-challenge-input"
               value={challengeC}
               onChange={(e) => setChallengeC(Math.max(0, Math.min(q - 1, parseInt(e.target.value, 10) || 0)))}
-              className="w-16 px-2 py-1 rounded bg-[#090b10] border border-stone-800 font-mono text-stone-200 text-center focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="w-16 px-2 py-1 rounded bg-archive-paper border border-archive-rule font-mono text-archive-ink text-center focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             />
           </div>
         </div>
 
         {/* Step 3: Prover Responds */}
-        <div className="p-2.5 rounded-lg bg-[#111520] border border-stone-800 space-y-1.5">
+        <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-semibold text-stone-200">3. Prover Responds (s = r + c·x mod q)</span>
+            <span className="font-semibold text-archive-ink">3. Prover Responds (s = r + c·x mod q)</span>
             <button
               type="button"
               data-testid="zkp-respond-btn"
               onClick={handleRespond}
               disabled={loading || tVal === null}
               aria-label="Prover compute response s"
-              className="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-[11px] disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="px-2.5 py-1 rounded bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold text-[11px] disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             >
               Respond
             </button>
           </div>
           {sVal !== null && (
-            <div className="font-mono text-[11px] text-emerald-300" data-testid="zkp-respond-output">
+            <div className="font-mono text-[11px] text-archive-verdigris" data-testid="zkp-respond-output">
               s = {sVal}
             </div>
           )}
@@ -250,7 +250,7 @@ export function ZkpSchnorrView() {
             onClick={handleVerify}
             disabled={loading || sVal === null}
             aria-label="Verifier check Schnorr proof"
-            className="flex-1 py-2 rounded-xl bg-[#221f1c] hover:bg-[#2c2824] border border-amber-500/40 text-amber-300 font-bold flex items-center justify-center gap-1.5 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="flex-1 py-2 rounded-xl bg-archive-surface hover:bg-[#2c2824] border border-archive-prussian/35 text-archive-prussian font-bold flex items-center justify-center gap-1.5 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           >
             <ShieldCheck className="w-3.5 h-3.5" /> Verify Proof
           </button>
@@ -260,16 +260,16 @@ export function ZkpSchnorrView() {
             onClick={handleFullRound}
             disabled={loading}
             aria-label="Run full Schnorr ZKP round"
-            className="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center justify-center gap-1 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="px-3 py-2 rounded-xl bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold flex items-center justify-center gap-1 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           >
-            <Play className="w-3.5 h-3.5 fill-stone-950" /> Full Round
+            <Play className="w-3.5 h-3.5 fill-archive-raised" /> Full Round
           </button>
         </div>
       </div>
 
       {errorMsg && (
-        <div role="alert" aria-live="assertive" className="p-2.5 rounded-lg bg-rose-950/80 border border-rose-500/50 text-rose-200 flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+        <div role="alert" aria-live="assertive" className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion flex items-start gap-2">
+          <AlertTriangle className="w-4 h-4 text-archive-vermilion shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -280,8 +280,8 @@ export function ZkpSchnorrView() {
           aria-live="polite"
           className={`p-2.5 rounded-lg border space-y-1 ${
             verifyInfo.valid
-              ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300'
-              : 'bg-rose-950/70 border-rose-500/50 text-rose-200'
+              ? 'bg-archive-verdigris-tint border-archive-verdigris/40 text-archive-verdigris'
+              : 'bg-archive-vermilion-tint border-archive-vermilion/40 text-archive-vermilion'
           }`}
         >
           <div className="font-sans font-bold">

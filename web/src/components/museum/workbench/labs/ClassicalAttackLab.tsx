@@ -174,7 +174,7 @@ export function ClassicalAttackLab({
   return (
     <div className="space-y-3 text-xs" data-testid={`attack-lab-${exhibitId}`}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-display font-semibold text-amber-300 flex items-center gap-1.5">
+        <span className="font-display font-semibold text-archive-prussian flex items-center gap-1.5">
           <Swords className="w-3.5 h-3.5" />
           {exhibitId === 'caesar' && 'Caesar Chi-Squared Exhaustive Attack'}
           {exhibitId === 'affine' && 'Affine Brute-Force & Known-Plaintext'}
@@ -184,7 +184,7 @@ export function ClassicalAttackLab({
         <button
           type="button"
           onClick={() => setCiphertext(SAMPLE_CIPHERTEXTS[exhibitId])}
-          className="text-[11px] text-amber-300 hover:text-amber-200 underline rounded px-1 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+          className="text-[11px] text-archive-prussian hover:text-archive-prussian underline rounded px-1 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
         >
           Load Sample
         </button>
@@ -193,7 +193,7 @@ export function ClassicalAttackLab({
       <div>
         <label
           htmlFor={`attack-ciphertext-${exhibitId}`}
-          className="block text-[11px] font-semibold text-stone-300 mb-1"
+          className="block text-[11px] font-semibold text-archive-secondary mb-1"
         >
           Target Ciphertext
         </label>
@@ -203,7 +203,7 @@ export function ClassicalAttackLab({
           rows={2}
           value={ciphertext}
           onChange={(e) => setCiphertext(e.target.value)}
-          className="w-full px-2.5 py-2 rounded-lg bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+          className="w-full px-2.5 py-2 rounded-lg bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
         />
       </div>
 
@@ -212,7 +212,7 @@ export function ClassicalAttackLab({
           <div
             role="group"
             aria-label="Affine attack mode"
-            className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#090b10] border border-stone-800"
+            className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-archive-paper border border-archive-rule"
           >
             <button
               type="button"
@@ -220,8 +220,8 @@ export function ClassicalAttackLab({
               aria-pressed={affineMode === 'bruteforce'}
               className={`py-1 rounded text-[11px] font-semibold transition-colors ${
                 affineMode === 'bruteforce'
-                  ? 'bg-amber-500 text-stone-950'
-                  : 'text-stone-300 hover:text-stone-100'
+                  ? 'bg-archive-prussian text-archive-raised'
+                  : 'text-archive-secondary hover:text-archive-ink'
               }`}
             >
               Brute-Force (312 Keys)
@@ -232,8 +232,8 @@ export function ClassicalAttackLab({
               aria-pressed={affineMode === 'known_plaintext'}
               className={`py-1 rounded text-[11px] font-semibold transition-colors ${
                 affineMode === 'known_plaintext'
-                  ? 'bg-amber-500 text-stone-950'
-                  : 'text-stone-300 hover:text-stone-100'
+                  ? 'bg-archive-prussian text-archive-raised'
+                  : 'text-archive-secondary hover:text-archive-ink'
               }`}
             >
               Known-Plaintext Pair
@@ -245,7 +245,7 @@ export function ClassicalAttackLab({
               <div>
                 <label
                   htmlFor="affine-pt-pair"
-                  className="block text-[11px] text-stone-300 mb-1"
+                  className="block text-[11px] text-archive-secondary mb-1"
                 >
                   Known Plaintext
                 </label>
@@ -254,13 +254,13 @@ export function ClassicalAttackLab({
                   type="text"
                   value={plaintextPair}
                   onChange={(e) => setPlaintextPair(e.target.value)}
-                  className="w-full px-2 py-1.5 rounded bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                  className="w-full px-2 py-1.5 rounded bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 />
               </div>
               <div>
                 <label
                   htmlFor="affine-ct-pair"
-                  className="block text-[11px] text-stone-300 mb-1"
+                  className="block text-[11px] text-archive-secondary mb-1"
                 >
                   Matching Ciphertext
                 </label>
@@ -269,7 +269,7 @@ export function ClassicalAttackLab({
                   type="text"
                   value={ciphertextPair}
                   onChange={(e) => setCiphertextPair(e.target.value)}
-                  className="w-full px-2 py-1.5 rounded bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                  className="w-full px-2 py-1.5 rounded bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 />
               </div>
             </div>
@@ -281,7 +281,7 @@ export function ClassicalAttackLab({
         <div>
           <label
             htmlFor="vigenere-keylen-override"
-            className="block text-[11px] text-stone-300 mb-1"
+            className="block text-[11px] text-archive-secondary mb-1"
           >
             Key Length Override (leave blank for auto IoC/Kasiski)
           </label>
@@ -293,7 +293,7 @@ export function ClassicalAttackLab({
             placeholder="Auto"
             value={vigenereKeyLen}
             onChange={(e) => setVigenereKeyLen(e.target.value)}
-            className="w-full px-2.5 py-1.5 rounded bg-[#1a1714] border border-stone-800 text-stone-100 font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+            className="w-full px-2.5 py-1.5 rounded bg-archive-paper border border-archive-rule text-archive-ink font-mono text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
           />
         </div>
       )}
@@ -304,9 +304,9 @@ export function ClassicalAttackLab({
         onClick={handleRunAttack}
         disabled={loading}
         aria-busy={loading}
-        className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+        className="w-full py-2 rounded-xl bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold text-xs flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
       >
-        {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-stone-950" />}
+        {loading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-archive-raised" />}
         <span>Run Cryptanalysis Attack</span>
       </button>
 
@@ -314,9 +314,9 @@ export function ClassicalAttackLab({
         <div
           role="alert"
           aria-live="assertive"
-          className="p-2.5 rounded-lg bg-rose-950/80 border border-rose-500/50 text-rose-200 text-xs flex items-start gap-2"
+          className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion text-xs flex items-start gap-2"
         >
-          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-4 h-4 text-archive-vermilion shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -324,36 +324,36 @@ export function ClassicalAttackLab({
       {/* Caesar Results */}
       {exhibitId === 'caesar' && caesarRes && (
         <div className="space-y-2" data-testid="caesar-attack-results">
-          <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/40 space-y-1">
+          <div className="p-2.5 rounded-lg bg-archive-verdigris-tint border border-archive-verdigris/40 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-emerald-300 flex items-center gap-1">
+              <span className="text-[11px] font-semibold text-archive-verdigris flex items-center gap-1">
                 <Sparkles className="w-3 h-3" /> Best Match: Shift {caesarRes.best.shift}
               </span>
-              <span className="text-[10px] font-mono text-stone-400">
+              <span className="text-[10px] font-mono text-archive-muted">
                 χ² = {caesarRes.best.chi_squared.toFixed(2)}
               </span>
             </div>
-            <p className="font-mono text-xs text-stone-100 break-all">{caesarRes.best.plaintext}</p>
+            <p className="font-mono text-xs text-archive-ink break-all">{caesarRes.best.plaintext}</p>
             {onApplyShift && (
               <button
                 type="button"
                 onClick={() => onApplyShift(caesarRes.best.shift)}
-                className="text-[11px] text-amber-300 hover:text-amber-200 underline"
+                className="text-[11px] text-archive-prussian hover:text-archive-prussian underline"
               >
                 Apply Shift {caesarRes.best.shift} in Workbench
               </button>
             )}
           </div>
 
-          <div className="max-h-48 overflow-y-auto rounded-lg border border-stone-800 bg-[#090b10] divide-y divide-stone-800/70">
+          <div className="max-h-48 overflow-y-auto rounded-lg border border-archive-rule bg-archive-paper divide-y divide-stone-800/70">
             {caesarRes.candidates.map((cand) => (
               <div
                 key={cand.shift}
                 className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]"
               >
-                <span className="font-mono text-amber-300 shrink-0">+{cand.shift}</span>
-                <span className="font-mono text-stone-200 truncate flex-1">{cand.plaintext}</span>
-                <span className="font-mono text-stone-400 shrink-0">
+                <span className="font-mono text-archive-prussian shrink-0">+{cand.shift}</span>
+                <span className="font-mono text-archive-ink truncate flex-1">{cand.plaintext}</span>
+                <span className="font-mono text-archive-muted shrink-0">
                   χ² {cand.chi_squared.toFixed(1)}
                 </span>
               </div>
@@ -365,41 +365,41 @@ export function ClassicalAttackLab({
       {/* Affine Brute-Force Results */}
       {exhibitId === 'affine' && affineBruteRes && (
         <div className="space-y-2" data-testid="affine-bruteforce-results">
-          <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/40 space-y-1">
+          <div className="p-2.5 rounded-lg bg-archive-verdigris-tint border border-archive-verdigris/40 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-emerald-300">
+              <span className="text-[11px] font-semibold text-archive-verdigris">
                 Best Key (a={affineBruteRes.best.a}, b={affineBruteRes.best.b})
               </span>
-              <span className="text-[10px] font-mono text-stone-400">
+              <span className="text-[10px] font-mono text-archive-muted">
                 {affineBruteRes.total_keys} keys tested
               </span>
             </div>
-            <p className="font-mono text-xs text-stone-100 break-all">
+            <p className="font-mono text-xs text-archive-ink break-all">
               {affineBruteRes.best.plaintext}
             </p>
             {onApplyAffine && (
               <button
                 type="button"
                 onClick={() => onApplyAffine(affineBruteRes.best.a, affineBruteRes.best.b)}
-                className="text-[11px] text-amber-300 hover:text-amber-200 underline"
+                className="text-[11px] text-archive-prussian hover:text-archive-prussian underline"
               >
                 Apply Key in Workbench
               </button>
             )}
           </div>
 
-          <div className="max-h-44 overflow-y-auto rounded-lg border border-stone-800 bg-[#090b10] divide-y divide-stone-800/70">
+          <div className="max-h-44 overflow-y-auto rounded-lg border border-archive-rule bg-archive-paper divide-y divide-stone-800/70">
             {affineBruteRes.candidates.map((c, i) => (
               <div
                 key={`${c.a}-${c.b}-${i}`}
                 className="px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px]"
               >
-                <span className="font-mono text-amber-300 shrink-0">
+                <span className="font-mono text-archive-prussian shrink-0">
                   ({c.a},{c.b})
                 </span>
-                <span className="font-mono text-stone-200 truncate flex-1">{c.plaintext}</span>
+                <span className="font-mono text-archive-ink truncate flex-1">{c.plaintext}</span>
                 {typeof c.chi_squared === 'number' && (
-                  <span className="font-mono text-stone-400 shrink-0">
+                  <span className="font-mono text-archive-muted shrink-0">
                     χ² {c.chi_squared.toFixed(1)}
                   </span>
                 )}
@@ -412,25 +412,25 @@ export function ClassicalAttackLab({
       {/* Affine Known-Plaintext Results */}
       {exhibitId === 'affine' && affineKnownRes && (
         <div
-          className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/40 space-y-1.5"
+          className="p-2.5 rounded-lg bg-archive-verdigris-tint border border-archive-verdigris/40 space-y-1.5"
           data-testid="affine-known-results"
         >
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-emerald-300 flex items-center gap-1">
+            <span className="text-[11px] font-semibold text-archive-verdigris flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> Solved Key: a={affineKnownRes.a}, b={affineKnownRes.b}
             </span>
-            <span className="text-[10px] font-mono text-stone-400">
+            <span className="text-[10px] font-mono text-archive-muted">
               {affineKnownRes.unique ? 'Unique' : `${affineKnownRes.candidates.length} candidates`}
             </span>
           </div>
           {affineKnownRes.plaintext && (
-            <p className="font-mono text-xs text-stone-100 break-all">{affineKnownRes.plaintext}</p>
+            <p className="font-mono text-xs text-archive-ink break-all">{affineKnownRes.plaintext}</p>
           )}
           {onApplyAffine && (
             <button
               type="button"
               onClick={() => onApplyAffine(affineKnownRes.a, affineKnownRes.b)}
-              className="text-[11px] text-amber-300 hover:text-amber-200 underline"
+              className="text-[11px] text-archive-prussian hover:text-archive-prussian underline"
             >
               Apply Key in Workbench
             </button>
@@ -441,22 +441,22 @@ export function ClassicalAttackLab({
       {/* Vigenere Results */}
       {exhibitId === 'vigenere' && vigenereRes && (
         <div className="space-y-2.5" data-testid="vigenere-attack-results">
-          <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/40 space-y-1">
+          <div className="p-2.5 rounded-lg bg-archive-verdigris-tint border border-archive-verdigris/40 space-y-1">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-semibold text-emerald-300">
-                Recovered Key: <span className="font-mono text-amber-300">{vigenereRes.key}</span> (len{' '}
+              <span className="text-[11px] font-semibold text-archive-verdigris">
+                Recovered Key: <span className="font-mono text-archive-prussian">{vigenereRes.key}</span> (len{' '}
                 {vigenereRes.key_length})
               </span>
-              <span className="text-[10px] font-mono text-stone-400">
+              <span className="text-[10px] font-mono text-archive-muted">
                 χ² = {vigenereRes.chi_squared.toFixed(1)}
               </span>
             </div>
-            <p className="font-mono text-xs text-stone-100 break-all">{vigenereRes.plaintext}</p>
+            <p className="font-mono text-xs text-archive-ink break-all">{vigenereRes.plaintext}</p>
             {onApplyKey && (
               <button
                 type="button"
                 onClick={() => onApplyKey(vigenereRes.key)}
-                className="text-[11px] text-amber-300 hover:text-amber-200 underline"
+                className="text-[11px] text-archive-prussian hover:text-archive-prussian underline"
               >
                 Apply Key in Workbench
               </button>
@@ -464,23 +464,23 @@ export function ClassicalAttackLab({
           </div>
 
           {/* IoC per Key Length */}
-          <div className="p-2.5 rounded-lg bg-[#090b10] border border-stone-800 space-y-1.5">
-            <span className="text-[11px] font-semibold text-stone-300 block">
+          <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1.5">
+            <span className="text-[11px] font-semibold text-archive-secondary block">
               Index of Coincidence by Key Length (English ≈ 0.0667)
             </span>
             <div className="space-y-1">
               {vigenereRes.ioc_candidates.slice(0, 8).map((row) => (
                 <div key={row.key_length} className="flex items-center gap-2 text-[11px]">
-                  <span className="font-mono text-stone-400 w-7">L={row.key_length}</span>
-                  <div className="flex-1 h-2 bg-stone-900 rounded overflow-hidden">
+                  <span className="font-mono text-archive-muted w-7">L={row.key_length}</span>
+                  <div className="flex-1 h-2 bg-archive-paper rounded overflow-hidden">
                     <div
                       className={`h-full rounded ${
-                        row.key_length === vigenereRes.key_length ? 'bg-emerald-400' : 'bg-amber-500'
+                        row.key_length === vigenereRes.key_length ? 'bg-emerald-400' : 'bg-archive-prussian'
                       }`}
                       style={{ width: `${Math.min((row.ioc / 0.08) * 100, 100)}%` }}
                     />
                   </div>
-                  <span className="font-mono text-stone-200 w-12 text-right">
+                  <span className="font-mono text-archive-ink w-12 text-right">
                     {row.ioc.toFixed(4)}
                   </span>
                 </div>
@@ -489,12 +489,12 @@ export function ClassicalAttackLab({
           </div>
 
           {/* Kasiski Examination */}
-          <div className="p-2.5 rounded-lg bg-[#090b10] border border-stone-800 space-y-1.5">
-            <span className="text-[11px] font-semibold text-stone-300 block">
+          <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1.5">
+            <span className="text-[11px] font-semibold text-archive-secondary block">
               Kasiski Repeated N-Grams
             </span>
             {vigenereRes.kasiski.repeated_ngrams.length === 0 ? (
-              <p className="text-[11px] text-stone-400 italic">
+              <p className="text-[11px] text-archive-muted italic">
                 No repeated n-grams found; IoC used for key length estimation.
               </p>
             ) : (
@@ -504,11 +504,11 @@ export function ClassicalAttackLab({
                     key={ng.ngram}
                     className="py-1 flex items-center justify-between gap-2 text-[11px] font-mono"
                   >
-                    <span className="text-amber-300">{ng.ngram}</span>
-                    <span className="text-stone-400">
+                    <span className="text-archive-prussian">{ng.ngram}</span>
+                    <span className="text-archive-muted">
                       dist: [{ng.distances.join(', ')}]
                     </span>
-                    <span className="text-emerald-300">gcd={ng.gcd}</span>
+                    <span className="text-archive-verdigris">gcd={ng.gcd}</span>
                   </div>
                 ))}
               </div>
@@ -518,12 +518,12 @@ export function ClassicalAttackLab({
       )}
 
       {exhibitId === 'substitution' && subRes && (
-        <div className="p-2.5 rounded-lg bg-emerald-950/30 border border-emerald-500/40 space-y-1.5" data-testid="substitution-crack-results">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-emerald-300">
+        <div className="p-2.5 rounded-lg bg-archive-verdigris-tint border border-archive-verdigris/40 space-y-1.5" data-testid="substitution-crack-results">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-archive-verdigris">
             <span>Recovered Key: <span className="font-mono">{subRes.best_key}</span></span>
             <span className="font-mono">Score: {subRes.score}</span>
           </div>
-          <p className="font-mono text-xs text-stone-100 break-words">{subRes.plaintext}</p>
+          <p className="font-mono text-xs text-archive-ink break-words">{subRes.plaintext}</p>
         </div>
       )}
     </div>

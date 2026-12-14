@@ -67,20 +67,20 @@ export function PostQuantumKemView() {
   return (
     <div className="space-y-3 text-xs" data-testid="post-quantum-kem-view">
       {/* Parameters */}
-      <div className="p-3 rounded-xl bg-[#221f1c] border border-stone-800 space-y-2.5">
-        <div className="font-display font-semibold text-amber-300 flex items-center gap-1.5">
+      <div className="p-3 rounded-xl bg-archive-surface border border-archive-rule space-y-2.5">
+        <div className="font-display font-semibold text-archive-prussian flex items-center gap-1.5">
           <Cpu className="w-3.5 h-3.5" /> Lattice LWE / ML-KEM Parameters (q=3329, n=4)
         </div>
 
         <div className="grid grid-cols-2 gap-2">
           <div>
-            <span id="mlkem-bit-label" className="block text-[11px] text-stone-300 mb-1">
+            <span id="mlkem-bit-label" className="block text-[11px] text-archive-secondary mb-1">
               Encapsulated Bit:
             </span>
             <div
               role="group"
               aria-labelledby="mlkem-bit-label"
-              className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-[#090b10] border border-stone-800"
+              className="grid grid-cols-2 gap-1 p-0.5 rounded-lg bg-archive-paper border border-archive-rule"
             >
               {([0, 1] as const).map((bit) => (
                 <button
@@ -90,8 +90,8 @@ export function PostQuantumKemView() {
                   aria-pressed={messageBit === bit}
                   aria-label={`Set message bit to ${bit}`}
                   onClick={() => setMessageBit(bit)}
-                  className={`py-1 rounded font-mono font-bold transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                    messageBit === bit ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+                  className={`py-1 rounded font-mono font-bold transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                    messageBit === bit ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
                   }`}
                 >
                   {bit}
@@ -101,7 +101,7 @@ export function PostQuantumKemView() {
           </div>
 
           <div>
-            <label htmlFor="mlkem-noise-bound" className="block text-[11px] text-stone-300 mb-1">
+            <label htmlFor="mlkem-noise-bound" className="block text-[11px] text-archive-secondary mb-1">
               Noise Bound (e):
             </label>
             <input
@@ -112,7 +112,7 @@ export function PostQuantumKemView() {
               data-testid="mlkem-noise-bound"
               value={noiseBound}
               onChange={(e) => setNoiseBound(Math.max(0, Math.min(500, parseInt(e.target.value, 10) || 0)))}
-              className="w-full px-2.5 py-1 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="w-full px-2.5 py-1 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             />
           </div>
         </div>
@@ -123,15 +123,15 @@ export function PostQuantumKemView() {
           onClick={() => handleRunKem(3)}
           disabled={loading}
           aria-label="Run ML-KEM Keygen, Encapsulate, and Decapsulate"
-          className="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold flex items-center justify-center gap-1.5 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+          className="w-full py-2 rounded-xl bg-archive-prussian hover:bg-archive-prussian-hover text-archive-raised font-bold flex items-center justify-center gap-1.5 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
         >
-          <Play className="w-3.5 h-3.5 fill-stone-950" /> Run Keygen → Encapsulate → Decapsulate
+          <Play className="w-3.5 h-3.5 fill-archive-raised" /> Run Keygen → Encapsulate → Decapsulate
         </button>
       </div>
 
       {errorMsg && (
-        <div role="alert" aria-live="assertive" className="p-2.5 rounded-lg bg-rose-950/80 border border-rose-500/50 text-rose-200 flex items-start gap-2">
-          <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+        <div role="alert" aria-live="assertive" className="p-2.5 rounded-lg bg-archive-vermilion-tint border border-archive-vermilion/40 text-archive-vermilion flex items-start gap-2">
+          <AlertTriangle className="w-4 h-4 text-archive-vermilion shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -139,7 +139,7 @@ export function PostQuantumKemView() {
       {result && (
         <div className="space-y-2" data-testid="mlkem-results">
           {/* Phase selector */}
-          <div className="grid grid-cols-3 gap-1 bg-[#090b10] p-1 rounded-lg border border-stone-800">
+          <div className="grid grid-cols-3 gap-1 bg-archive-paper p-1 rounded-lg border border-archive-rule">
             {[
               { id: 1 as const, label: '1. Keygen' },
               { id: 2 as const, label: '2. Encapsulate' },
@@ -151,8 +151,8 @@ export function PostQuantumKemView() {
                 onClick={() => setStage(tab.id)}
                 aria-pressed={stage === tab.id}
                 aria-label={`View ML-KEM ${tab.label}`}
-                className={`py-1 rounded text-[11px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none ${
-                  stage === tab.id ? 'bg-amber-500 text-stone-950' : 'text-stone-300 hover:text-stone-100'
+                className={`py-1 rounded text-[11px] font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none ${
+                  stage === tab.id ? 'bg-archive-prussian text-archive-raised' : 'text-archive-secondary hover:text-archive-ink'
                 }`}
               >
                 {tab.label}
@@ -161,33 +161,33 @@ export function PostQuantumKemView() {
           </div>
 
           {stage === 1 && (
-            <div className="p-2.5 rounded-lg bg-[#111520] border border-stone-800 space-y-1 font-mono text-[11px]">
-              <div className="text-amber-300 font-sans font-semibold">Alice Keygen (t = A·s + e mod q)</div>
-              <div className="text-stone-300">Public t: [{result.public_key.t.join(', ')}]</div>
-              <div className="text-stone-400">Secret s: [{result.secret_key.s.join(', ')}]</div>
-              <div className="text-stone-400">Noise e: [{result.secret_key.e.join(', ')}]</div>
+            <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1 font-mono text-[11px]">
+              <div className="text-archive-prussian font-sans font-semibold">Alice Keygen (t = A·s + e mod q)</div>
+              <div className="text-archive-secondary">Public t: [{result.public_key.t.join(', ')}]</div>
+              <div className="text-archive-muted">Secret s: [{result.secret_key.s.join(', ')}]</div>
+              <div className="text-archive-muted">Noise e: [{result.secret_key.e.join(', ')}]</div>
             </div>
           )}
 
           {stage === 2 && (
-            <div className="p-2.5 rounded-lg bg-[#111520] border border-stone-800 space-y-1 font-mono text-[11px]">
-              <div className="text-amber-300 font-sans font-semibold">Bob Encapsulates (with noise e₁, e₂)</div>
-              <div className="text-stone-300">Ciphertext u: [{result.ciphertext.u.join(', ')}]</div>
-              <div className="text-stone-300">Ciphertext v: {result.ciphertext.v}</div>
-              <div className="text-emerald-300 truncate">Bob Secret: {result.encapsulation.shared_secret_hex}</div>
+            <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1 font-mono text-[11px]">
+              <div className="text-archive-prussian font-sans font-semibold">Bob Encapsulates (with noise e₁, e₂)</div>
+              <div className="text-archive-secondary">Ciphertext u: [{result.ciphertext.u.join(', ')}]</div>
+              <div className="text-archive-secondary">Ciphertext v: {result.ciphertext.v}</div>
+              <div className="text-archive-verdigris truncate">Bob Secret: {result.encapsulation.shared_secret_hex}</div>
             </div>
           )}
 
           {stage === 3 && (
-            <div className="p-2.5 rounded-lg bg-[#111520] border border-stone-800 space-y-1 font-mono text-[11px]">
-              <div className="text-amber-300 font-sans font-semibold">Alice Decapsulates (v − s·u mod q)</div>
-              <div className="text-stone-300">
+            <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-rule space-y-1 font-mono text-[11px]">
+              <div className="text-archive-prussian font-sans font-semibold">Alice Decapsulates (v − s·u mod q)</div>
+              <div className="text-archive-secondary">
                 Noisy diff: {result.decapsulation.noisy_diff} (centered: {result.decapsulation.centered_diff})
               </div>
-              <div className="text-stone-200">
-                Recovered bit: <span className="text-amber-300 font-bold">{result.decapsulation.recovered_bit}</span>
+              <div className="text-archive-ink">
+                Recovered bit: <span className="text-archive-prussian font-bold">{result.decapsulation.recovered_bit}</span>
               </div>
-              <div className="text-emerald-300 truncate">Alice Secret: {result.decapsulation.shared_secret_hex}</div>
+              <div className="text-archive-verdigris truncate">Alice Secret: {result.decapsulation.shared_secret_hex}</div>
             </div>
           )}
 
@@ -196,8 +196,8 @@ export function PostQuantumKemView() {
             aria-live="polite"
             className={`p-2.5 rounded-lg border font-sans font-semibold flex items-center justify-between ${
               result.match
-                ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-300'
-                : 'bg-rose-950/70 border-rose-500/50 text-rose-200'
+                ? 'bg-archive-verdigris-tint border-archive-verdigris/40 text-archive-verdigris'
+                : 'bg-archive-vermilion-tint border-archive-vermilion/40 text-archive-vermilion'
             }`}
           >
             <span className="flex items-center gap-1.5">

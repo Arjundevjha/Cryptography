@@ -29,7 +29,7 @@ export function DiffieHellmanVisualizer({
     <div className="space-y-2.5 text-xs" data-testid="dh-visualizer">
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label htmlFor="param-p-diffie-hellman" className="block text-xs font-sans text-stone-300 mb-1">
+          <label htmlFor="param-p-diffie-hellman" className="block text-xs font-sans text-archive-secondary mb-1">
             Prime (p):
           </label>
           <input
@@ -39,11 +39,11 @@ export function DiffieHellmanVisualizer({
             data-testid="param-p-diffie-hellman"
             value={dhPrime}
             onChange={(e) => setDhPrime(parseInt(e.target.value, 10) || 23)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
         <div>
-          <label htmlFor="param-g-diffie-hellman" className="block text-xs font-sans text-stone-300 mb-1">
+          <label htmlFor="param-g-diffie-hellman" className="block text-xs font-sans text-archive-secondary mb-1">
             Generator (g):
           </label>
           <input
@@ -53,14 +53,14 @@ export function DiffieHellmanVisualizer({
             data-testid="param-g-diffie-hellman"
             value={dhGen}
             onChange={(e) => setDhGen(parseInt(e.target.value, 10) || 5)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label htmlFor="param-a-diffie-hellman" className="block text-xs font-sans text-amber-300 mb-1">
+          <label htmlFor="param-a-diffie-hellman" className="block text-xs font-sans text-archive-prussian mb-1">
             Alice Private (a):
           </label>
           <input
@@ -70,11 +70,11 @@ export function DiffieHellmanVisualizer({
             data-testid="param-a-diffie-hellman"
             value={dhAlice}
             onChange={(e) => setDhAlice(parseInt(e.target.value, 10) || 1)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
         <div>
-          <label htmlFor="param-b-diffie-hellman" className="block text-xs font-sans text-emerald-300 mb-1">
+          <label htmlFor="param-b-diffie-hellman" className="block text-xs font-sans text-archive-verdigris mb-1">
             Bob Private (b):
           </label>
           <input
@@ -84,24 +84,24 @@ export function DiffieHellmanVisualizer({
             data-testid="param-b-diffie-hellman"
             value={dhBob}
             onChange={(e) => setDhBob(parseInt(e.target.value, 10) || 1)}
-            className="w-full px-2.5 py-1.5 rounded-lg bg-[#090b10] border border-stone-800 font-mono text-stone-200 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-archive-paper border border-archive-rule font-mono text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
           />
         </div>
       </div>
 
       {exchangeResult && (
-        <div className="p-2.5 rounded-lg bg-[#090b10] border border-amber-500/30 grid grid-cols-3 gap-1.5 text-center font-mono">
+        <div className="p-2.5 rounded-lg bg-archive-paper border border-archive-prussian/35 grid grid-cols-3 gap-1.5 text-center font-mono">
           <div>
-            <span className="text-[10px] text-stone-400 block font-sans">Public A</span>
-            <span className="text-amber-300 font-bold">{exchangeResult.A}</span>
+            <span className="text-[10px] text-archive-muted block font-sans">Public A</span>
+            <span className="text-archive-prussian font-bold">{exchangeResult.A}</span>
           </div>
           <div>
-            <span className="text-[10px] text-stone-400 block font-sans">Public B</span>
-            <span className="text-emerald-300 font-bold">{exchangeResult.B}</span>
+            <span className="text-[10px] text-archive-muted block font-sans">Public B</span>
+            <span className="text-archive-verdigris font-bold">{exchangeResult.B}</span>
           </div>
           <div>
-            <span className="text-[10px] text-stone-400 block font-sans">Shared S</span>
-            <span className="text-stone-100 font-bold">{exchangeResult.shared_secret}</span>
+            <span className="text-[10px] text-archive-muted block font-sans">Shared S</span>
+            <span className="text-archive-ink font-bold">{exchangeResult.shared_secret}</span>
           </div>
         </div>
       )}

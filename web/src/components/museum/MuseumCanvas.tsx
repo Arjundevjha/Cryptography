@@ -256,38 +256,37 @@ export function MuseumCanvas() {
       {currentView === 'atrium' && !isTourActive && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-20 w-full max-w-5xl px-4 pointer-events-none">
           <div className="pointer-events-auto">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 mb-2 rounded-xl bg-[#161412]/95 backdrop-blur-xl border border-amber-500/25 text-stone-200">
-              <div className="flex items-center gap-2.5">
-                <span className="text-amber-400 text-xs" aria-hidden="true">◈</span>
-                <span className="font-display text-xs sm:text-sm font-semibold text-amber-300 tracking-wide">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 mb-2 bg-archive-raised/95 backdrop-blur-sm border border-archive-ink text-archive-ink shadow-md">
+              <div className="flex items-center gap-2">
+                <span className="font-display text-xs sm:text-sm font-medium text-archive-ink">
                   Grand Rotunda — The Four Pillars of Cryptography
                 </span>
               </div>
               <button
                 onClick={handleToggleTour}
-                className="select-none text-xs font-sans font-semibold text-amber-300 hover:text-amber-200 flex items-center gap-1.5 underline underline-offset-4 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none rounded px-1"
+                className="select-none text-xs font-sans font-medium text-archive-prussian hover:underline flex items-center gap-1.5 focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none px-1"
               >
                 <GraduationCap className="w-3.5 h-3.5" /> Begin Chronological Tour (500 BC – Present)
               </button>
             </div>
 
-            {/* 4 Founding Pioneers Accession Tiles (Title first, metadata below) */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {/* 4 Founding Pioneers Accession Tiles */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 border border-archive-ink bg-archive-raised/95 backdrop-blur-sm divide-y lg:divide-y-0 lg:divide-x divide-archive-rule shadow-md">
               {MUSEUM_STATUES.map((statue) => (
                 <button
                   key={statue.id}
                   onClick={() => handleSelectRoom(statue.id)}
-                  className="p-3 rounded-xl bg-[#161412]/95 backdrop-blur-xl hover:bg-[#221e1a] border border-amber-500/30 hover:border-amber-400 shadow-lg transition-colors text-left group focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                  className="p-3 hover:bg-archive-surface transition-colors text-left group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian focus-visible:outline-none"
                 >
-                  <div className="font-display text-xs sm:text-sm font-semibold text-stone-100 group-hover:text-amber-300 transition-colors line-clamp-1">
+                  <div className="font-display text-xs sm:text-sm font-medium text-archive-ink group-hover:text-archive-prussian transition-colors line-clamp-1">
                     {statue.name}
                   </div>
-                  <div className="text-[11px] text-stone-300 font-sans mt-0.5 line-clamp-1">
+                  <div className="text-[11px] text-archive-secondary font-sans mt-0.5 line-clamp-1">
                     {statue.title}
                   </div>
-                  <div className="text-[11px] text-amber-300/85 font-sans mt-1 flex items-center justify-between">
+                  <div className="text-[11px] text-archive-muted font-mono mt-1 flex items-center justify-between">
                     <span>{statue.lifespan}</span>
-                    <ArrowRight className="w-3 h-3 opacity-70 group-hover:translate-x-0.5 transition-transform" />
+                    <ArrowRight className="w-3 h-3 text-archive-prussian group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </button>
               ))}
@@ -299,29 +298,29 @@ export function MuseumCanvas() {
       {/* === WING OVERVIEW BANNER & GALLERY ACCESSION CARDS === */}
       {activeWing && !isTourActive && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-20 w-full max-w-4xl px-4 pointer-events-none">
-          <div className="pointer-events-auto space-y-2.5">
+          <div className="pointer-events-auto space-y-2">
             <div className="text-center">
-              <div className="inline-block px-5 py-2.5 rounded-2xl bg-[#161412]/95 backdrop-blur-xl border border-amber-500/35 text-stone-100 shadow-2xl">
-                <h3 className="font-display text-sm sm:text-base font-semibold text-amber-300 tracking-wide">
+              <div className="inline-block px-5 py-2.5 bg-archive-raised/95 backdrop-blur-sm border border-archive-ink text-archive-ink shadow-md">
+                <h3 className="font-display text-sm sm:text-base font-medium text-archive-ink">
                   {activeWing.name}
                 </h3>
-                <p className="text-xs text-stone-300 font-sans mt-0.5">{activeWing.description}</p>
+                <p className="text-xs text-archive-secondary font-sans mt-0.5">{activeWing.description}</p>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5">
               {MUSEUM_EXHIBITS.filter((e) => e.wing === activeWing.name).map((ex) => (
                 <button
                   key={ex.id}
                   onClick={() => handleSelectRoom(ex.id)}
-                  className="p-3 rounded-xl bg-[#161412]/95 backdrop-blur-xl hover:bg-[#221e1a] border border-stone-800 hover:border-amber-400/70 transition-colors text-left group shadow-lg focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+                  className="p-3 bg-archive-raised/95 backdrop-blur-sm hover:bg-archive-surface border border-archive-ink transition-colors text-left group shadow-sm focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
                 >
-                  <div className="font-display text-xs font-semibold text-stone-100 group-hover:text-amber-300 transition-colors line-clamp-1">
+                  <div className="font-display text-xs font-medium text-archive-ink group-hover:text-archive-prussian transition-colors line-clamp-1">
                     {ex.name}
                   </div>
-                  <div className="text-[11px] text-stone-300 font-sans mt-1 flex items-center justify-between">
+                  <div className="text-[11px] text-archive-muted font-mono mt-1 flex items-center justify-between">
                     <span>{ex.timeline.split('–')[0]}</span>
-                    <ArrowRight className="w-3 h-3 text-amber-400 shrink-0" />
+                    <ArrowRight className="w-3 h-3 text-archive-prussian shrink-0" />
                   </div>
                 </button>
               ))}
@@ -338,55 +337,55 @@ export function MuseumCanvas() {
               onClick={() => setIsCuratorialCollapsed(false)}
               aria-expanded="false"
               aria-label="Expand curatorial plaque / show curatorial exhibition panel"
-              className="select-none px-3.5 py-2.5 rounded-2xl bg-[#161412]/95 hover:bg-[#221e1a] backdrop-blur-2xl border border-amber-500/30 text-stone-100 shadow-2xl flex items-center gap-2 text-xs font-sans font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none"
+              className="select-none px-3.5 py-2.5 bg-archive-raised/95 hover:bg-archive-surface backdrop-blur-sm border border-archive-ink text-archive-ink shadow-md flex items-center gap-2 text-xs font-sans font-medium transition-colors focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none"
             >
-              <PanelLeftOpen className="w-4 h-4 text-amber-400" />
+              <PanelLeftOpen className="w-4 h-4 text-archive-prussian" />
               <span>Curatorial Plaque</span>
-              <span className="text-[10px] font-mono text-amber-300/80">[C]</span>
+              <span className="text-[10px] font-mono text-archive-muted">[C]</span>
             </button>
           ) : (
-            <div className="museum-scroller w-80 max-h-[calc(100vh-150px)] overflow-y-auto bg-[#161412]/95 backdrop-blur-2xl border border-amber-500/25 shadow-2xl rounded-2xl p-5 space-y-3.5 text-stone-100">
+            <div className="museum-scroller w-80 max-h-[calc(100vh-150px)] overflow-y-auto bg-archive-raised/98 backdrop-blur-sm border border-archive-ink shadow-xl p-5 space-y-4 text-archive-ink">
               {/* Heading first, wing/timeline below, plus collapse toggle */}
-              <div className="flex items-start justify-between gap-2 pb-3 border-b border-amber-500/20">
+              <div className="flex items-start justify-between gap-2 pb-3 border-b border-archive-ink">
                 <div className="space-y-1">
-                  <h2 className="font-display text-lg font-semibold text-stone-100 leading-snug">
+                  <h2 className="font-display text-lg font-medium text-archive-ink leading-snug">
                     {activeExhibit.name}
                   </h2>
-                  <p className="text-xs font-sans text-amber-300/90">
+                  <p className="text-xs font-sans text-archive-prussian font-medium">
                     {activeExhibit.wing} · {activeExhibit.timeline}
                   </p>
-                  <p className="text-xs font-sans text-stone-400 italic">{activeExhibit.subtitle}</p>
+                  <p className="text-xs font-display italic text-archive-muted">{activeExhibit.subtitle}</p>
                 </div>
                 <button
                   onClick={() => setIsCuratorialCollapsed(true)}
                   aria-expanded="true"
                   aria-label="Collapse curatorial plaque / close curatorial exhibition panel"
                   title="Collapse plaque [C]"
-                  className="select-none p-1.5 rounded-lg bg-[#24201c] hover:bg-[#322d27] border border-stone-700/60 text-stone-300 hover:text-stone-100 focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:outline-none transition-colors shrink-0"
+                  className="select-none p-1.5 bg-archive-paper hover:bg-archive-wash border border-archive-rule text-archive-ink focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:outline-none transition-colors shrink-0"
                 >
                   <PanelLeftClose className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="space-y-1.5">
-                <h3 className="font-display text-xs font-semibold text-amber-300 flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Curatorial Overview
+              <div className="space-y-1.5 border-b border-archive-rule pb-3">
+                <h3 className="font-display text-sm font-medium text-archive-ink flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5 text-archive-prussian shrink-0" /> Curatorial Overview
                 </h3>
-                <p className="text-xs text-stone-300 font-sans leading-relaxed">{activeExhibit.description}</p>
+                <p className="text-xs text-archive-secondary font-sans leading-relaxed">{activeExhibit.description}</p>
               </div>
 
-              <div className="space-y-1.5">
-                <h3 className="font-display text-xs font-semibold text-amber-300 flex items-center gap-1.5">
-                  <History className="w-3.5 h-3.5 text-amber-400 shrink-0" /> Historical Origin
+              <div className="space-y-1.5 border-b border-archive-rule pb-3">
+                <h3 className="font-display text-sm font-medium text-archive-ink flex items-center gap-1.5">
+                  <History className="w-3.5 h-3.5 text-archive-prussian shrink-0" /> Historical Origin
                 </h3>
-                <p className="text-xs text-stone-300 font-sans leading-relaxed">{activeExhibit.historicalContext}</p>
+                <p className="text-xs text-archive-secondary font-sans leading-relaxed">{activeExhibit.historicalContext}</p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/25 space-y-1.5">
-                <h3 className="font-display text-xs font-semibold text-rose-300 flex items-center gap-1.5">
-                  <ShieldAlert className="w-3.5 h-3.5 text-rose-400 shrink-0" /> Cryptanalytic Vulnerabilities
+              <div className="p-3.5 bg-archive-vermilion-tint border border-archive-vermilion/30 space-y-1.5">
+                <h3 className="font-display text-sm font-medium text-archive-vermilion flex items-center gap-1.5">
+                  <ShieldAlert className="w-3.5 h-3.5 text-archive-vermilion shrink-0" /> Cryptanalytic Vulnerabilities
                 </h3>
-                <p className="text-xs text-stone-300 font-sans leading-relaxed">{activeExhibit.vulnerabilities}</p>
+                <p className="text-xs text-archive-secondary font-sans leading-relaxed">{activeExhibit.vulnerabilities}</p>
               </div>
             </div>
           )}
