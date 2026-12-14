@@ -2,15 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import {
-  ArrowDown,
-  ArrowRight,
-  BookOpen,
-  Info,
-  KeyRound,
-  Lock,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowDown, ArrowRight } from 'lucide-react';
 import {
   TLS13_KEY_SCHEDULE,
   type TlsCryptographicRole,
@@ -120,26 +112,25 @@ export function TlsKeyScheduleDiagram({
     .filter((entry): entry is ExhibitCatalogEntry => Boolean(entry));
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Conceptual / Illustrative notice */}
       <div
         data-testid="tls-key-schedule-illustrative-notice"
-        className="flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-950/20 px-4 py-3 text-xs text-amber-200/95"
+        className="border border-archive-rule bg-archive-surface px-4 py-3 text-xs text-archive-secondary leading-relaxed"
       >
-        <Info className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
-        <p className="leading-relaxed">
-          <strong className="font-semibold text-amber-300">Conceptual Key Schedule Only:</strong>{' '}
-          All secrets, keys, and hex values shown below are conceptual/illustrative synthetic
-          examples following RFC 8446 §7.1—they are not wire-compatible output and no live TLS
-          traffic is processed.
-        </p>
+        <strong className="font-semibold text-archive-vermilion">
+          Conceptual Key Schedule Only:
+        </strong>{' '}
+        All secrets, keys, and hex values shown below are conceptual/illustrative synthetic examples
+        following RFC 8446 §7.1 — they are not wire-compatible output and no live TLS traffic is
+        processed.
       </div>
 
       {/* Interactive RFC 8446 §7.1 Key Schedule Ladder + Inspector */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <nav
           aria-label="TLS 1.3 key schedule steps"
-          className="lg:col-span-5 rounded-2xl border border-amber-500/15 bg-[#11141d] p-4 sm:p-5"
+          className="lg:col-span-5 border border-archive-rule bg-archive-raised p-4 sm:p-5"
         >
           <ol className="space-y-2">
             {nodes.map((node, index) => {
@@ -150,31 +141,41 @@ export function TlsKeyScheduleDiagram({
                     type="button"
                     aria-current={isSelected ? 'step' : undefined}
                     onClick={() => setSelectedIndex(index)}
-                    className={`w-full text-left rounded-xl border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 space-y-1.5 ${
+                    className={`w-full text-left border p-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian space-y-1.5 ${
                       isSelected
-                        ? 'border-amber-400 bg-amber-500/15 text-amber-100'
-                        : 'border-stone-800 bg-[#090b10] text-stone-300 hover:border-amber-500/40 hover:text-stone-100'
+                        ? 'border-archive-prussian bg-archive-prussian text-archive-raised'
+                        : 'border-archive-rule bg-archive-paper text-archive-ink hover:border-archive-ink'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
                       <span
-                        className={`uppercase tracking-wider ${
-                          isSelected ? 'text-amber-300 font-semibold' : 'text-stone-400'
-                        }`}
+                        className={isSelected ? 'text-archive-raised/85 font-semibold' : 'text-archive-muted'}
                       >
                         {STAGE_LABELS[node.stage]} Stage
                       </span>
-                      <span className="rounded border border-stone-700 bg-[#11141d] px-2 py-0.5 text-amber-300">
+                      <span
+                        className={`px-2 py-0.5 border ${
+                          isSelected
+                            ? 'border-archive-raised/30 bg-archive-prussian-hover text-archive-raised'
+                            : 'border-archive-rule bg-archive-raised text-archive-prussian'
+                        }`}
+                      >
                         {node.operation}
                       </span>
                     </div>
                     <p className="text-sm font-semibold leading-snug">{node.label}</p>
-                    <p className="text-[11px] font-mono text-stone-400">{node.rfcSection}</p>
+                    <p
+                      className={`text-[11px] font-mono ${
+                        isSelected ? 'text-archive-raised/80' : 'text-archive-muted'
+                      }`}
+                    >
+                      {node.rfcSection}
+                    </p>
                   </button>
 
                   {index < nodes.length - 1 && (
                     <div className="flex justify-center" aria-hidden="true">
-                      <ArrowDown className="w-4 h-4 text-amber-500/50" />
+                      <ArrowDown className="w-4 h-4 text-archive-muted" />
                     </div>
                   )}
                 </li>
@@ -184,30 +185,30 @@ export function TlsKeyScheduleDiagram({
         </nav>
 
         {/* Node Inspector Panel */}
-        <article className="lg:col-span-7 rounded-2xl border border-amber-500/20 bg-[#11141d] p-5 sm:p-7 space-y-5">
-          <div className="space-y-3">
+        <article className="lg:col-span-7 border border-archive-ink bg-archive-raised p-5 sm:p-7 space-y-5">
+          <div className="space-y-3 border-b border-archive-rule pb-4">
             <p
               aria-live="polite"
-              className="text-xs font-mono uppercase tracking-[0.18em] text-amber-300"
+              className="text-xs font-mono text-archive-muted tabular-nums"
             >
               Step {safeIndex + 1} of {nodes.length}: {activeNode.label}
             </p>
 
+            <h3 className="font-display text-2xl sm:text-3xl font-medium text-archive-ink leading-snug">
+              {activeNode.label}
+            </h3>
+
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-              <span className="rounded-md border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-amber-300">
+              <span className="border border-archive-prussian/30 bg-archive-prussian-tint px-2.5 py-0.5 text-archive-prussian font-medium">
                 {activeNode.operation}
               </span>
-              <span className="rounded-md border border-stone-700 bg-[#090b10] px-2.5 py-0.5 text-stone-300">
+              <span className="border border-archive-rule bg-archive-paper px-2.5 py-0.5 text-archive-secondary">
                 {activeNode.rfcSection}
               </span>
-              <span className="rounded-md border border-stone-700 bg-[#090b10] px-2.5 py-0.5 text-stone-400">
+              <span className="border border-archive-rule bg-archive-paper px-2.5 py-0.5 text-archive-muted">
                 {STAGE_LABELS[activeNode.stage]} Phase
               </span>
             </div>
-
-            <h3 className="font-display text-xl sm:text-2xl font-semibold text-stone-100 leading-snug">
-              {activeNode.label}
-            </h3>
 
             <div
               className="flex flex-wrap items-center gap-1.5"
@@ -216,7 +217,7 @@ export function TlsKeyScheduleDiagram({
               {activeNode.cryptographicRoles.map((role) => (
                 <span
                   key={role}
-                  className="rounded-full border border-stone-700/80 bg-stone-900/80 px-2.5 py-0.5 text-[11px] font-medium text-stone-300"
+                  className="border border-archive-rule bg-archive-surface px-2.5 py-0.5 text-[11px] font-medium text-archive-secondary"
                 >
                   {ROLE_LABELS[role]}
                 </span>
@@ -225,17 +226,15 @@ export function TlsKeyScheduleDiagram({
           </div>
 
           {/* Inputs, Transcript Context & Derived Outputs */}
-          <dl className="space-y-4 rounded-xl border border-stone-800 bg-[#090b10] p-4 sm:p-5">
+          <dl className="space-y-4 border border-archive-rule bg-archive-paper p-4 sm:p-5">
             <div className="space-y-1.5">
-              <dt className="text-xs font-mono uppercase tracking-wider text-amber-300">
-                HKDF Inputs
-              </dt>
-              <dd className="space-y-1.5">
-                <ul className="space-y-1 text-xs font-mono text-stone-200">
+              <dt className="text-xs font-mono font-semibold text-archive-prussian">HKDF Inputs</dt>
+              <dd>
+                <ul className="space-y-1 text-xs font-mono text-archive-ink">
                   {activeNode.inputs.map((input) => (
                     <li
                       key={input}
-                      className="rounded-md border border-stone-800/80 bg-[#11141d] px-2.5 py-1.5 break-words"
+                      className="border border-archive-rule-subtle bg-archive-raised px-2.5 py-1.5 break-words"
                     >
                       {input}
                     </li>
@@ -244,25 +243,25 @@ export function TlsKeyScheduleDiagram({
               </dd>
             </div>
 
-            <div className="space-y-1.5 pt-2 border-t border-stone-800/80">
-              <dt className="text-xs font-mono uppercase tracking-wider text-amber-300">
+            <div className="space-y-1.5 pt-3 border-t border-archive-rule">
+              <dt className="text-xs font-mono font-semibold text-archive-prussian">
                 Transcript-Hash Context
               </dt>
-              <dd className="text-xs font-mono text-stone-200 rounded-md border border-stone-800/80 bg-[#11141d] px-2.5 py-1.5 break-words">
+              <dd className="text-xs font-mono text-archive-ink border border-archive-rule-subtle bg-archive-raised px-2.5 py-1.5 break-words">
                 {activeNode.transcriptContext}
               </dd>
             </div>
 
-            <div className="space-y-1.5 pt-2 border-t border-stone-800/80">
-              <dt className="text-xs font-mono uppercase tracking-wider text-amber-300">
+            <div className="space-y-1.5 pt-3 border-t border-archive-rule">
+              <dt className="text-xs font-mono font-semibold text-archive-prussian">
                 Derived Outputs
               </dt>
               <dd>
-                <ul className="space-y-1 text-xs font-mono text-stone-200">
+                <ul className="space-y-1 text-xs font-mono text-archive-ink">
                   {activeNode.derivedOutputs.map((output) => (
                     <li
                       key={output}
-                      className="rounded-md border border-stone-800/80 bg-[#11141d] px-2.5 py-1.5 break-words"
+                      className="border border-archive-rule-subtle bg-archive-raised px-2.5 py-1.5 break-words"
                     >
                       {output}
                     </li>
@@ -271,47 +270,43 @@ export function TlsKeyScheduleDiagram({
               </dd>
             </div>
 
-            <div className="space-y-1.5 pt-2 border-t border-stone-800/80">
-              <dt className="text-xs font-mono uppercase tracking-wider text-stone-400">
+            <div className="space-y-1.5 pt-3 border-t border-archive-rule">
+              <dt className="text-xs font-mono text-archive-muted">
                 Conceptual / Illustrative Output
               </dt>
-              <dd className="text-xs font-mono text-amber-200/95 rounded-md border border-amber-500/20 bg-amber-950/20 px-2.5 py-1.5 break-words">
+              <dd className="text-xs font-mono text-archive-vermilion border border-archive-vermilion/25 bg-archive-vermilion-tint px-2.5 py-1.5 break-words">
                 {activeNode.illustrativeValue}
               </dd>
             </div>
           </dl>
 
           {/* Security property callout */}
-          <div className="flex items-start gap-3 rounded-xl border border-emerald-500/25 bg-emerald-950/20 px-4 py-3.5 text-xs sm:text-sm text-emerald-100">
-            <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
-            <div className="space-y-0.5">
-              <p className="font-semibold text-emerald-300">Security Property</p>
-              <p className="leading-relaxed text-emerald-100/90">{activeNode.securityProperty}</p>
-            </div>
+          <div className="border border-archive-verdigris/35 bg-archive-verdigris-tint px-4 py-3.5 text-xs sm:text-sm space-y-0.5">
+            <p className="font-semibold text-archive-verdigris">Security Property</p>
+            <p className="leading-relaxed text-archive-secondary">{activeNode.securityProperty}</p>
           </div>
 
           {/* Related Museum Exhibits */}
           {relatedExhibits.length > 0 && (
-            <div className="space-y-3 pt-2 border-t border-stone-800/80">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-400 flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-                <span>Related Museum Exhibits</span>
+            <div className="space-y-3 pt-4 border-t border-archive-rule">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-archive-muted">
+                Related Museum Exhibits
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {relatedExhibits.map((exhibit) => (
                   <Link
                     key={exhibit.id}
                     href={`/exhibits/${exhibit.slug}`}
-                    className="group flex items-center justify-between gap-2 rounded-xl border border-stone-800 bg-[#090b10] px-3.5 py-2.5 text-xs hover:border-amber-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="group flex items-center justify-between gap-2 border border-archive-rule bg-archive-paper px-3.5 py-2.5 text-xs hover:border-archive-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                   >
                     <div className="min-w-0">
-                      <p className="font-semibold text-stone-100 group-hover:text-amber-300 transition-colors truncate">
+                      <p className="font-medium text-archive-ink group-hover:text-archive-prussian transition-colors truncate">
                         {exhibit.name}
                       </p>
-                      <p className="text-[11px] font-mono text-stone-400">{exhibit.category}</p>
+                      <p className="text-[11px] text-archive-muted">{exhibit.category}</p>
                     </div>
                     <ArrowRight
-                      className="w-3.5 h-3.5 text-amber-400 shrink-0 group-hover:translate-x-0.5 transition-transform"
+                      className="w-3.5 h-3.5 text-archive-prussian shrink-0 group-hover:translate-x-0.5 transition-transform"
                       aria-hidden="true"
                     />
                   </Link>
@@ -323,29 +318,22 @@ export function TlsKeyScheduleDiagram({
       </div>
 
       {/* Cryptographic Role Separation Matrix */}
-      <section
-        aria-labelledby="tls-crypto-roles-heading"
-        className="rounded-2xl border border-amber-500/15 bg-[#11141d] p-5 sm:p-7 space-y-5"
-      >
-        <div className="space-y-1.5">
-          <p className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-amber-400">
-            <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Defense-in-Depth Primitive Boundaries</span>
-          </p>
+      <section aria-labelledby="tls-crypto-roles-heading" className="space-y-5">
+        <div className="space-y-1 border-b border-archive-rule pb-3">
           <h3
             id="tls-crypto-roles-heading"
-            className="font-display text-xl sm:text-2xl font-semibold text-stone-100"
+            className="font-display text-2xl font-medium text-archive-ink"
           >
             Cryptographic Role Separation in TLS 1.3
           </h3>
-          <p className="text-sm text-stone-400 max-w-3xl">
-            Each TLS 1.3 primitive is strictly scoped to one security role—key establishment,
-            HKDF key derivation, peer authentication, transcript integrity, and AEAD record
-            protection are never conflated.
+          <p className="text-sm text-archive-secondary max-w-3xl">
+            Each TLS 1.3 primitive is strictly scoped to one security role — key establishment, HKDF
+            key derivation, peer authentication, transcript integrity, and AEAD record protection
+            are never conflated.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-archive-rule bg-archive-raised divide-y md:divide-y-0 divide-archive-rule">
           {CRYPTOGRAPHIC_ROLE_CARDS.map((card) => {
             const exhibits = card.exhibitIds
               .map((id) => exhibitById.get(id))
@@ -355,34 +343,33 @@ export function TlsKeyScheduleDiagram({
               <div
                 key={card.id}
                 data-testid={`tls-role-card-${card.id}`}
-                className="flex flex-col justify-between rounded-xl border border-stone-800 bg-[#090b10] p-4 space-y-4"
+                className="flex flex-col justify-between p-5 border-b border-r border-archive-rule space-y-4"
               >
                 <div className="space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-mono font-semibold text-amber-300">
-                      <Lock className="w-3 h-3" aria-hidden="true" />
-                      <span>{card.mechanism}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+                    <span className="border border-archive-prussian/30 bg-archive-prussian-tint px-2 py-0.5 font-semibold text-archive-prussian">
+                      {card.mechanism}
                     </span>
-                    <span className="text-[11px] font-mono text-stone-400">{card.rfcSection}</span>
+                    <span className="text-archive-muted">{card.rfcSection}</span>
                   </div>
 
-                  <h4 className="font-display text-base font-semibold text-stone-100">
-                    {card.title}
-                  </h4>
+                  <h4 className="font-display text-lg font-medium text-archive-ink">{card.title}</h4>
 
-                  <p className="text-xs text-stone-300 leading-relaxed">{card.summary}</p>
+                  <p className="text-xs sm:text-sm text-archive-secondary leading-relaxed">
+                    {card.summary}
+                  </p>
                 </div>
 
                 {exhibits.length > 0 && (
-                  <div className="flex flex-wrap gap-2 pt-3 border-t border-stone-800/80">
+                  <div className="flex flex-wrap gap-2 pt-3 border-t border-archive-rule-subtle">
                     {exhibits.map((exhibit) => (
                       <Link
                         key={exhibit.id}
                         href={`/exhibits/${exhibit.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-stone-700/80 bg-[#11141d] px-2.5 py-1 text-[11px] font-medium text-stone-200 hover:border-amber-400/60 hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                        className="inline-flex items-center gap-1 border border-archive-rule bg-archive-paper px-2.5 py-1 text-[11px] font-medium text-archive-ink hover:border-archive-ink hover:text-archive-prussian transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                       >
                         <span>{exhibit.name}</span>
-                        <ArrowRight className="w-3 h-3 text-amber-400" aria-hidden="true" />
+                        <ArrowRight className="w-3 h-3 text-archive-prussian" aria-hidden="true" />
                       </Link>
                     ))}
                   </div>
