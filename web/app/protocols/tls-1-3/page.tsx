@@ -24,7 +24,7 @@ export default function Tls13ProtocolPage() {
         tabIndex={-1}
         className="flex-1 mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 space-y-14 focus:outline-none"
       >
-        <header className="border-b border-archive-ink pb-8 space-y-5 max-w-4xl">
+        <header className="border-b border-archive-ink pb-8 space-y-5">
           <h1 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-archive-ink leading-tight">
             TLS 1.3 Protocol Walkthrough
           </h1>
@@ -36,7 +36,7 @@ export default function Tls13ProtocolPage() {
 
           <div
             data-testid="tls-educational-notice"
-            className="border border-archive-rule bg-archive-surface px-4 py-3 text-xs text-archive-secondary leading-relaxed"
+            className="border border-archive-rule bg-archive-surface px-4 py-3 text-xs text-archive-secondary leading-relaxed max-w-4xl"
           >
             <strong className="font-semibold text-archive-vermilion">
               Educational Walkthrough Only:

@@ -166,11 +166,11 @@ export function HomeCipherSpecimen() {
           >
             {ciphertext || '—'}
           </p>
-          <div className="pt-2 border-t border-archive-rule-subtle flex flex-wrap gap-1">
+          <div className="pt-2 border-t border-archive-rule-subtle grid grid-cols-7 sm:grid-cols-[repeat(14,minmax(0,1fr))] gap-1">
             {pairs.map((pair, idx) => (
               <span
                 key={`${idx}-${pair.plain}`}
-                className="inline-flex flex-col items-center w-6 py-0.5 border border-archive-rule-subtle bg-archive-raised font-mono text-[10px] leading-tight"
+                className="flex flex-col items-center py-0.5 border border-archive-rule-subtle bg-archive-raised font-mono text-[10px] leading-tight"
               >
                 <span className="text-archive-muted">{pair.plain === ' ' ? '·' : pair.plain}</span>
                 <span className="text-archive-prussian font-semibold">

@@ -23,7 +23,7 @@ export default function LearnCataloguePage() {
         tabIndex={-1}
         className="flex-1 mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 space-y-10 focus:outline-none"
       >
-        <header className="border-b border-archive-ink pb-6 space-y-3 max-w-3xl">
+        <header className="border-b border-archive-ink pb-6 space-y-3">
           <h1 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-archive-ink">
             Guided Learning Paths
           </h1>
