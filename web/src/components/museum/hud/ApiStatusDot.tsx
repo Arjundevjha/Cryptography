@@ -35,19 +35,19 @@ export function ApiStatusDot() {
     <div
       role="status"
       aria-label={statusText}
-      className="select-none flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0c0e14]/90 backdrop-blur-md border border-stone-800 shadow-lg text-xs font-sans text-stone-300 transition-colors"
+      className="select-none inline-flex items-center gap-2 px-2.5 py-1 border border-archive-rule bg-archive-raised text-xs font-sans text-archive-secondary transition-colors"
     >
       <span
         data-testid="api-status-dot"
         className={`w-2 h-2 rounded-full shrink-0 transition-colors ${
           online === true
-            ? 'bg-emerald-400'
+            ? 'bg-archive-verdigris'
             : online === false
-            ? 'bg-rose-400'
-            : 'bg-amber-400'
+            ? 'bg-archive-vermilion'
+            : 'bg-archive-muted'
         }`}
       />
-      <span className="sr-only sm:not-sr-only text-[11px] text-stone-300 font-medium">
+      <span className="sr-only sm:not-sr-only text-[11px] text-archive-secondary font-medium tabular-nums">
         {statusText}
       </span>
     </div>
