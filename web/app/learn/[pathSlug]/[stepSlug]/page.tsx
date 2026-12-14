@@ -1,15 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  Box,
-  Compass,
-  Lightbulb,
-  Target,
-} from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { LEARNING_PATHS, getLearningStep } from '@/src/data/learningPaths';
 import { getExhibitById } from '@/src/data/exhibitCatalog';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
@@ -63,7 +55,7 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
   const threeDHref = exhibit ? `/3d?exhibit=${encodeURIComponent(exhibit.slug)}` : '/3d';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090b10] text-stone-100">
+    <div className="min-h-screen flex flex-col bg-archive-paper text-archive-ink">
       <SiteHeader activeRoute="learn" />
 
       <main
@@ -72,11 +64,11 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
         className="flex-1 mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 space-y-8 focus:outline-none"
       >
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-xs text-stone-400">
+          <ol className="flex flex-wrap items-center gap-2 text-xs text-archive-muted">
             <li>
               <Link
                 href="/learn"
-                className="hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
+                className="text-archive-secondary hover:text-archive-prussian hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 Learn
               </Link>
@@ -85,76 +77,82 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
             <li>
               <Link
                 href={`/learn/${path.slug}`}
-                className="hover:text-amber-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded"
+                className="text-archive-secondary hover:text-archive-prussian hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 {path.title}
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-stone-200">
+            <li aria-current="page" className="text-archive-ink font-medium tabular-nums">
               Step {stepIndex + 1}
             </li>
           </ol>
         </nav>
 
-        <article className="space-y-8">
-          <header className="rounded-2xl border border-amber-500/20 bg-gradient-to-b from-[#131722] to-[#0e111a] p-6 sm:p-8 space-y-4">
-            <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-              <span className="rounded-md bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-amber-300">
-                Step {stepIndex + 1} of {path.steps.length}
-              </span>
-              <span className="text-stone-400 capitalize">{path.difficulty}</span>
-              {exhibit && <span className="text-stone-400">• {exhibit.name}</span>}
-            </div>
-
-            <h1 className="font-display text-2xl sm:text-4xl font-semibold tracking-wide text-stone-100">
+        <article className="space-y-10">
+          <header className="border-b border-archive-ink pb-8 space-y-5">
+            <h1 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-archive-ink leading-tight">
               {step.title}
             </h1>
 
-            <div className="rounded-xl border border-amber-500/20 bg-[#0b0e15] p-4 flex items-start gap-3">
-              <Target className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
-              <div className="space-y-1">
-                <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-                  Learning Objective
-                </p>
-                <p className="text-xs sm:text-sm text-stone-200 leading-relaxed">
-                  {step.learningObjective}
-                </p>
+            <dl className="flex flex-wrap gap-x-6 gap-y-2 border-y border-archive-rule py-2.5 text-xs">
+              <div>
+                <dt className="sr-only">Progress</dt>
+                <dd className="inline font-mono text-archive-ink tabular-nums">
+                  Step {stepIndex + 1} of {path.steps.length}
+                </dd>
               </div>
+              <div>
+                <dt className="inline text-archive-muted mr-1.5">Level:</dt>
+                <dd className="inline capitalize text-archive-prussian font-medium">
+                  {path.difficulty}
+                </dd>
+              </div>
+              {exhibit && (
+                <div>
+                  <dt className="inline text-archive-muted mr-1.5">Exhibit:</dt>
+                  <dd className="inline text-archive-ink">{exhibit.name}</dd>
+                </div>
+              )}
+            </dl>
+
+            <div className="border border-archive-rule bg-archive-raised p-4 space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-archive-prussian">
+                Learning Objective
+              </p>
+              <p className="text-sm text-archive-ink leading-relaxed">{step.learningObjective}</p>
             </div>
           </header>
 
           <section aria-labelledby="explanation-heading" className="space-y-3">
             <h2
               id="explanation-heading"
-              className="font-display text-xl font-semibold text-stone-100 flex items-center gap-2"
+              className="font-display text-2xl font-medium text-archive-ink"
             >
-              <BookOpen className="w-5 h-5 text-amber-400" aria-hidden="true" />
-              <span>Guided Explanation</span>
+              Guided Explanation
             </h2>
-            <p className="text-sm sm:text-base text-stone-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-archive-secondary leading-relaxed max-w-[68ch]">
               {step.guidedExplanation}
             </p>
           </section>
 
           <section
             aria-labelledby="worked-example-heading"
-            className="rounded-2xl border border-stone-800 bg-[#11141d] p-6 space-y-4"
+            className="border border-archive-rule bg-archive-raised p-6 space-y-4"
           >
             <h2
               id="worked-example-heading"
-              className="font-display text-xl font-semibold text-stone-100 flex items-center gap-2"
+              className="font-display text-2xl font-medium text-archive-ink"
             >
-              <Lightbulb className="w-5 h-5 text-amber-400" aria-hidden="true" />
-              <span>Worked Example: {step.workedExample.title}</span>
+              Worked Example: {step.workedExample.title}
             </h2>
 
-            <div className="rounded-xl border border-stone-800 bg-[#090b10] p-3.5 text-xs sm:text-sm font-mono text-amber-200 overflow-x-auto">
-              <span className="text-stone-400">Input: </span>
+            <div className="border border-archive-rule bg-archive-paper p-3.5 text-xs sm:text-sm font-mono text-archive-ink overflow-x-auto">
+              <span className="text-archive-muted">Input: </span>
               {step.workedExample.input}
             </div>
 
-            <ol className="space-y-2 text-xs sm:text-sm text-stone-300 list-decimal list-inside">
+            <ol className="space-y-2 text-sm text-archive-secondary list-decimal pl-5 max-w-[68ch]">
               {step.workedExample.walkthrough.map((line) => (
                 <li key={line} className="leading-relaxed">
                   {line}
@@ -162,8 +160,8 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
               ))}
             </ol>
 
-            <div className="rounded-xl border border-emerald-500/25 bg-emerald-950/20 p-3.5 text-xs sm:text-sm font-mono text-emerald-200 overflow-x-auto">
-              <span className="text-emerald-400 font-semibold">Result: </span>
+            <div className="border border-archive-verdigris/40 bg-archive-verdigris-tint p-3.5 text-xs sm:text-sm font-mono text-archive-verdigris overflow-x-auto">
+              <span className="font-semibold">Result: </span>
               {step.workedExample.output}
             </div>
           </section>
@@ -178,30 +176,28 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
           {exhibit && (
             <section
               aria-labelledby="exhibit-links-heading"
-              className="rounded-2xl border border-stone-800 bg-[#11141d] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="border border-archive-rule bg-archive-raised p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div className="space-y-1">
-                <h2 id="exhibit-links-heading" className="text-sm font-semibold text-stone-100">
+                <h2 id="exhibit-links-heading" className="text-sm font-semibold text-archive-ink">
                   Companion Exhibit: {exhibit.name}
                 </h2>
-                <p className="text-xs text-stone-400">
+                <p className="text-xs text-archive-secondary">
                   Inspect primary references or test live cipher parameters in the lab.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
                 <Link
                   href={`/exhibits/${exhibit.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-[#0b0e15] px-4 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="inline-flex items-center gap-1.5 border border-archive-rule bg-archive-paper px-4 py-2 text-xs font-medium text-archive-ink hover:border-archive-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 >
-                  <Compass className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Read Exhibit Page</span>
                 </Link>
                 <Link
                   href={threeDHref}
                   prefetch={false}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-stone-950 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  className="inline-flex items-center gap-1.5 bg-archive-prussian px-4 py-2 text-xs font-medium text-archive-raised hover:bg-archive-prussian-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 >
-                  <Box className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Open 3D Lab</span>
                 </Link>
               </div>
@@ -210,20 +206,20 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
 
           <aside
             aria-label="Looking ahead"
-            className="rounded-xl border border-stone-800/80 bg-[#0c0f17] p-4 text-xs sm:text-sm text-stone-300 leading-relaxed"
+            className="border-y border-archive-rule py-4 text-sm text-archive-secondary leading-relaxed"
           >
-            <strong className="font-semibold text-amber-300">Next concept: </strong>
+            <strong className="font-semibold text-archive-ink">Next concept: </strong>
             {step.nextConceptNote}
           </aside>
 
           <nav
             aria-label="Lesson step navigation"
-            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-stone-800"
+            className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2"
           >
             {prevStep ? (
               <Link
                 href={`/learn/${path.slug}/${prevStep.slug}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-700 bg-[#11141d] px-4 py-2.5 text-xs font-semibold text-stone-200 hover:border-amber-400/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center justify-center gap-2 border border-archive-rule bg-archive-raised px-4 py-2.5 text-xs font-medium text-archive-ink hover:border-archive-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Previous: {prevStep.title}</span>
@@ -231,7 +227,7 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
             ) : (
               <Link
                 href={`/learn/${path.slug}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-stone-700 bg-[#11141d] px-4 py-2.5 text-xs font-semibold text-stone-200 hover:border-amber-400/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center justify-center gap-2 border border-archive-rule bg-archive-raised px-4 py-2.5 text-xs font-medium text-archive-ink hover:border-archive-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Path Overview</span>
@@ -241,7 +237,7 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
             {nextStep ? (
               <Link
                 href={`/learn/${path.slug}/${nextStep.slug}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="inline-flex items-center justify-center gap-2 bg-archive-prussian px-5 py-2.5 text-xs sm:text-sm font-medium text-archive-raised hover:bg-archive-prussian-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 <span>Next: {nextStep.title}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -249,7 +245,7 @@ export default async function LearningStepPage({ params }: LearningStepPageProps
             ) : (
               <Link
                 href={`/learn/${path.slug}#completion-summary`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-stone-950 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="inline-flex items-center justify-center gap-2 bg-archive-prussian px-5 py-2.5 text-xs sm:text-sm font-medium text-archive-raised hover:bg-archive-prussian-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 <span>Finish Path &amp; View Summary</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />

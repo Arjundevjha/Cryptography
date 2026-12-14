@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Lock, RotateCcw } from 'lucide-react';
+import { ArrowRight, CheckCircle2, RotateCcw } from 'lucide-react';
 import { resetPathProgress } from '@/src/lib/learningProgress';
 import { useLearningProgress } from './useLearningProgress';
 
@@ -56,20 +56,19 @@ export function PathOverviewClient({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {/* Local Progress & Privacy Controls */}
       <section
         aria-label="Learning progress"
-        className="rounded-2xl border border-amber-500/20 bg-[#11141d] p-5 space-y-4"
+        className="border border-archive-rule bg-archive-raised p-5"
       >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <p className="text-xs font-mono text-amber-300">
+            <p className="text-xs font-mono text-archive-ink font-medium tabular-nums">
               Progress: {completedCount} of {totalCount} steps complete
             </p>
-            <p className="text-xs text-stone-400 inline-flex items-center gap-1.5">
-              <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
-              <span>Stored locally in this browser only — no accounts or tracking.</span>
+            <p className="text-xs text-archive-muted">
+              Stored locally in this browser only — no accounts or tracking.
             </p>
           </div>
 
@@ -77,7 +76,7 @@ export function PathOverviewClient({
             {resumeSlug && (
               <Link
                 href={`/learn/${pathSlug}/${resumeSlug}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2 text-xs font-semibold text-stone-950 hover:bg-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="inline-flex items-center gap-2 bg-archive-prussian px-4 py-2 text-xs font-medium text-archive-raised hover:bg-archive-prussian-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 <span>
                   {isComplete ? 'Review Path' : hasAnyProgress ? 'Resume Lesson' : 'Begin Step 1'}
@@ -90,7 +89,7 @@ export function PathOverviewClient({
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-700 bg-[#0b0e15] px-3.5 py-2 text-xs font-semibold text-stone-300 hover:border-amber-400/50 hover:text-stone-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                className="inline-flex items-center gap-1.5 border border-archive-rule bg-archive-paper px-3.5 py-2 text-xs font-medium text-archive-secondary hover:border-archive-ink hover:text-archive-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Reset progress</span>
@@ -102,14 +101,14 @@ export function PathOverviewClient({
                 <button
                   type="button"
                   onClick={handleConfirmReset}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-red-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+                  className="inline-flex items-center gap-1.5 bg-archive-vermilion px-3.5 py-2 text-xs font-medium text-archive-raised hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-vermilion"
                 >
                   Confirm reset
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmReset(false)}
-                  className="inline-flex items-center rounded-xl border border-stone-700 bg-[#0b0e15] px-3 py-2 text-xs font-semibold text-stone-300 hover:text-stone-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="inline-flex items-center border border-archive-rule bg-archive-paper px-3 py-2 text-xs font-medium text-archive-secondary hover:text-archive-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 >
                   Cancel
                 </button>
@@ -119,12 +118,15 @@ export function PathOverviewClient({
         </div>
       </section>
 
-      {/* Curriculum Steps with Status Badges */}
+      {/* Curriculum Steps — Ruled Syllabus */}
       <section aria-labelledby="steps-heading" className="space-y-4">
-        <h2 id="steps-heading" className="font-display text-2xl font-semibold text-stone-100">
+        <h2
+          id="steps-heading"
+          className="font-display text-2xl font-medium text-archive-ink border-b border-archive-ink pb-2.5"
+        >
           Curriculum Steps
         </h2>
-        <ol className="space-y-3">
+        <ol className="divide-y divide-archive-rule border-b border-archive-rule">
           {steps.map((step, index) => {
             const stepDone = completedSet.has(step.slug);
             const isLastVisited = !stepDone && pathState?.lastVisitedStepSlug === step.slug;
@@ -133,37 +135,41 @@ export function PathOverviewClient({
               <li key={step.slug}>
                 <Link
                   href={`/learn/${pathSlug}/${step.slug}`}
-                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-stone-800 bg-[#11141d] p-5 hover:border-amber-500/45 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                  className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-5 px-2 -mx-2 hover:bg-archive-surface/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-archive-prussian"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
-                      <span className="text-amber-400">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums">
+                      <span className="text-archive-prussian font-medium">
                         Step {index + 1} of {steps.length}
                       </span>
                       {step.exhibitName && (
-                        <span className="text-stone-400">• Exhibit: {step.exhibitName}</span>
+                        <span className="text-archive-muted font-sans">
+                          · Exhibit: {step.exhibitName}
+                        </span>
                       )}
                       {stepDone ? (
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-emerald-300">
+                        <span className="inline-flex items-center gap-1 border border-archive-verdigris/30 bg-archive-verdigris-tint px-2 py-0.5 text-archive-verdigris font-sans font-medium">
                           <CheckCircle2 className="w-3 h-3" aria-hidden="true" />
                           <span>Completed</span>
                         </span>
                       ) : isLastVisited ? (
-                        <span className="rounded-md bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-amber-300">
+                        <span className="border border-archive-prussian/30 bg-archive-prussian-tint px-2 py-0.5 text-archive-prussian font-sans font-medium">
                           Current
                         </span>
                       ) : (
-                        <span className="rounded-md bg-stone-900 border border-stone-800 px-2 py-0.5 text-stone-400">
+                        <span className="border border-archive-rule bg-archive-paper px-2 py-0.5 text-archive-muted font-sans">
                           Up next
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display text-lg font-semibold text-stone-100 group-hover:text-amber-300 transition-colors">
+                    <h3 className="font-display text-xl font-medium text-archive-ink group-hover:text-archive-prussian transition-colors">
                       {step.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-stone-300">{step.learningObjective}</p>
+                    <p className="text-sm text-archive-secondary max-w-[65ch]">
+                      {step.learningObjective}
+                    </p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 shrink-0">
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-archive-prussian group-hover:underline shrink-0">
                     <span>{stepDone ? 'Review lesson' : 'Open lesson'}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
@@ -178,30 +184,30 @@ export function PathOverviewClient({
       <section
         id="completion-summary"
         aria-labelledby="next-path-heading"
-        className={`rounded-2xl border p-6 space-y-3 ${
+        className={`border p-6 space-y-3 ${
           isComplete
-            ? 'border-emerald-500/40 bg-emerald-950/20'
-            : 'border-amber-500/20 bg-[#11141d]'
+            ? 'border-archive-verdigris/40 bg-archive-verdigris-tint'
+            : 'border-archive-rule bg-archive-raised'
         }`}
       >
         {isComplete && (
-          <p className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-300">
+          <p className="inline-flex items-center gap-2 text-xs font-medium text-archive-verdigris">
             <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
             <span>Path Complete — {pathTitle}</span>
           </p>
         )}
-        <h2 id="next-path-heading" className="font-display text-xl font-semibold text-stone-100">
+        <h2 id="next-path-heading" className="font-display text-xl font-medium text-archive-ink">
           {recommendedNextPath ? 'Recommended Next Path' : 'Path Completion'}
         </h2>
         {recommendedNextPath ? (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-amber-300">{recommendedNextPath.title}</p>
-              <p className="text-xs text-stone-300">{recommendedNextPath.subtitle}</p>
+              <p className="text-sm font-semibold text-archive-ink">{recommendedNextPath.title}</p>
+              <p className="text-xs text-archive-secondary">{recommendedNextPath.subtitle}</p>
             </div>
             <Link
               href={`/learn/${recommendedNextPath.slug}`}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-[#0b0e15] px-4 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 shrink-0"
+              className="inline-flex items-center justify-center gap-2 border border-archive-ink bg-archive-paper px-4 py-2.5 text-xs font-medium text-archive-ink hover:bg-archive-ink hover:text-archive-raised transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian shrink-0"
             >
               <span>Continue to Next Path</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -209,13 +215,13 @@ export function PathOverviewClient({
           </div>
         ) : (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-xs sm:text-sm text-stone-300">
+            <p className="text-sm text-archive-secondary">
               You have reached the capstone path. Explore all 25 exhibits in the 2D Catalogue or
               experiment interactively in the 3D Museum.
             </p>
             <Link
               href="/exhibits"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-amber-500/40 bg-[#0b0e15] px-4 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 shrink-0"
+              className="inline-flex items-center justify-center gap-2 border border-archive-ink bg-archive-paper px-4 py-2.5 text-xs font-medium text-archive-ink hover:bg-archive-ink hover:text-archive-raised transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian shrink-0"
             >
               <span>Browse Exhibit Catalogue</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

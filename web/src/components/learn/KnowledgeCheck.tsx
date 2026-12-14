@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { CheckCircle2, HelpCircle, RotateCcw, XCircle } from 'lucide-react';
+import { CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import type { KnowledgeCheckItem } from '@/src/data/learningPaths';
 
 interface KnowledgeCheckProps {
@@ -42,18 +42,17 @@ export function KnowledgeCheck({
   return (
     <section
       aria-labelledby={`check-heading-${stepSlug}`}
-      className="rounded-2xl border border-amber-500/20 bg-[#11141d] p-6 space-y-4"
+      className="border border-archive-ink bg-archive-raised p-6 space-y-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-archive-rule pb-3">
         <h2
           id={`check-heading-${stepSlug}`}
-          className="font-display text-xl font-semibold text-stone-100 flex items-center gap-2"
+          className="font-display text-2xl font-medium text-archive-ink"
         >
-          <HelpCircle className="w-5 h-5 text-amber-400" aria-hidden="true" />
-          <span>Formative Knowledge Check</span>
+          Formative Knowledge Check
         </h2>
         {isAlreadyCompleted && (
-          <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 text-xs font-mono text-emerald-300">
+          <span className="inline-flex items-center gap-1 border border-archive-verdigris/30 bg-archive-verdigris-tint px-2.5 py-0.5 text-xs font-medium text-archive-verdigris">
             <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Step Completed</span>
           </span>
@@ -62,30 +61,30 @@ export function KnowledgeCheck({
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <fieldset className="space-y-3">
-          <legend className="text-sm sm:text-base font-medium text-stone-100 leading-relaxed mb-2">
+          <legend className="text-sm sm:text-base font-medium text-archive-ink leading-relaxed mb-2">
             {check.question}
           </legend>
 
-          <div className="space-y-2.5">
+          <div className="space-y-2">
             {check.options.map((option, index) => {
               const inputId = `${radioGroupName}-opt-${index}`;
               const isSelected = selectedIndex === index;
               const isSubmittedChoice = submittedIndex === index;
 
-              let borderClass = 'border-stone-800 bg-[#0b0e15] hover:border-amber-500/40';
+              let borderClass = 'border-archive-rule bg-archive-paper hover:border-archive-ink';
               if (isSubmittedChoice && isCorrect) {
-                borderClass = 'border-emerald-500/50 bg-emerald-950/25';
+                borderClass = 'border-archive-verdigris bg-archive-verdigris-tint';
               } else if (isSubmittedChoice && !isCorrect) {
-                borderClass = 'border-red-500/50 bg-red-950/25';
+                borderClass = 'border-archive-vermilion bg-archive-vermilion-tint';
               } else if (isSelected) {
-                borderClass = 'border-amber-400/60 bg-amber-500/10';
+                borderClass = 'border-archive-prussian bg-archive-prussian-tint';
               }
 
               return (
                 <label
                   key={inputId}
                   htmlFor={inputId}
-                  className={`flex items-start gap-3 rounded-xl border p-3.5 text-xs sm:text-sm text-stone-200 cursor-pointer transition-colors ${borderClass}`}
+                  className={`flex items-start gap-3 border p-3.5 text-sm text-archive-ink cursor-pointer transition-colors ${borderClass}`}
                 >
                   <input
                     id={inputId}
@@ -95,7 +94,7 @@ export function KnowledgeCheck({
                     checked={isSelected}
                     disabled={isSubmitted}
                     onChange={() => setSelectedIndex(index)}
-                    className="mt-1 h-4 w-4 accent-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                    className="mt-1 h-4 w-4 accent-archive-prussian focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                   />
                   <span className="leading-relaxed">{option}</span>
                 </label>
@@ -109,7 +108,7 @@ export function KnowledgeCheck({
             <button
               type="submit"
               disabled={selectedIndex === null}
-              className="inline-flex items-center justify-center rounded-xl bg-amber-500 px-5 py-2.5 text-xs sm:text-sm font-semibold text-stone-950 hover:bg-amber-400 disabled:opacity-45 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="inline-flex items-center justify-center bg-archive-prussian px-5 py-2.5 text-xs sm:text-sm font-medium text-archive-raised hover:bg-archive-prussian-hover disabled:opacity-45 disabled:cursor-not-allowed transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
             >
               Check Answer
             </button>
@@ -117,7 +116,7 @@ export function KnowledgeCheck({
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-700 bg-[#0b0e15] px-4 py-2 text-xs font-semibold text-stone-200 hover:border-amber-400/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+              className="inline-flex items-center gap-1.5 border border-archive-rule bg-archive-paper px-4 py-2 text-xs font-medium text-archive-ink hover:border-archive-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Try Again</span>
@@ -129,16 +128,22 @@ export function KnowledgeCheck({
       <div aria-live="polite" className="min-h-[1rem]">
         {feedbackText && (
           <div
-            className={`flex items-start gap-3 rounded-xl border p-4 text-xs sm:text-sm leading-relaxed ${
+            className={`flex items-start gap-3 border p-4 text-sm leading-relaxed ${
               isCorrect
-                ? 'border-emerald-500/40 bg-emerald-950/25 text-emerald-100'
-                : 'border-red-500/40 bg-red-950/25 text-red-100'
+                ? 'border-archive-verdigris/40 bg-archive-verdigris-tint text-archive-ink'
+                : 'border-archive-vermilion/40 bg-archive-vermilion-tint text-archive-ink'
             }`}
           >
             {isCorrect ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <CheckCircle2
+                className="w-4 h-4 text-archive-verdigris shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
             ) : (
-              <XCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" aria-hidden="true" />
+              <XCircle
+                className="w-4 h-4 text-archive-vermilion shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
             )}
             <p>{feedbackText}</p>
           </div>
