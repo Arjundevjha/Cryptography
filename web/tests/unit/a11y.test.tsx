@@ -125,6 +125,22 @@ describe('Accessibility (A11y) Unit Tests', () => {
     document.body.removeChild(inputEl);
   });
 
+  it('sets pointer-events="none" on active 2D floorplan highlight rings so adjacent exhibits stay clickable', () => {
+    render(
+      <MuseumHUD
+        currentView="sha256"
+        onSelectRoom={jest.fn()}
+        onReturnToFoyer={jest.fn()}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /toggle 2d museum floorplan map/i }));
+    const dialog = screen.getByRole('dialog', { name: /interactive museum floorplan map/i });
+    const activeRing = dialog.querySelector('circle[r="13"]');
+    expect(activeRing).toBeInTheDocument();
+    expect(activeRing).toHaveAttribute('pointer-events', 'none');
+  });
+
   it('allows keyboard navigation and activation of 2D floorplan interactive room markers', () => {
     const handleSelectRoom = jest.fn();
     render(
