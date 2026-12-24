@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "path": "~/dotfiles/skills/library",
+      "include_only": [
+        "nextjs-developer",
+        "react-expert",
+        "typescript-pro",
+        "vercel-react-best-practices",
+        "threejs-webgl-museum",
+        "deslop-ui-principles",
+        "impeccable",
+        "frontend-design",
+        "mobile-touch-and-navigation",
+        "web-design-guidelines",
+        "fallow-dead-code",
+        "playwright-expert",
+        "vercel-deployment-hygiene"
+      ]
+    }
+  ]
+}

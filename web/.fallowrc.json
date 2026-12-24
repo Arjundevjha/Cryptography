@@ -8,11 +8,11 @@
   "ignoreBinaries": [
     "uvicorn"
   ],
-  "duplicates": {
+  "duplication": {
     "minOccurrences": 3
   },
   "rules": {
-    "unused-dependencies": "warn"
+    "unused-dependency": "warn"
   },
   "ignoreExports": [
     {
