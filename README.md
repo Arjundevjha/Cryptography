@@ -3,7 +3,7 @@
 <div align="center">
 
 [![CI](https://github.com/Arjundevjha/Cryptography/actions/workflows/ci.yml/badge.svg)](https://github.com/Arjundevjha/Cryptography/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](LICENSE)
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
 [![Python Engine: Stdlib Only](https://img.shields.io/badge/Python%20Crypto-Stdlib%20Only-3776AB?style=flat-square&logo=python&logoColor=white)](STYLE_GUIDE.md)
 
 **An interactive 2D & 3D cryptography museum, structured learning curriculum, RFC 8446 TLS 1.3 walkthrough, and zero-dependency Python cipher engine.**
