@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { LEARNING_PATHS } from '@/src/data/learningPaths';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
@@ -92,6 +94,31 @@ export default function LearnCataloguePage() {
               />
             </article>
           ))}
+        </section>
+
+        <section
+          aria-labelledby="forensic-labs-callout-heading"
+          className="border border-archive-rule bg-archive-raised p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+        >
+          <div className="space-y-1 max-w-2xl">
+            <h2
+              id="forensic-labs-callout-heading"
+              className="font-display text-xl font-medium text-archive-ink"
+            >
+              Ready to break ciphers hands-on?
+            </h2>
+            <p className="text-sm text-archive-secondary leading-relaxed">
+              Visit the Forensic Cryptanalysis Bench to crack a monoalphabetic dispatch via letter
+              frequency analysis and drag cribs across a reused stream-cipher nonce.
+            </p>
+          </div>
+          <Link
+            href="/labs"
+            className="inline-flex items-center gap-2 shrink-0 bg-archive-prussian px-4 py-2.5 text-xs sm:text-sm font-medium text-archive-raised hover:bg-archive-prussian-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian focus-visible:ring-offset-2 focus-visible:ring-offset-archive-paper"
+          >
+            <span>Open Cryptanalysis Labs</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
         </section>
       </main>
 
