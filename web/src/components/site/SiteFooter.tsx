@@ -35,6 +35,12 @@ export function SiteFooter() {
               Learning Paths
             </Link>
             <Link
+              href="/labs"
+              className="text-archive-secondary hover:text-archive-prussian hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
+            >
+              Cryptanalysis Labs
+            </Link>
+            <Link
               href="/protocols/tls-1-3"
               className="text-archive-secondary hover:text-archive-prussian hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
             >
