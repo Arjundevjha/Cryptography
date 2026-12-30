@@ -1,7 +1,7 @@
 import Link from 'next/link';
 
 interface SiteHeaderProps {
-  activeRoute?: 'home' | 'exhibits' | 'learn' | 'protocols' | '3d';
+  activeRoute?: 'home' | 'exhibits' | 'learn' | 'protocols' | 'signal' | '3d';
 }
 
 export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
@@ -61,6 +61,13 @@ export function SiteHeader({ activeRoute = 'home' }: SiteHeaderProps) {
             className={navItemClass(activeRoute === 'protocols')}
           >
             TLS 1.3
+          </Link>
+          <Link
+            href="/protocols/signal"
+            aria-current={activeRoute === 'signal' ? 'page' : undefined}
+            className={navItemClass(activeRoute === 'signal')}
+          >
+            Signal
           </Link>
           <Link
             href="/3d"
