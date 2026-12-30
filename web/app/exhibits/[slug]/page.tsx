@@ -10,6 +10,7 @@ import {
 } from '@/src/data/exhibitCatalog';
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
+import { EnigmaCircuitVisualizer } from '@/src/components/exhibits/EnigmaCircuitVisualizer';
 
 interface ExhibitDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -148,6 +149,9 @@ export default async function ExhibitDetailPage({ params }: ExhibitDetailPagePro
             <strong className="font-semibold text-archive-vermilion">Educational Notice:</strong>{' '}
             {exhibit.disclaimer}
           </div>
+
+          {/* Interactive Archival Plate for Enigma */}
+          {exhibit.slug === 'enigma' && <EnigmaCircuitVisualizer />}
 
           {/* Modern Security Status */}
           <section
