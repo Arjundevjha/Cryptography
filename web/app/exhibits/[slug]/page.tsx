@@ -11,6 +11,7 @@ import {
 import { SiteHeader } from '@/src/components/site/SiteHeader';
 import { SiteFooter } from '@/src/components/site/SiteFooter';
 import { EnigmaCircuitVisualizer } from '@/src/components/exhibits/EnigmaCircuitVisualizer';
+import { AesStateVisualizer } from '@/src/components/exhibits/AesStateVisualizer';
 
 interface ExhibitDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -150,8 +151,9 @@ export default async function ExhibitDetailPage({ params }: ExhibitDetailPagePro
             {exhibit.disclaimer}
           </div>
 
-          {/* Interactive Archival Plate for Enigma */}
+          {/* Interactive Archival Plates */}
           {exhibit.slug === 'enigma' && <EnigmaCircuitVisualizer />}
+          {exhibit.slug === 'aes' && <AesStateVisualizer />}
 
           {/* Modern Security Status */}
           <section
