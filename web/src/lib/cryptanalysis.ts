@@ -6,7 +6,7 @@
 export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' as const;
 
 /** Standard English letter frequencies (A-Z) as percentages (0-100). */
-export const ENGLISH_LETTER_FREQ: Readonly<Record<string, number>> = {
+const ENGLISH_LETTER_FREQ: Readonly<Record<string, number>> = {
   A: 8.17,
   B: 1.49,
   C: 2.78,
@@ -35,7 +35,7 @@ export const ENGLISH_LETTER_FREQ: Readonly<Record<string, number>> = {
   Z: 0.07,
 };
 
-export interface SubstitutionDispatch {
+interface SubstitutionDispatch {
   id: string;
   title: string;
   archiveCode: string;
@@ -115,7 +115,7 @@ export const SUBSTITUTION_DISPATCHES: readonly SubstitutionDispatch[] = [
   },
 ];
 
-export interface LetterFrequencyDatum {
+interface LetterFrequencyDatum {
   letter: string;
   count: number;
   observedPercent: number;
@@ -145,7 +145,7 @@ export function computeLetterFrequencies(ciphertext: string): LetterFrequencyDat
   }));
 }
 
-export interface NgramCount {
+interface NgramCount {
   ngram: string;
   count: number;
 }
@@ -176,7 +176,7 @@ export function computeNgramFrequencies(
     .map(([ngram, count]) => ({ ngram, count }));
 }
 
-export interface DecodedToken {
+interface DecodedToken {
   index: number;
   rawChar: string;
   cipherLetter: string | null;
@@ -254,7 +254,7 @@ export function detectMappingConflicts(mapping: Record<string, string>): Record<
   return conflicts;
 }
 
-export interface SubstitutionProgress {
+interface SubstitutionProgress {
   uniqueCipherLetters: string[];
   mappedCount: number;
   correctCount: number;
@@ -449,7 +449,7 @@ function generateIllustrativeKeystream(seed: number, length: number): number[] {
   return out;
 }
 
-export interface NonceReuseCase {
+interface NonceReuseCase {
   id: string;
   title: string;
   archiveCode: string;
@@ -528,7 +528,7 @@ export const NONCE_REUSE_CASES: readonly NonceReuseCase[] = [
   }),
 ];
 
-export interface CribRecoveredByte {
+interface CribRecoveredByte {
   index: number;
   cribChar: string;
   xorByte: number;
@@ -538,7 +538,7 @@ export interface CribRecoveredByte {
   isEnglishChar: boolean;
 }
 
-export interface CribDragResult {
+interface CribDragResult {
   offset: number;
   crib: string;
   bytes: CribRecoveredByte[];

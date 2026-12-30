@@ -218,23 +218,48 @@ export default function Home() {
             </div>
 
             <div className="lg:col-span-5 border border-archive-rule bg-archive-raised p-6 flex flex-col justify-between gap-5">
-              <div className="space-y-2.5">
-                <h2 className="font-display text-2xl font-medium text-archive-ink">
-                  TLS 1.3 Protocol Walkthrough
-                </h2>
-                <p className="text-sm text-archive-secondary leading-relaxed">
-                  Trace the RFC 8446 full 1-RTT handshake across all seven stages, inspect the HKDF
-                  key schedule from Early Secret to Application Traffic Keys, and compare against
-                  TLS 1.2.
-                </p>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <h2 className="font-display text-2xl font-medium text-archive-ink">
+                    Protocol Wing &amp; Forensic Labs
+                  </h2>
+                  <p className="text-sm text-archive-secondary leading-relaxed">
+                    Trace real-world protocol lifecycles or step to the cryptanalysis bench to break
+                    reused nonces and monoalphabetic ciphers directly in your browser.
+                  </p>
+                </div>
+
+                <div className="divide-y divide-archive-rule border-t border-b border-archive-rule text-sm">
+                  <Link
+                    href="/protocols/tls-1-3"
+                    className="group flex items-center justify-between py-2.5 text-archive-ink hover:text-archive-prussian transition-colors"
+                  >
+                    <span className="font-medium">TLS 1.3 Protocol Walkthrough</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-archive-prussian" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/protocols/signal"
+                    className="group flex items-center justify-between py-2.5 text-archive-ink hover:text-archive-prussian transition-colors"
+                  >
+                    <span className="font-medium">Signal Protocol (X3DH &amp; Double Ratchet)</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-archive-prussian" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/labs"
+                    className="group flex items-center justify-between py-2.5 text-archive-ink hover:text-archive-prussian transition-colors"
+                  >
+                    <span className="font-medium">Forensic Cryptanalysis Bench</span>
+                    <ArrowRight className="w-3.5 h-3.5 text-archive-prussian" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
               <div>
                 <Link
-                  href="/protocols/tls-1-3"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-archive-prussian hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
+                  href="/protocols"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-archive-prussian hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-prussian"
                 >
-                  <span>Read the TLS 1.3 walkthrough</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <span>Browse the Protocol Wing</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </div>

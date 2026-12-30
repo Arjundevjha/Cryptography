@@ -112,9 +112,9 @@ describe('Signal Protocol Walkthrough & Double Ratchet Simulator', () => {
     expect(screen.getByTestId('signal-vs-tls13')).toBeInTheDocument();
 
     const primaryNav = screen.getByRole('navigation', { name: /primary/i });
-    const signalNavLink = within(primaryNav).getByRole('link', { name: /^signal$/i });
-    expect(signalNavLink).toHaveAttribute('href', '/protocols/signal');
-    expect(signalNavLink).toHaveAttribute('aria-current', 'page');
+    const protocolsNavLink = within(primaryNav).getByRole('link', { name: /^protocols$/i });
+    expect(protocolsNavLink).toHaveAttribute('href', '/protocols');
+    expect(protocolsNavLink).toHaveAttribute('aria-current', 'page');
 
     unmount();
 

@@ -42,6 +42,13 @@ export default function SignalProtocolPage() {
             >
               Compare TLS 1.3
             </Link>
+            <span aria-hidden="true">·</span>
+            <a
+              href="#double-ratchet-simulator-heading"
+              className="text-archive-prussian hover:underline transition-colors"
+            >
+              Jump to Double Ratchet Simulator
+            </a>
           </div>
 
           <h1 className="font-display text-3xl sm:text-5xl font-medium tracking-tight text-archive-ink leading-tight">

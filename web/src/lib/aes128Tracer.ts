@@ -16,7 +16,7 @@ export type AesOperation =
   | 'MixColumns'
   | 'AddRoundKey';
 
-export interface AesStep {
+interface AesStep {
   /** Sequential step index from 0 (Input) through 40 (Round 10 AddRoundKey). */
   index: number;
   /** Round number (0 for initial state & AddRoundKey, 1..10 for cipher rounds). */
@@ -33,7 +33,7 @@ export interface AesStep {
   changedIndices: number[];
 }
 
-export interface AesTrace {
+interface AesTrace {
   plaintext: number[];
   key: number[];
   ciphertext: number[];
@@ -41,7 +41,7 @@ export interface AesTrace {
   steps: AesStep[];
 }
 
-export interface AesPreset {
+interface AesPreset {
   id: string;
   label: string;
   citation: string;
@@ -50,7 +50,7 @@ export interface AesPreset {
   expectedCiphertextHex: string;
 }
 
-export interface MixColumnCellBreakdown {
+interface MixColumnCellBreakdown {
   row: number;
   col: number;
   coefficients: [number, number, number, number];
@@ -117,13 +117,13 @@ export const AES_PRESETS: readonly AesPreset[] = [
 ];
 
 /** Multiply a byte by x (0x02) in GF(2^8) modulo x^8 + x^4 + x^3 + x + 1 (0x11b). */
-export function xtime(value: number): number {
+function xtime(value: number): number {
   const b = value & 0xff;
   return (b & 0x80) !== 0 ? ((b << 1) ^ 0x1b) & 0xff : (b << 1) & 0xff;
 }
 
 /** Multiply a byte by 1, 2, or 3 in GF(2^8). */
-export function mulGfSmall(byte: number, coeff: number): number {
+function mulGfSmall(byte: number, coeff: number): number {
   const b = byte & 0xff;
   if (coeff === 1) return b;
   if (coeff === 2) return xtime(b);
@@ -178,11 +178,11 @@ export function expandKey128(key: readonly number[]): number[][] {
   return roundKeys;
 }
 
-export function addRoundKey(state: readonly number[], roundKey: readonly number[]): number[] {
+function addRoundKey(state: readonly number[], roundKey: readonly number[]): number[] {
   return state.map((byte, i) => (byte ^ roundKey[i]) & 0xff);
 }
 
-export function subBytes(state: readonly number[]): number[] {
+function subBytes(state: readonly number[]): number[] {
   return state.map((byte) => AES_SBOX[byte & 0xff]);
 }
 
@@ -191,7 +191,7 @@ export function subBytes(state: readonly number[]): number[] {
  * Row r is cyclically shifted left by r positions.
  * Cell (row, col) receives previous cell (row, (col + row) % 4).
  */
-export function shiftRows(state: readonly number[]): number[] {
+function shiftRows(state: readonly number[]): number[] {
   const next = new Array<number>(16);
   for (let col = 0; col < 4; col++) {
     for (let row = 0; row < 4; row++) {
@@ -202,7 +202,7 @@ export function shiftRows(state: readonly number[]): number[] {
   return next;
 }
 
-export function mixColumns(state: readonly number[]): number[] {
+function mixColumns(state: readonly number[]): number[] {
   const next = new Array<number>(16);
   for (let col = 0; col < 4; col++) {
     const idx = col * 4;

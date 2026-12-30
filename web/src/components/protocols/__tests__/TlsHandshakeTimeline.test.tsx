@@ -126,9 +126,9 @@ describe('TlsHandshakeTimeline & /protocols/tls-1-3 (ARJ-23)', () => {
     expect(screen.getByTestId('tls-educational-notice')).toBeInTheDocument();
 
     const primaryNav = screen.getByRole('navigation', { name: /primary/i });
-    const tlsNavLink = within(primaryNav).getByRole('link', { name: /tls 1\.3/i });
-    expect(tlsNavLink).toHaveAttribute('href', '/protocols/tls-1-3');
-    expect(tlsNavLink).toHaveAttribute('aria-current', 'page');
+    const protocolsNavLink = within(primaryNav).getByRole('link', { name: /^protocols$/i });
+    expect(protocolsNavLink).toHaveAttribute('href', '/protocols');
+    expect(protocolsNavLink).toHaveAttribute('aria-current', 'page');
 
     const files = [
       path.join(__dirname, '..', 'TlsHandshakeTimeline.tsx'),

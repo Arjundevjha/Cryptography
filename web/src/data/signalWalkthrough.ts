@@ -33,7 +33,7 @@ export interface SignalStage {
   relatedExhibitIds: string[];
 }
 
-export interface X3dhOperation {
+interface X3dhOperation {
   id: 'DH1' | 'DH2' | 'DH3' | 'DH4';
   formula: string;
   aliceKey: string;
@@ -70,14 +70,14 @@ export type MessageSecurityStatus =
   | 'exposed'
   | 'healed';
 
-export interface RatchetCompromiseState {
+interface RatchetCompromiseState {
   active: boolean;
   compromisedAtMessageCount: number;
   compromisedEpoch: number;
   compromisedHolder: RatchetParty;
 }
 
-export interface RatchetMessageRecord {
+interface RatchetMessageRecord {
   id: number;
   sender: RatchetParty;
   recipient: RatchetParty;

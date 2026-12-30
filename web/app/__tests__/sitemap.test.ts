@@ -12,7 +12,9 @@ describe('Sitemap and Robots (ARJ-15 / ARJ-18)', () => {
     expect(urls.some((u) => u.endsWith('/exhibits'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/learn'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/labs'))).toBe(true);
+    expect(urls.some((u) => u.endsWith('/protocols'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/protocols/tls-1-3'))).toBe(true);
+    expect(urls.some((u) => u.endsWith('/protocols/signal'))).toBe(true);
     expect(urls.some((u) => u.endsWith('/3d'))).toBe(true);
 
     for (const exhibit of EXHIBIT_CATALOG) {
@@ -29,7 +31,7 @@ describe('Sitemap and Robots (ARJ-15 / ARJ-18)', () => {
     }
 
     expect(entries).toHaveLength(
-      6 + EXHIBIT_CATALOG.length + LEARNING_PATHS.length + totalSteps
+      8 + EXHIBIT_CATALOG.length + LEARNING_PATHS.length + totalSteps
     );
   });
 

@@ -15,7 +15,7 @@ export const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 export type RotorId = 'I' | 'II' | 'III' | 'IV' | 'V';
 export type ReflectorId = 'UKW-B' | 'UKW-C';
 
-export interface RotorSpec {
+interface RotorSpec {
   id: RotorId;
   wiring: string;
   notch: string;
@@ -23,7 +23,7 @@ export interface RotorSpec {
   introduced: string;
 }
 
-export interface ReflectorSpec {
+interface ReflectorSpec {
   id: ReflectorId;
   wiring: string;
   label: string;
@@ -95,7 +95,7 @@ export interface EnigmaConfig {
   plugboard: [string, string][];
 }
 
-export type SignalHopId =
+type SignalHopId =
   | 'plugboard-in'
   | 'rotor-r-fwd'
   | 'rotor-m-fwd'
@@ -121,7 +121,7 @@ export interface SignalHop {
   detail: string;
 }
 
-export interface EnigmaStepTrace {
+interface EnigmaStepTrace {
   stepIndex: number;
   inputChar: string;
   outputChar: string;
@@ -133,7 +133,7 @@ export interface EnigmaStepTrace {
   hops: SignalHop[];
 }
 
-export interface EnigmaMessageTrace {
+interface EnigmaMessageTrace {
   traces: EnigmaStepTrace[];
   finalPositions: [number, number, number];
   plaintext: string;
@@ -209,7 +209,7 @@ export function indexToLetter(index: number): string {
   return ALPHABET[mod26(index)];
 }
 
-export function letterToIndex(letter: string): number {
+function letterToIndex(letter: string): number {
   const code = letter.toUpperCase().charCodeAt(0) - 65;
   if (code < 0 || code > 25) {
     throw new Error(`Invalid Enigma letter: "${letter}"`);
